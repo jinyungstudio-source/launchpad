@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청약콕 - 내 조건에 맞는 청약 공고만 골라서 알려드려요</title><meta name="description" content="지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다.">
+<meta property="og:title" content="청약콕 - 내 조건에 맞는 청약 공고만 골라서 알려드려요"><meta property="og:description" content="지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/cheongyak-alert/">
+<link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/cheongyak-alert/"><style>:root{--c:#5f3dc4}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:#1a1a1a;line-height:1.6;background:#fafafa;word-break:keep-all}@media(max-width:520px){h1{font-size:26px}}
+.w{max-width:720px;margin:0 auto;padding:0 20px}header{padding:72px 0 40px;background:linear-gradient(160deg,var(--c) 0%,#111 140%);color:#fff}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;margin-bottom:16px}
+h1{font-size:32px;line-height:1.3;margin:0 0 14px}header p{font-size:18px;opacity:.92;margin:0}section{padding:36px 0;border-bottom:1px solid #eee}
+h2{font-size:22px;margin:0 0 16px}ul.f{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.f li{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px}
+ul.f b{display:block}.price{font-size:28px;font-weight:700}.small{font-size:13px;color:#666}
+form{background:#fff;border:2px solid var(--c);border-radius:16px;padding:20px;display:grid;gap:12px}
+input[type=email]{font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;width:100%}
+label{font-size:14px;display:flex;gap:8px;align-items:flex-start}button{font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--c);color:#fff;cursor:pointer}
+button:disabled{background:#aaa;cursor:not-allowed}details{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
+footer{padding:32px 0 60px;font-size:13px;color:#777}.ok{display:none;font-weight:700;color:var(--c)}a{color:inherit}</style></head><body>
+<header><div class="w"><span class="tag">출시 준비 중 · 사전 대기자 모집</span><h1>내 조건에 맞는 청약 공고만 골라서 알려드려요</h1><p>지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다.</p></div></header>
+<main class="w"><section><h2>이런 분을 위해 만듭니다</h2><p>내 집 마련을 준비하는 무주택 2030, 신혼부부.</p><p>청약 공고는 많지만 내가 넣을 수 있는 공고를 찾으려면 공고문을 하나하나 열어봐야 합니다.</p></section>
+<section><h2>청약콕로 할 수 있는 것</h2><ul class="f"><li><b>조건 필터</b>지역, 평형, 분양가 범위, 특별공급 유형으로 골라냅니다.</li><li><b>일정 캘린더</b>접수일, 발표일, 계약일을 캘린더에 넣어 드립니다.</li><li><b>공고 요약</b>공급 규모와 주요 일정을 한 장으로 요약합니다.</li><li><b>원문 링크</b>청약 신청은 공식 청약 사이트에서 진행합니다.</li></ul></section>
+<section><h2>예정 가격</h2><div class="price">월 2,900원</div><p class="small">출시 전 예정 가격이며 바뀔 수 있습니다. 대기자에게는 출시 할인 혜택을 먼저 안내합니다. 지금 결제되는 것은 없습니다.</p></section>
+<section><h2>출시 알림 받기</h2><form id="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
+<input type="hidden" name="entry.315834477" value="cheongyak-alert">
+<input type="email" name="entry.826318428" required placeholder="이메일 주소">
+<label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림 발송을 위해 이메일을 수집하는 데 동의합니다. 출시 안내 후 또는 서비스 미출시 결정 시 지체 없이 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 등 광고성 정보 수신에 동의합니다.</label>
+<button>출시 알림 받기</button><div class="ok" id="ok">등록되었습니다. 출시되면 가장 먼저 알려드릴게요.</div>
+<iframe name="hidden_iframe" style="display:none"></iframe></form>
+<script>document.getElementById('wl').addEventListener('submit',function(){setTimeout(function(){document.getElementById('ok').style.display='block';},400)});</script></section>
+<section><h2>자주 묻는 질문</h2><details><summary>당첨 확률을 알려주나요?</summary><p>아니요. 공고를 찾아 정리해 드리는 서비스이며 당첨을 예측하거나 보장하지 않습니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 개발 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><p class="small">자격 요건과 일정은 반드시 공식 입주자 모집공고에서 확인해 주세요.</p></section></main>
+<footer class="w">청약콕 · 1인 메이커 프로젝트 · <a href="../">다른 출시 예정 서비스 보기</a></footer></body></html>
