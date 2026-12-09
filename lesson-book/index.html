@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레슨장부 - 과외·레슨 수업료와 출결, 학부모와 링크로 공유하세요</title><meta name="description" content="수업 횟수를 체크하면 회차와 수업료가 자동 정산되고, 학부모에게 월별 내역을 링크로 보냅니다.">
+<meta property="og:title" content="레슨장부 - 과외·레슨 수업료와 출결, 학부모와 링크로 공유하세요"><meta property="og:description" content="수업 횟수를 체크하면 회차와 수업료가 자동 정산되고, 학부모에게 월별 내역을 링크로 보냅니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/lesson-book/">
+<link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/lesson-book/"><style>:root{--c:#0c8599}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:#1a1a1a;line-height:1.6;background:#fafafa;word-break:keep-all}@media(max-width:520px){h1{font-size:26px}}
+.w{max-width:720px;margin:0 auto;padding:0 20px}header{padding:72px 0 40px;background:linear-gradient(160deg,var(--c) 0%,#111 140%);color:#fff}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;margin-bottom:16px}
+h1{font-size:32px;line-height:1.3;margin:0 0 14px}header p{font-size:18px;opacity:.92;margin:0}section{padding:36px 0;border-bottom:1px solid #eee}
+h2{font-size:22px;margin:0 0 16px}ul.f{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.f li{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px}
+ul.f b{display:block}.price{font-size:28px;font-weight:700}.small{font-size:13px;color:#666}
+form{background:#fff;border:2px solid var(--c);border-radius:16px;padding:20px;display:grid;gap:12px}
+input[type=email]{font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;width:100%}
+label{font-size:14px;display:flex;gap:8px;align-items:flex-start}button{font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--c);color:#fff;cursor:pointer}
+button:disabled{background:#aaa;cursor:not-allowed}details{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
+footer{padding:32px 0 60px;font-size:13px;color:#777}.ok{display:none;font-weight:700;color:var(--c)}a{color:inherit}</style></head><body>
+<header><div class="w"><span class="tag">출시 준비 중 · 사전 대기자 모집</span><h1>과외·레슨 수업료와 출결, 학부모와 링크로 공유하세요</h1><p>수업 횟수를 체크하면 회차와 수업료가 자동 정산되고, 학부모에게 월별 내역을 링크로 보냅니다.</p></div></header>
+<main class="w"><section><h2>이런 분을 위해 만듭니다</h2><p>과외 선생님, 음악·미술·운동 개인 레슨 강사.</p><p>수업 횟수와 입금을 기억에 의존하면 정산이 헷갈리고, 학부모에게 설명하기도 번거롭습니다.</p></section>
+<section><h2>레슨장부로 할 수 있는 것</h2><ul class="f"><li><b>출결 체크</b>수업한 날을 체크하면 회차가 쌓입니다.</li><li><b>수업료 정산</b>회차제·월정액 모두 자동으로 계산합니다.</li><li><b>학부모 링크</b>학부모는 링크로 출결과 정산 내역을 봅니다.</li><li><b>보강 기록</b>결석·보강 일정을 함께 기록합니다.</li></ul></section>
+<section><h2>예정 가격</h2><div class="price">월 3,900원 (학생 무제한 아님, 30명까지)</div><p class="small">출시 전 예정 가격이며 바뀔 수 있습니다. 대기자에게는 출시 할인 혜택을 먼저 안내합니다. 지금 결제되는 것은 없습니다.</p></section>
+<section><h2>출시 알림 받기</h2><form id="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
+<input type="hidden" name="entry.315834477" value="lesson-book">
+<input type="email" name="entry.826318428" required placeholder="이메일 주소">
+<label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림 발송을 위해 이메일을 수집하는 데 동의합니다. 출시 안내 후 또는 서비스 미출시 결정 시 지체 없이 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 등 광고성 정보 수신에 동의합니다.</label>
+<button>출시 알림 받기</button><div class="ok" id="ok">등록되었습니다. 출시되면 가장 먼저 알려드릴게요.</div>
+<iframe name="hidden_iframe" style="display:none"></iframe></form>
+<script>document.getElementById('wl').addEventListener('submit',function(){setTimeout(function(){document.getElementById('ok').style.display='block';},400)});</script></section>
+<section><h2>자주 묻는 질문</h2><details><summary>수업료를 대신 받나요?</summary><p>아니요. 입금은 기존 방식대로 받고, 기록과 공유만 돕습니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 개발 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details></section></main>
+<footer class="w">레슨장부 · 1인 메이커 프로젝트 · <a href="../">다른 출시 예정 서비스 보기</a></footer></body></html>

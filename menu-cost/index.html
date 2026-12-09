@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원가계산기 프로 - 재료값이 오르면 메뉴 마진이 바로 보입니다</title><meta name="description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다.">
+<meta property="og:title" content="원가계산기 프로 - 재료값이 오르면 메뉴 마진이 바로 보입니다"><meta property="og:description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/menu-cost/">
+<link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/menu-cost/"><style>:root{--c:#5c940d}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:#1a1a1a;line-height:1.6;background:#fafafa;word-break:keep-all}@media(max-width:520px){h1{font-size:26px}}
+.w{max-width:720px;margin:0 auto;padding:0 20px}header{padding:72px 0 40px;background:linear-gradient(160deg,var(--c) 0%,#111 140%);color:#fff}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid rgba(255,255,255,.5);border-radius:99px;margin-bottom:16px}
+h1{font-size:32px;line-height:1.3;margin:0 0 14px}header p{font-size:18px;opacity:.92;margin:0}section{padding:36px 0;border-bottom:1px solid #eee}
+h2{font-size:22px;margin:0 0 16px}ul.f{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.f li{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px}
+ul.f b{display:block}.price{font-size:28px;font-weight:700}.small{font-size:13px;color:#666}
+form{background:#fff;border:2px solid var(--c);border-radius:16px;padding:20px;display:grid;gap:12px}
+input[type=email]{font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;width:100%}
+label{font-size:14px;display:flex;gap:8px;align-items:flex-start}button{font-size:17px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--c);color:#fff;cursor:pointer}
+button:disabled{background:#aaa;cursor:not-allowed}details{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
+footer{padding:32px 0 60px;font-size:13px;color:#777}.ok{display:none;font-weight:700;color:var(--c)}a{color:inherit}</style></head><body>
+<header><div class="w"><span class="tag">출시 준비 중 · 사전 대기자 모집</span><h1>재료값이 오르면 메뉴 마진이 바로 보입니다</h1><p>메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다.</p></div></header>
+<main class="w"><section><h2>이런 분을 위해 만듭니다</h2><p>식당, 카페, 베이커리, 도시락 가게 사장님.</p><p>재료값은 계속 오르는데 메뉴별 원가를 다시 계산하기 어려워 손해 보는 메뉴를 늦게 알아챕니다.</p></section>
+<section><h2>원가계산기 프로로 할 수 있는 것</h2><ul class="f"><li><b>레시피 원가</b>메뉴별 재료 사용량으로 원가를 계산합니다.</li><li><b>단가 일괄 변경</b>재료 단가 하나만 바꾸면 관련 메뉴가 모두 갱신됩니다.</li><li><b>경고 표시</b>원가율이 기준을 넘는 메뉴를 표시합니다.</li><li><b>가격 시뮬레이션</b>판매가를 바꿨을 때 마진을 미리 봅니다.</li></ul></section>
+<section><h2>예정 가격</h2><div class="price">월 4,900원</div><p class="small">출시 전 예정 가격이며 바뀔 수 있습니다. 대기자에게는 출시 할인 혜택을 먼저 안내합니다. 지금 결제되는 것은 없습니다.</p></section>
+<section><h2>출시 알림 받기</h2><form id="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
+<input type="hidden" name="entry.315834477" value="menu-cost">
+<input type="email" name="entry.826318428" required placeholder="이메일 주소">
+<label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림 발송을 위해 이메일을 수집하는 데 동의합니다. 출시 안내 후 또는 서비스 미출시 결정 시 지체 없이 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 등 광고성 정보 수신에 동의합니다.</label>
+<button>출시 알림 받기</button><div class="ok" id="ok">등록되었습니다. 출시되면 가장 먼저 알려드릴게요.</div>
+<iframe name="hidden_iframe" style="display:none"></iframe></form>
+<script>document.getElementById('wl').addEventListener('submit',function(){setTimeout(function(){document.getElementById('ok').style.display='block';},400)});</script></section>
+<section><h2>자주 묻는 질문</h2><details><summary>엑셀로 가져올 수 있나요?</summary><p>네, 재료 목록과 레시피를 엑셀로 가져오고 내보낼 수 있게 만들 예정입니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 개발 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details></section></main>
+<footer class="w">원가계산기 프로 · 1인 메이커 프로젝트 · <a href="../">다른 출시 예정 서비스 보기</a></footer></body></html>
