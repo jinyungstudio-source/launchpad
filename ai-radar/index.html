@@ -1,134 +1,479 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI노출레이더 - AI 검색 시대, 우리 가게가 추천되는지 숫자로 확인하세요</title><meta name="description" content="ChatGPT·Gemini·Perplexity에 손님이 물을 만한 질문을 매주 반복해서 던지고, 우리 가게·브랜드가 몇 번 추천되는지, 대신 어떤 경쟁사가 나오는지 추적합니다."><meta name="theme-color" content="#7048e8">
-<meta property="og:type" content="website"><meta property="og:title" content="AI노출레이더 - AI 검색 시대, 우리 가게가 추천되는지 숫자로 확인하세요"><meta property="og:description" content="ChatGPT·Gemini·Perplexity에 손님이 물을 만한 질문을 매주 반복해서 던지고, 우리 가게·브랜드가 몇 번 추천되는지, 대신 어떤 경쟁사가 나오는지 추적합니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI노출레이더 · 손님이 AI에게 물을 때, 우리 가게가 추천되는지</title>
+<meta name="description" content="ChatGPT, Gemini, Perplexity, 네이버 AI 브리핑이 우리 가게를 추천하는지 매주 반복 측정합니다. 추천률, 경쟁 가게, 이번 주에 고칠 것까지. 지금은 무료 자가진단을 쓸 수 있어요.">
+<meta name="theme-color" content="#0a0a10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI노출레이더 · AI가 우리 가게를 추천하는지 매주 측정">
+<meta property="og:description" content="손님은 이제 검색 대신 AI에게 묻습니다. 무료 자가진단으로 우리 가게 AI 노출 점수를 확인하세요.">
+<meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237048e8'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a0a10'/><circle cx='16' cy='16' r='9' fill='none' stroke='%239b87ff' stroke-width='2'/><circle cx='16' cy='16' r='3' fill='%239b87ff'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#7048e8}
+<style>
+:root{
+  --ink:#0a0a10;--ink2:#14141d;--line:#e9e9ef;--mut:#6b6b7b;--mut2:#9a9aab;
+  --v:#7c5cff;--v2:#9b87ff;--vbg:#f3f0ff;--g:#10b981;--r:#ef4444;--y:#f59e0b;
+  --rad:20px;
+}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">A</span>AI노출레이더</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>손님이 AI에게 물을 때, 우리 가게가 추천되게</h1><p class="lead">ChatGPT·Gemini·Perplexity에 손님이 물을 만한 질문을 매주 반복해서 던지고, 우리 가게·브랜드가 몇 번 추천되는지, 대신 어떤 경쟁사가 나오는지 추적합니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
-<input type="hidden" name="entry.315834477" value="ai-radar">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div><div class="alt"><a class="btn sec" href="check/">지금 무료로 우리 가게 AI 노출 점수 확인하기 →</a></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>AI노출레이더</span></div>
-<div class="app"><h4>AI 노출 리포트 · 연남동 OO카페<small>이번 주</small></h4><div class="stats"><div class="stat"><span>AI 노출 점수</span><b>62</b></div><div class="stat"><span>지난주 대비</span><b>+8</b></div><div class="stat"><span>추천된 질문</span><b>19/30</b></div></div><div class="rows"><div class="r"><span class="dot">C</span><div><b>ChatGPT</b><small>연남동 카페 추천해줘</small></div><span class="badge">추천 4/5</span></div><div class="r"><span class="dot">네</span><div><b>네이버 AI 브리핑</b><small>연남동 디저트 카페</small></div><span class="badge">언급</span></div><div class="r"><span class="dot">P</span><div><b>Perplexity</b><small>작업하기 좋은 카페</small></div><span class="badge">미노출</span></div><div class="r"><span class="dot">경</span><div><b>경쟁 비교</b><small>가장 자주 대신 나온 곳</small></div><span class="badge">A카페</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">검색이 AI 답변으로 바뀌고 있는데, AI가 우리를 추천하는지는 직접 물어보기 전엔 모릅니다. 한 번 물어본 답은 매번 달라서 믿을 수도 없습니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;요즘 손님들이 AI 보고 왔다는데, 우리 가게도 나오나?&quot;</p></div><div class="card"><p class="pain">&quot;ChatGPT에 물어보니 옆 가게만 추천하더라.&quot;</p></div><div class="card"><p class="pain">&quot;한 번 물어볼 때마다 답이 달라서 뭘 믿어야 할지 모르겠다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 병원·학원·식당·카페·쇼핑몰 사장님, 브랜드 마케터, 마케팅 대행사.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>AI노출레이더가 대신 해드리는 일</h2><p class="sub2">AI 검색 시대, 우리 가게가 추천되는지 숫자로 확인하세요</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>질문 세트 자동 생성</h3><p>업종과 지역을 넣으면 손님이 실제로 물을 만한 질문 20~50개를 만듭니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>매주 반복 측정</h3><p>같은 질문을 엔진별로 여러 번 물어 추천 비율(언급률)을 숫자로 냅니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>경쟁사 비교</h3><p>AI가 우리 대신 추천하는 가게·브랜드와 그 이유를 보여줍니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>변화 알림</h3><p>추천 비율이 오르거나 떨어지면 알려드리고, 무엇을 고치면 좋을지 체크리스트를 드립니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>업종과 동네 입력</h3><p>손님이 실제로 물을 만한 질문 30개를 자동으로 만들어 드립니다.</p></div><div class="card"><div class="num">2</div><h3>매주 자동 측정</h3><p>ChatGPT·Gemini·Perplexity·네이버에 반복해서 묻고 추천 비율을 계산합니다.</p></div><div class="card"><div class="num">3</div><h3>리포트와 개선점</h3><p>경쟁 가게와 비교한 리포트, 이번 주에 고칠 것 3가지를 받아보세요.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">AI노출레이더</div>
-<div class="price">월 19,000원</div><div class="fine" style="margin:0">질문 30개, 주 1회 측정 · 출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>질문 30개 · 주 1회 자동 측정</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>AI 4곳 추천 비율과 추이 그래프</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>경쟁 가게 비교</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>매주 개선 체크리스트 메일</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>AI 추천 순위를 올려주나요?</summary><p>순위를 보장하거나 조작하지 않습니다. 현재 상태를 정확히 측정하고, 정보 정리 같은 개선점을 알려드립니다.</p></details><details><summary>그냥 제가 ChatGPT에 물어보면 되지 않나요?</summary><p>AI 답변은 물을 때마다 달라서 한두 번으로는 판단이 어렵습니다. 같은 질문을 엔진별로 반복해 비율로 보고, 주마다 변화를 기록하는 것이 이 서비스의 핵심입니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">측정 결과는 각 AI 서비스의 답변을 표본으로 수집한 것이며 실제 노출과 다를 수 있습니다.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="ai-radar">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 AI노출레이더 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+.w{max-width:1160px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15.5px;font-weight:700;padding:13px 20px;border-radius:12px;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn-p{background:linear-gradient(180deg,#8f74ff,#6c4cf5);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 24px -8px rgba(124,92,255,.7)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -10px rgba(124,92,255,.8)}
+.btn-g{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.btn-l{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-l:hover{background:#fafafb}
+.arrow{transition:transform .18s}.btn:hover .arrow{transform:translateX(3px)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s,backdrop-filter .25s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,10,16,.78);backdrop-filter:saturate(160%) blur(14px);border-bottom-color:rgba(255,255,255,.08)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand svg{display:block}
+.menu{display:flex;gap:30px;font-size:14.5px;color:rgba(255,255,255,.7)}
+.menu a:hover{color:#fff}
+.nav .btn{padding:9px 16px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;background:var(--ink);color:#fff;padding:140px 0 96px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.glow.a{width:620px;height:620px;background:#6c4cf5;top:-260px;left:-160px;opacity:.38}
+.glow.b{width:520px;height:520px;background:#06b6d4;bottom:-300px;right:-120px;opacity:.18}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1.02fr;gap:64px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#d9d2ff;background:rgba(124,92,255,.12);border:1px solid rgba(155,135,255,.3);padding:6px 14px 6px 8px;border-radius:99px}
+.chip b{background:var(--v);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px;letter-spacing:.02em}
+h1{font-size:56px;line-height:1.14;letter-spacing:-.04em;margin:22px 0 22px;font-weight:800}
+h1 .grad{background:linear-gradient(92deg,#c4b8ff 0%,#9b87ff 40%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18.5px;line-height:1.7;color:rgba(255,255,255,.68);margin:0 0 34px;max-width:520px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.engines{margin-top:46px}
+.engines small{display:block;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-bottom:14px;font-weight:600}
+.elist{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.e-logo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78)}
+.e-logo .lg{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+
+/* CHAT DEMO */
+.demo{position:relative}
+.demo:before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(155,135,255,.6),rgba(255,255,255,.06) 40%,rgba(103,232,249,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.win{background:linear-gradient(180deg,#16161f,#101017);border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:12px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.5);background:transparent;border:0;padding:9px 6px;border-radius:10px;cursor:pointer;transition:.2s}
+.tab.on{background:rgba(255,255,255,.08);color:#fff}
+.tab svg{flex:0 0 auto}
+.conv{padding:22px 22px 24px;min-height:388px}
+.q{margin-left:auto;max-width:80%;background:#2a2a38;color:#fff;padding:11px 15px;border-radius:16px 16px 4px 16px;font-size:14.5px;width:fit-content}
+.a{margin-top:18px;display:flex;gap:12px}
+.a .av{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.a .txt{flex:1;font-size:14px;color:rgba(255,255,255,.82)}
+.a .txt p{margin:2px 0 12px}
+.res{display:grid;gap:8px}
+.ri{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.ri.show{opacity:1;transform:none}
+.ri .n{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.7)}
+.ri b{font-weight:600;color:#fff;font-size:14px}.ri span{font-size:12.5px;color:rgba(255,255,255,.5);display:block}
+.ri .flex{flex:1;min-width:0}
+.ri.me{background:rgba(124,92,255,.14);border-color:rgba(155,135,255,.55);box-shadow:0 0 0 4px rgba(124,92,255,.1)}
+.ri.me .n{background:var(--v);color:#fff}
+.tagok{font-size:11.5px;font-weight:700;color:#a7f3d0;background:rgba(16,185,129,.16);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.miss{margin-top:10px;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px dashed rgba(239,68,68,.45);background:rgba(239,68,68,.07);font-size:13px;color:#fecaca;opacity:0;transition:opacity .45s}
+.miss.show{opacity:1}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px;color:rgba(255,255,255,.5)}
+.foot b{color:#fff;font-size:13px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;margin-right:6px;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.ex{text-align:center;font-size:12px;color:rgba(255,255,255,.35);margin-top:14px}
+
+/* SECTIONS */
+section{padding:120px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--v)}
+h2{font-size:42px;line-height:1.22;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+.lede{font-size:18px;color:var(--mut);max-width:620px;margin:0;line-height:1.7}
+.c{text-align:center}.c .lede{margin:0 auto}
+
+/* WHY: matrix */
+.why{background:#fafafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .w{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.matrix{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:26px;box-shadow:0 24px 48px -32px rgba(20,20,40,.25)}
+.mrow{display:grid;grid-template-columns:132px repeat(5,1fr) 64px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #f2f2f6}
+.mrow:first-child{border-top:0}
+.mrow.h{font-size:12px;color:var(--mut2);font-weight:600}
+.mrow.h span{text-align:center}
+.eng{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.dot{height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.dot.y{background:#ecfdf5;color:#059669}.dot.n{background:#fef2f2;color:#dc2626}.dot.m{background:#fffbeb;color:#d97706}
+.rate{text-align:right;font-weight:800;font-size:16px}
+.mnote{margin-top:16px;font-size:13px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.mnote i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+.points li{display:flex;gap:14px}
+.points .ic{width:36px;height:36px;border-radius:11px;background:var(--vbg);color:var(--v);display:grid;place-items:center;flex:0 0 auto}
+.points b{display:block;font-size:16px}.points span{color:var(--mut);font-size:15px}
+
+/* REPORT */
+.report{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 50px 100px -50px rgba(30,20,80,.35);overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);background:#fcfcfe}
+.rhead b{font-size:15px}.rhead span{font-size:13px;color:var(--mut2)}
+.rgrid{display:grid;grid-template-columns:300px 1fr 1fr;gap:0}
+.rcell{padding:26px;border-right:1px solid var(--line)}
+.rcell:last-child{border-right:0}
+.rcell h5{margin:0 0 14px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em}
+.big{display:flex;align-items:flex-end;gap:10px}
+.big b{font-size:64px;line-height:1;letter-spacing:-.04em;font-weight:800}
+.delta{font-size:14px;font-weight:700;color:var(--g);background:#ecfdf5;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+.spark{margin-top:18px;width:100%;height:70px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:8px;background:#f1f0f6;border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9b87ff,#6c4cf5)}
+.bar em{font-style:normal;text-align:right;font-weight:700}
+.comp{width:100%;border-collapse:collapse;font-size:14px}
+.comp td{padding:9px 0;border-top:1px solid #f2f2f6}
+.comp tr:first-child td{border-top:0}
+.comp td:last-child{text-align:right;font-weight:700}
+.comp .me td{color:var(--v);font-weight:700}
+.todo{padding:22px 26px;border-top:1px solid var(--line);background:#fcfcfe;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:18px;align-items:start}
+.todo h5{margin:2px 0 0;font-size:13px;color:var(--mut);white-space:nowrap}
+.task{display:flex;gap:10px;font-size:14px}
+.task i{width:20px;height:20px;border-radius:6px;border:1.5px solid #cfc8f5;flex:0 0 auto;margin-top:1px}
+.cap{text-align:center;font-size:12.5px;color:var(--mut2);margin-top:16px}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.tile{background:#fafafc;border:1px solid var(--line);border-radius:var(--rad);padding:28px;position:relative;overflow:hidden}
+.tile h3{font-size:19px;margin:16px 0 8px;letter-spacing:-.02em}
+.tile p{margin:0;color:var(--mut);font-size:15px}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--v)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.tile.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tile.dark p{color:rgba(255,255,255,.6)}.tile.dark .ic{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:var(--v2)}
+.qcloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.qcloud span{font-size:13px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+
+/* COMPARE */
+.cmp{margin-top:56px;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:18px 22px;text-align:left;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-size:14px;color:var(--mut);font-weight:600;background:#fafafc}
+.cmp th.us,.cmp td.us{background:var(--vbg)}
+.cmp thead th.us{color:var(--v);font-weight:800}
+.cmp td:first-child{font-weight:600;color:#33334a}
+.yes{color:var(--g);font-weight:700}.no{color:#b8b8c6}
+
+/* PRICING */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;background:#fff}
+.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink);position:relative;box-shadow:0 40px 80px -40px rgba(60,30,160,.6)}
+.plan .nm{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.plan .pr{font-size:38px;font-weight:800;letter-spacing:-.035em;margin:16px 0 2px}
+.plan .pr small{font-size:15px;font-weight:600;color:var(--mut)}
+.plan.hot .pr small{color:rgba(255,255,255,.55)}
+.plan .ds{font-size:14px;color:var(--mut);min-height:44px}
+.plan.hot .ds{color:rgba(255,255,255,.6)}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:11px;flex:1;align-content:start}
+.plan li{display:flex;gap:10px;font-size:14.5px}
+.plan li svg{flex:0 0 auto;margin-top:3px;color:var(--v)}
+.plan.hot li svg{color:var(--v2)}
+.plan .btn{justify-content:center;width:100%}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(155,135,255,.18);color:#d9d2ff}
+.badge.live{background:#ecfdf5;color:#059669}
+
+/* FAQ */
+.faq{max-width:800px;margin:48px auto 0}
+details{border-bottom:1px solid var(--line);padding:22px 2px}
+summary{list-style:none;cursor:pointer;font-weight:700;font-size:17.5px;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:12px;height:12px;flex:0 0 auto;margin-top:7px;border-right:2px solid #b3b3c2;border-bottom:2px solid #b3b3c2;transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg)}
+details p{color:var(--mut);margin:12px 0 0;font-size:16px}
+
+/* FINAL */
+.final{position:relative;background:var(--ink);color:#fff;border-radius:32px;padding:80px 40px;text-align:center;overflow:hidden}
+.final:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 110%,rgba(124,92,255,.55),transparent 70%)}
+.final>*{position:relative}
+.final h2{margin-top:0}.final .lede{color:rgba(255,255,255,.62);margin:0 auto 32px}
+.form{max-width:480px;margin:0 auto;text-align:left}
+.frow{display:flex;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px}
+.frow input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:10px 12px;outline:none}
+.frow input::placeholder{color:rgba(255,255,255,.4)}
+.frow:focus-within{border-color:rgba(155,135,255,.7);box-shadow:0 0 0 4px rgba(124,92,255,.2)}
+.cons{margin-top:12px;display:grid;gap:6px}
+.cons label{display:flex;gap:8px;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.5;cursor:pointer}
+.cons input{accent-color:var(--v);margin-top:3px}
+.ok{display:none;text-align:center;font-weight:700;margin-top:14px;color:#c4b8ff}
+footer{padding:44px 0 56px;color:var(--mut2);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tm{font-size:12px;color:#b3b3c2;margin-top:8px}
+
+/* motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ri,.miss{transition:none}.pulse{animation:none}}
+
+@media(max-width:980px){
+  .hero .w,.why .w{grid-template-columns:1fr;gap:56px}
+  h1{font-size:42px}h2{font-size:32px}
+  .menu{display:none}
+  .rgrid{grid-template-columns:1fr}.rcell{border-right:0;border-bottom:1px solid var(--line)}
+  .todo{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}
+  .plans{grid-template-columns:1fr}
+  section{padding:88px 0}
+}
+@media(max-width:560px){
+  .w{padding:0 20px}
+  .hero{padding:112px 0 72px}
+  h1{font-size:34px}
+  .hero p.lead{font-size:16.5px}
+  .tab span{display:none}
+  .mrow{grid-template-columns:96px repeat(5,1fr) 44px;gap:5px}
+  .eng{font-size:12.5px}.eng svg{display:none}
+  .dot{height:26px;font-size:11px}
+  .cmp{overflow-x:auto}.cmp table{min-width:560px}
+  .final{padding:56px 22px;border-radius:24px}
+  .frow{flex-direction:column;background:transparent;border:0;padding:0}
+  .frow input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+  .frow .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-naver" viewBox="0 0 24 24"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></symbol>
+    <symbol id="i-ppx" viewBox="0 0 24 24"><path fill="#1FB8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#b47cff"/></linearGradient></defs><path fill="url(#gg)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol>
+    <symbol id="i-gpt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#10a37f"/><path fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5h9M7.5 12.5h6M8 17l2.2-1.9H16a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 16 6.5H8A1.5 1.5 0 0 0 6.5 8v7.6Z"/></symbol>
+    <symbol id="i-chk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav"><div class="w">
+  <a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#1d1a33"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="#9b87ff" stroke-width="1.6" opacity=".55"/><circle cx="14" cy="14" r="4.5" fill="none" stroke="#9b87ff" stroke-width="1.6"/><circle cx="14" cy="14" r="1.8" fill="#c4b8ff"/><path d="M14 14 21 8" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round"/></svg>AI노출레이더</a>
+  <div class="menu"><a href="#why">측정 방식</a><a href="#report">리포트</a><a href="#features">기능</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
+  <a class="btn btn-p" href="check/">무료 진단</a>
+</div></nav>
+
+<header class="hero">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="w">
+    <div>
+      <span class="chip"><b>NEW</b>무료 자가진단 공개 · 매주 자동 측정은 출시 준비 중</span>
+      <h1>손님은 이제<br>검색하지 않고,<br><span class="grad">AI에게 묻습니다.</span></h1>
+      <p class="lead">"연남동 아이랑 가기 좋은 카페 추천해줘." 그 답에 우리 가게가 나오는지, 대신 어느 가게가 나오는지. AI노출레이더가 매주 반복해서 측정하고 숫자로 보여드립니다.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="check/">우리 가게 점수 무료로 보기 <span class="arrow">→</span></a>
+        <a class="btn btn-g" href="#join">매주 측정 대기 등록</a>
+      </div>
+      <div class="engines">
+        <small>측정하는 AI</small>
+        <div class="elist">
+          <span class="e-logo"><span class="lg"><svg width="15" height="15"><use href="#i-gpt"/></svg></span>ChatGPT</span>
+          <span class="e-logo"><span class="lg"><svg width="14" height="14"><use href="#i-gem"/></svg></span>Gemini</span>
+          <span class="e-logo"><span class="lg"><svg width="14" height="14"><use href="#i-ppx"/></svg></span>Perplexity</span>
+          <span class="e-logo"><span class="lg"><svg width="12" height="12"><use href="#i-naver"/></svg></span>네이버 AI 브리핑</span>
+        </div>
+      </div>
+    </div>
+
+    <div><div class="demo" aria-label="AI 답변 예시">
+      <div class="win">
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-k="0"><svg width="15" height="15"><use href="#i-gpt"/></svg><span>ChatGPT</span></button>
+          <button class="tab" data-k="1"><svg width="13" height="13"><use href="#i-naver"/></svg><span>네이버</span></button>
+          <button class="tab" data-k="2"><svg width="14" height="14"><use href="#i-ppx"/></svg><span>Perplexity</span></button>
+          <button class="tab" data-k="3"><svg width="14" height="14"><use href="#i-gem"/></svg><span>Gemini</span></button>
+        </div>
+        <div class="conv">
+          <div class="q">연남동에서 아이랑 가기 좋은 카페 추천해줘</div>
+          <div class="a"><div class="av" id="av"></div>
+            <div class="txt"><p id="intro"></p><div class="res" id="res"></div><div class="miss" id="miss">⚠ 우리 가게(OO카페)는 이 AI 답변에 나오지 않았어요</div></div>
+          </div>
+        </div>
+        <div class="foot"><span><span class="pulse"></span>이번 주 측정 · 질문 30개 × 5회</span><span>이 질문 추천률 <b id="rate">-</b></span></div>
+      </div>
+    </div>
+    <div class="ex">예시 화면입니다. 가게 이름은 가상이며 실제 AI 답변이 아닙니다.</div>
+  </div>
+</header>
+
+<section class="why" id="why"><div class="w">
+  <div class="rv">
+    <div class="eyebrow">WHY REPEAT</div>
+    <h2>한 번 물어봐서는<br>알 수 없습니다</h2>
+    <p class="lede">AI는 같은 질문에도 매번 조금씩 다르게 답합니다. 오늘 한 번 나왔다고 안심할 수도, 안 나왔다고 포기할 수도 없어요. 그래서 같은 질문을 AI별로 여러 번 묻고 '추천률'로 봅니다.</p>
+    <ul class="points">
+      <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></span><div><b>질문당 5회 반복</b><span>운에 좌우되지 않는 비율로 측정합니다.</span></div></li>
+      <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><div><b>매주 같은 조건으로 기록</b><span>지난주보다 나아졌는지 추이로 확인합니다.</span></div></li>
+      <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M15 15c2.6 0 4.6 1.3 5.5 4"/></svg></span><div><b>대신 추천된 가게까지</b><span>우리 자리를 누가 차지하는지 알아야 고칠 수 있습니다.</span></div></li>
+    </ul>
+  </div>
+  <div class="matrix rv">
+    <div class="mrow h"><span style="text-align:left">질문 1 · 5회 반복</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span style="text-align:right">추천률</span></div>
+    <div class="mrow"><span class="eng"><svg width="16" height="16"><use href="#i-gpt"/></svg>ChatGPT</span><span class="dot y">✓</span><span class="dot y">✓</span><span class="dot n">✕</span><span class="dot y">✓</span><span class="dot y">✓</span><span class="rate">80%</span></div>
+    <div class="mrow"><span class="eng"><svg width="13" height="13"><use href="#i-naver"/></svg>네이버</span><span class="dot m">–</span><span class="dot y">✓</span><span class="dot m">–</span><span class="dot n">✕</span><span class="dot y">✓</span><span class="rate">60%</span></div>
+    <div class="mrow"><span class="eng"><svg width="15" height="15"><use href="#i-ppx"/></svg>Perplexity</span><span class="dot n">✕</span><span class="dot n">✕</span><span class="dot y">✓</span><span class="dot n">✕</span><span class="dot n">✕</span><span class="rate">20%</span></div>
+    <div class="mrow"><span class="eng"><svg width="15" height="15"><use href="#i-gem"/></svg>Gemini</span><span class="dot n">✕</span><span class="dot m">–</span><span class="dot n">✕</span><span class="dot n">✕</span><span class="dot m">–</span><span class="rate">20%</span></div>
+    <div class="mnote"><span><i style="background:#ecfdf5;border:1px solid #6ee7b7"></i>추천</span><span><i style="background:#fffbeb;border:1px solid #fcd34d"></i>이름만 언급 (0.5)</span><span><i style="background:#fef2f2;border:1px solid #fca5a5"></i>안 나옴</span><span style="margin-left:auto">예시 데이터</span></div>
+  </div>
+</div></section>
+
+<section id="report"><div class="w">
+  <div class="c rv"><div class="eyebrow">WEEKLY REPORT</div><h2>매주 월요일, 이 한 장이면 됩니다</h2><p class="lede">점수, 추이, AI별 차이, 우리 자리를 가져간 가게, 그리고 이번 주에 할 일 세 가지.</p></div>
+  <div class="report rv">
+    <div class="rhead"><b>연남동 OO카페 · AI 노출 리포트</b><span>2026년 12월 3주차</span></div>
+    <div class="rgrid">
+      <div class="rcell">
+        <h5>AI 노출 점수</h5>
+        <div class="big"><b>62</b><span class="delta">▲ 8</span></div>
+        <svg class="spark" viewBox="0 0 240 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".25"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></linearGradient></defs><path d="M0 58 L34 54 L68 56 L102 44 L136 46 L170 34 L204 30 L240 18 L240 70 L0 70Z" fill="url(#sg)"/><path d="M0 58 L34 54 L68 56 L102 44 L136 46 L170 34 L204 30 L240 18" fill="none" stroke="#7c5cff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="240" cy="18" r="4" fill="#7c5cff"/></svg>
+        <div style="font-size:12.5px;color:var(--mut2);display:flex;justify-content:space-between"><span>8주 전 31</span><span>이번 주 62</span></div>
+      </div>
+      <div class="rcell">
+        <h5>AI별 추천률</h5>
+        <div class="bars">
+          <div class="bar"><span class="eng" style="font-size:14px"><svg width="15" height="15"><use href="#i-gpt"/></svg>ChatGPT</span><div class="t"><i style="width:78%"></i></div><em>78</em></div>
+          <div class="bar"><span class="eng" style="font-size:14px"><svg width="12" height="12"><use href="#i-naver"/></svg>네이버</span><div class="t"><i style="width:71%"></i></div><em>71</em></div>
+          <div class="bar"><span class="eng" style="font-size:14px"><svg width="14" height="14"><use href="#i-ppx"/></svg>Perplexity</span><div class="t"><i style="width:52%"></i></div><em>52</em></div>
+          <div class="bar"><span class="eng" style="font-size:14px"><svg width="14" height="14"><use href="#i-gem"/></svg>Gemini</span><div class="t"><i style="width:46%"></i></div><em>46</em></div>
+        </div>
+      </div>
+      <div class="rcell">
+        <h5>추천 점유율 · 경쟁 가게</h5>
+        <table class="comp">
+          <tr><td>A카페</td><td>34%</td></tr>
+          <tr class="me"><td>OO카페 (우리)</td><td>27%</td></tr>
+          <tr><td>B베이커리</td><td>18%</td></tr>
+          <tr><td>C커피</td><td>11%</td></tr>
+          <tr><td>기타</td><td>10%</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="todo">
+      <h5>이번 주 할 일</h5>
+      <div class="task"><i></i><span>네이버 플레이스 소개글에 '아이 동반·유모차 가능' 추가</span></div>
+      <div class="task"><i></i><span>'키즈 메뉴' 질문에 A카페가 3주째 1위. 메뉴판 사진과 가격 공개</span></div>
+      <div class="task"><i></i><span>블로그에 자주 묻는 질문 5개를 질문-답 형식으로 정리</span></div>
+    </div>
+  </div>
+  <p class="cap">예시 리포트입니다. 가게 이름과 수치는 가상이며 출시 버전과 다를 수 있습니다.</p>
+</div></section>
+
+<section id="features" style="padding-top:40px"><div class="w">
+  <div class="rv"><div class="eyebrow">FEATURES</div><h2>측정부터 개선까지, 한 곳에서</h2></div>
+  <div class="bento">
+    <div class="tile dark s4 rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.5A8 8 0 1 1 21 12Z"/></svg></div><h3>손님이 실제로 하는 질문 30개</h3><p>업종·동네·특징을 넣으면 질문 세트를 만들어 드립니다. 직접 고치거나 추가할 수 있어요.</p>
+      <div class="qcloud"><span>연남동 카페 추천</span><span>아이랑 가기 좋은 카페</span><span>주차 되는 브런치</span><span>조용히 작업하기 좋은 곳</span><span>디저트 맛집</span><span>OO카페 어때?</span><span>가성비 카페</span></div></div>
+    <div class="tile s2 rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>매주 자동 측정</h3><p>정해진 요일에 같은 조건으로. 직접 할 일은 없습니다.</p></div>
+    <div class="tile s2 rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/></svg></div><h3>정확도 점검</h3><p>AI가 우리 가게의 영업시간·가격을 틀리게 말하면 알려드립니다.</p></div>
+    <div class="tile s2 rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="m16 11 2 2 4-4"/></svg></div><h3>경쟁 가게 추적</h3><p>우리 대신 추천된 가게와 그 이유 문장을 모아 보여줍니다.</p></div>
+    <div class="tile s2 rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div><h3>이번 주 할 일 3가지</h3><p>막연한 조언 대신, 점수를 올릴 구체적인 행동만.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:40px"><div class="w">
+  <div class="c rv"><div class="eyebrow">COMPARE</div><h2>직접 물어보는 것과 무엇이 다른가요</h2></div>
+  <div class="cmp rv"><table>
+    <thead><tr><th></th><th>직접 AI에 물어보기</th><th>마케팅 대행 진단</th><th class="us">AI노출레이더</th></tr></thead>
+    <tbody>
+      <tr><td>측정 방식</td><td>한두 번, 그때그때</td><td>보통 1회성 보고서</td><td class="us">질문 30개 × AI 4곳 × 5회</td></tr>
+      <tr><td>추이 기록</td><td class="no">없음</td><td class="no">대개 없음</td><td class="us yes">매주 자동</td></tr>
+      <tr><td>경쟁 가게 비교</td><td class="no">눈대중</td><td>포함되는 경우 있음</td><td class="us yes">점유율로 수치화</td></tr>
+      <tr><td>들이는 시간</td><td>매번 30분 이상</td><td>미팅·자료 준비</td><td class="us">처음 5분, 이후 0분</td></tr>
+      <tr><td>비용</td><td>무료</td><td>업체마다 다름</td><td class="us">월 19,000원 (예정)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="pricing" style="background:#fafafc;border-top:1px solid var(--line)"><div class="w">
+  <div class="c rv"><div class="eyebrow">PRICING</div><h2>무료로 시작하세요</h2><p class="lede">자가진단은 지금 바로 쓸 수 있습니다. 매주 자동 측정은 출시 준비 중이며, 대기자에게 첫 달을 무료로 드립니다.</p></div>
+  <div class="plans">
+    <div class="plan rv"><div class="nm">자가진단 <span class="badge live">지금 사용 가능</span></div><div class="pr">0원</div><div class="ds">직접 AI 4곳을 열어 확인하고 점수와 체크리스트를 받습니다.</div>
+      <ul><li><svg width="16" height="16"><use href="#i-chk"/></svg>업종별 맞춤 질문 생성</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>AI 4곳 바로 열기</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>AI 노출 점수와 개선 체크리스트</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>측정 기록 비교 (이 브라우저)</li></ul>
+      <a class="btn btn-l" href="check/">무료로 진단하기</a></div>
+    <div class="plan hot rv"><div class="nm">프로 <span class="badge">출시 예정 · 첫 달 무료</span></div><div class="pr">19,000원 <small>/ 월</small></div><div class="ds">매주 자동으로 측정하고 리포트를 보내드립니다.</div>
+      <ul><li><svg width="16" height="16"><use href="#i-chk"/></svg>질문 30개 × AI 4곳 × 5회 반복</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>주간 리포트와 8주 추이</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>경쟁 가게 점유율</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>정확도 점검과 이번 주 할 일</li></ul>
+      <a class="btn btn-p" href="#join">대기 등록하고 첫 달 무료</a></div>
+    <div class="plan rv"><div class="nm">대행사·다점포</div><div class="pr">문의</div><div class="ds">여러 매장이나 고객사를 한 화면에서 관리합니다.</div>
+      <ul><li><svg width="16" height="16"><use href="#i-chk"/></svg>매장별 리포트</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>고객사 공유용 리포트 링크</li><li><svg width="16" height="16"><use href="#i-chk"/></svg>질문 수 확장</li></ul>
+      <a class="btn btn-l" href="#join">대기 등록으로 문의</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w">
+  <div class="c rv"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div>
+  <div class="faq">
+    <details><summary>AI 추천 순위를 올려주는 서비스인가요?</summary><p>아니요. 순위를 보장하거나 조작하지 않습니다. 현재 상태를 정확히 측정하고, 가게 정보 정리처럼 직접 할 수 있는 개선점을 알려드립니다.</p></details>
+    <details><summary>제가 ChatGPT에 직접 물어보면 되지 않나요?</summary><p>한두 번은 가능하지만 답이 매번 달라 판단이 어렵습니다. 같은 질문을 AI별로 반복해 비율을 내고, 매주 같은 조건으로 기록해야 변화가 보입니다. 그 반복을 대신하는 것이 이 서비스입니다.</p></details>
+    <details><summary>네이버도 측정하나요?</summary><p>네. 국내 손님은 네이버 검색 결과의 AI 요약을 많이 봅니다. 네이버 결과를 함께 보는 것이 현실적입니다.</p></details>
+    <details><summary>어떤 업종이 쓰면 좋나요?</summary><p>손님이 "근처 추천해줘"라고 물을 만한 업종이면 모두 해당됩니다. 카페·식당, 병원·치과, 학원, 미용, 헬스·필라테스, 인테리어, 부동산, 온라인 브랜드 등입니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 자가진단은 무료이고, 매주 자동 측정은 출시 전이라 이메일만 남기시면 됩니다. 출시 후 첫 달은 무료로 드리고, 그 뒤 계속 쓸지는 직접 선택하시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<section id="join" style="padding-top:0"><div class="w">
+  <div class="final rv">
+    <h2>AI가 우리 가게를 기억하게<br>만들 준비, 지금 시작하세요</h2>
+    <p class="lede">매주 자동 측정이 출시되면 가장 먼저 알려드리고, 첫 달은 무료로 드립니다.</p>
+    <form class="form" id="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
+      <input type="hidden" name="entry.315834477" value="ai-radar">
+      <div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn btn-p">대기 등록</button></div>
+      <div class="cons">
+        <label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+        <label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label>
+      </div>
+      <div class="ok" id="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div>
+    </form>
+    <div style="margin-top:28px"><a class="btn btn-g" href="check/">먼저 무료 자가진단 해보기 <span class="arrow">→</span></a></div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div>© 2026 AI노출레이더 · 1인 메이커 프로젝트<div class="tm">ChatGPT, Gemini, Perplexity, NAVER 등 각 서비스명과 로고는 해당 회사의 상표이며, 본 서비스와 제휴 관계가 없습니다.</div></div>
+  <a href="../">다른 출시 예정 서비스 →</a>
+</div></footer>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
-</body></html>
+
+<script>
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>20),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// form
+document.getElementById('wl').addEventListener('submit',()=>setTimeout(()=>{document.getElementById('ok').style.display='block';document.querySelector('.frow').style.display='none'},400));
+// demo
+const D=[
+ {ic:'i-gpt',intro:'연남동에서 아이와 함께 가기 좋은 카페를 몇 곳 골라봤어요.',items:[['A카페','넓은 좌석, 키즈 메뉴'],['OO카페','유모차 진입 가능, 조용한 2층','me'],['B베이커리','테라스, 아침 일찍 오픈']],rate:'80%'},
+ {ic:'i-naver',intro:'AI 브리핑 · 아이 동반하기 좋은 연남동 카페',items:[['A카페','방문자 리뷰 "아이랑 가기 좋아요"'],['C커피','넓은 매장, 주차 가능'],['B베이커리','브런치 메뉴']],rate:'60%',miss:1},
+ {ic:'i-ppx',intro:'출처 6곳을 참고한 답변입니다.',items:[['A카페','블로그 후기 다수'],['D카페','놀이 공간'],['C커피','넓은 매장']],rate:'20%',miss:1},
+ {ic:'i-gem',intro:'아이와 방문하기 좋은 연남동 카페 추천입니다.',items:[['B베이커리','오전 방문 추천'],['OO카페','2층 좌석이 넓어요','me'],['A카페','키즈 메뉴']],rate:'40%'}
+];
+const tabs=[...document.querySelectorAll('.tab')],res=document.getElementById('res'),miss=document.getElementById('miss');
+let cur=0,timer,auto=true;
+function show(k){
+  cur=k;tabs.forEach((t,i)=>t.classList.toggle('on',i===k));
+  const d=D[k];document.getElementById('av').innerHTML=`<svg width="16" height="16"><use href="#${d.ic}"/></svg>`;
+  document.getElementById('intro').textContent=d.intro;document.getElementById('rate').textContent=d.rate;
+  res.innerHTML=d.items.map((it,i)=>`<div class="ri ${it[2]||''}"><span class="n">${i+1}</span><div class="flex"><b>${it[0]}</b><span>${it[1]}</span></div>${it[2]?'<span class="tagok">✓ 우리 가게 추천됨</span>':''}</div>`).join('');
+  miss.classList.remove('show');
+  [...res.children].forEach((el,i)=>setTimeout(()=>el.classList.add('show'),180+i*220));
+  if(d.miss)setTimeout(()=>miss.classList.add('show'),900);
+  miss.style.display=d.miss?'flex':'none';
+}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{auto=false;clearInterval(timer);show(i)}));
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>{if(auto)show((cur+1)%D.length)},4800)}
+</script>
+</body>
+</html>
