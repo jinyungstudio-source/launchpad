@@ -19,8 +19,10 @@
 .cc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
 .cc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
 .cc label:first-child{margin-top:0}
-.cc input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:var(--paper)}
-.cc .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc input{width:100%;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:var(--paper)}
+.cc .r2{display:grid;grid-template-columns:1fr;gap:0}
+.cc .r2>*{min-width:0}
+@media(min-width:520px){.cc .r2{grid-template-columns:1fr 1fr;gap:10px}}
 .res{margin-top:18px;border-radius:12px;background:var(--cs);padding:16px}
 .res .big{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .res .big small{font-size:16px;font-weight:600;color:var(--mut)}
