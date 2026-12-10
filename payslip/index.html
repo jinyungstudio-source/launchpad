@@ -1,134 +1,126 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>명세서봇 - 임금명세서 작성·발송·보관을 한 번에</title><meta name="description" content="근무 기록을 넣으면 직원별 임금명세서를 만들어 링크나 PDF로 보내고 3년간 보관합니다."><meta name="theme-color" content="#1971c2">
-<meta property="og:type" content="website"><meta property="og:title" content="명세서봇 - 임금명세서 작성·발송·보관을 한 번에"><meta property="og:description" content="근무 기록을 넣으면 직원별 임금명세서를 만들어 링크나 PDF로 보내고 3년간 보관합니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/payslip/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>명세서봇 · 직원 임금명세서, 매달 클릭 한 번으로 발급</title><meta name="description" content="쓰던 급여 엑셀을 그대로 가져와 임금명세서를 만들고, 직원에게 링크나 PDF로 보내고, 3년간 보관합니다. 직원 5~30명 사업장을 위해."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="명세서봇 · 직원 임금명세서, 매달 클릭 한 번으로 발급"><meta property="og:description" content="쓰던 급여 엑셀을 그대로 가져와 임금명세서를 만들고, 직원에게 링크나 PDF로 보내고, 3년간 보관합니다. 직원 5~30명 사업장을 위해."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/payslip/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/payslip/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231971c2'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#1971c2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">명</span>명세서봇</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>직원 임금명세서, 매달 클릭 한 번으로 발급하세요</h1><p class="lead">근무 기록을 넣으면 직원별 임금명세서를 만들어 링크나 PDF로 보내고 3년간 보관합니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#1971c2}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">명</span>명세서봇</a><nav class="links"><a href="#doc">명세서</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<style>
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--sh);padding:22px 20px;font-size:13px;max-width:460px;margin:0 auto}
+.doc h4{text-align:center;margin:0 0 4px;font-size:18px;letter-spacing:.2em}
+.doc .sub{text-align:center;color:var(--mut);font-size:12px;margin-bottom:14px}
+.doc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.doc th,.doc td{border:1px solid var(--line2);padding:6px 8px;text-align:left}
+.doc th{background:#f6f4ef;font-weight:600;font-size:12px;color:var(--ink2)}
+.doc td.n{text-align:right}
+.doc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.doc .tot{display:flex;justify-content:space-between;margin-top:10px;padding:10px 12px;background:var(--cs);border-radius:6px;font-weight:700;font-size:14px}
+.doc .calc{margin-top:8px;font-size:11.5px;color:var(--mut)}
+.flow{display:grid;gap:12px}
+.fl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fl .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.fl b{display:block}.fl span{color:var(--mut);font-size:14.5px}
+.law{border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.law div{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px}
+.law div:first-child{border-top:0}
+.law div:before{content:"✓";color:var(--ok);font-weight:800}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">직원 5~30명 식당·카페·학원·사무실 사장님께</p>
+    <h1>임금명세서,<br>매달 반나절 쓰지 마세요</h1>
+    <p class="lead">쓰던 급여 엑셀을 그대로 올리면 직원별 임금명세서가 <mark>법정 기재 항목대로</mark> 채워집니다. 직원에게는 링크나 PDF로 보내고, 3년간 알아서 보관합니다.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#doc">명세서 견본 보기 →</a></div>
+    <ul class="facts"><li>쓰던 엑셀 그대로</li><li>링크·PDF 발송</li><li>3년 보관</li></ul>
+  </div>
+  <div id="doc">
+    <div class="doc" aria-label="임금명세서 견본">
+      <h4>임금명세서</h4><div class="sub">2026년 12월분 · 지급일 2027.01.10</div>
+      <table><tr><th>성명</th><td>김OO</td><th>부서</th><td>홀 매니저</td></tr></table>
+      <div class="two">
+        <table><tr><th>지급 항목</th><th class="n">금액</th></tr><tr><td>기본급</td><td class="n">2,300,000</td></tr><tr><td>연장근로수당</td><td class="n">172,500</td></tr><tr><td>식대</td><td class="n">200,000</td></tr><tr><th>지급 합계</th><th class="n">2,672,500</th></tr></table>
+        <table><tr><th>공제 항목</th><th class="n">금액</th></tr><tr><td>국민연금</td><td class="n">111,150</td></tr><tr><td>건강보험</td><td class="n">87,580</td></tr><tr><td>고용보험</td><td class="n">22,320</td></tr><tr><td>소득세 등</td><td class="n">47,610</td></tr></table>
+      </div>
+      <div class="tot"><span>실지급액</span><span>2,403,840원</span></div>
+      <div class="calc">연장근로수당 계산: 10시간 × 통상시급 11,500원 × 1.5</div>
+    </div>
+    <p class="cap">견본 · 금액은 예시이며 실제 계산은 입력값을 따릅니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">이런 적 있으시죠</p>
+    <h2>급여는 엑셀로 다 계산했는데,<br>명세서가 또 일입니다</h2>
+  </div>
+  <div class="voices rv">
+    <p>직원별로 명세서 엑셀 만드는 데 반나절이 간다.</p>
+    <p>카톡으로 사진 찍어 보냈다가 다시 달라는 연락을 받는다.</p>
+    <p>작년 명세서 찾으려면 폴더를 다 뒤져야 한다.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="w split rev">
+  <div class="rv">
+    <p class="kicker">사용 방법</p>
+    <h2>올리고, 확인하고,<br>보내면 끝</h2>
+    <p class="lead">계산은 지금처럼 하시고, 그 결과를 명세서로 만들고 전달하고 보관하는 일만 맡기세요.</p>
+  </div>
+  <div class="flow rv">
+    <div class="fl"><span class="ic" style="background:#e8f5ee;color:#1f6f4a">XLSX</span><div><b>급여 엑셀 올리기</b><span>쓰던 양식 그대로. 처음 한 번만 열 이름을 맞춰 주면 다음 달부터 자동입니다.</span></div></div>
+    <div class="fl"><span class="ic" style="background:var(--cs);color:var(--cd)">확인</span><div><b>직원별 명세서 확인</b><span>지급·공제 항목, 계산 방법이 채워진 명세서를 미리 봅니다. 빠진 항목은 표시해 드려요.</span></div></div>
+    <div class="fl"><span class="ic" style="background:#f1efe9;color:var(--ink2)">발송</span><div><b>링크·PDF로 발송</b><span>직원은 링크로 열어 보고 PDF로 받을 수 있습니다. 열람 여부도 확인됩니다.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">기재 항목</p>
+    <h2>빠뜨리기 쉬운 항목을<br>먼저 챙깁니다</h2>
+    <p class="lead">임금명세서에는 들어가야 하는 항목이 정해져 있습니다. 명세서봇은 빈칸이 있으면 발송 전에 알려드립니다.</p>
+    <p class="small mut">명세서 작성 도구이며 노무·세무 자문이 아닙니다.</p>
+  </div>
+  <div class="law rv">
+    <div>성명, 생년월일 등 근로자를 특정할 수 있는 정보</div>
+    <div>임금 지급일</div>
+    <div>임금 총액</div>
+    <div>기본급, 각종 수당, 상여금 등 항목별 금액</div>
+    <div>출근일수·근로시간 수 등에 따라 달라지는 항목의 계산 방법</div>
+    <div>공제 항목별 금액과 총액</div>
+  </div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>직원 10명까지 한 가격</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan main rv"><div class="nm">기본 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">9,900원 <small>/ 월</small></div><p>직원 10명까지.</p>
+      <ul class="checks"><li>엑셀 가져오기, 명세서 자동 작성</li><li>링크·PDF 발송, 열람 확인</li><li>3년 보관과 재발급</li></ul><a class="btn" href="#join">출시 알림 받기</a></div>
+    <div class="plan rv"><div class="nm">30명까지</div><div class="pr">19,900원 <small>/ 월</small></div><p>지점이 여러 곳이라면.</p>
+      <ul class="checks"><li>기본 기능 모두</li><li>지점별 관리</li></ul><a class="btn line" href="#join">대기 등록하기</a></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>4대보험이나 세금도 계산해 주나요?</summary><p>입력하신 금액으로 명세서를 만드는 도구입니다. 공제액은 기존 급여 계산 결과나 세무 대리인을 통해 확인된 값을 넣어 주세요.</p></details>
+    <details><summary>직원도 가입해야 하나요?</summary><p>아니요. 직원은 받은 링크를 열어 확인하고 PDF로 저장할 수 있습니다.</p></details>
+    <details><summary>노무 자문도 해주나요?</summary><p>아니요. 명세서 작성·발송·보관 도구이며 노무·세무 자문이 아닙니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>다음 달 급여일부터 편하게</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="payslip">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>명세서봇</span></div>
-<div class="app"><h4>12월 임금명세서<small>직원 8명</small></h4><div class="stats"><div class="stat"><span>발급</span><b>8/8</b></div><div class="stat"><span>열람</span><b>6명</b></div><div class="stat"><span>보관</span><b>3년</b></div></div><div class="rows"><div class="r"><span class="dot">김</span><div><b>김OO · 매니저</b><small>실지급 2,486,300원</small></div><span class="badge">열람</span></div><div class="r"><span class="dot">이</span><div><b>이OO · 주방</b><small>실지급 2,213,800원</small></div><span class="badge">열람</span></div><div class="r"><span class="dot">박</span><div><b>박OO · 홀(파트)</b><small>실지급 1,104,500원</small></div><span class="badge">발송</span></div><div class="r"><span class="dot">최</span><div><b>최OO · 홀(파트)</b><small>실지급 986,200원</small></div><span class="badge">발송</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">임금명세서 교부는 의무인데, 매달 직원별로 엑셀을 만들고 보내는 일은 번거롭습니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;매달 직원별로 명세서 엑셀 만드는 데 반나절이 간다.&quot;</p></div><div class="card"><p class="pain">&quot;카톡으로 사진 찍어 보냈다가 다시 달라는 연락을 받는다.&quot;</p></div><div class="card"><p class="pain">&quot;작년 명세서 찾으려면 폴더를 다 뒤져야 한다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 직원 5~30명 규모의 식당, 카페, 매장, 소규모 사무실 사장님.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>명세서봇가 대신 해드리는 일</h2><p class="sub2">임금명세서 작성·발송·보관을 한 번에</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>명세서 자동 작성</h3><p>기본급, 수당, 공제 항목을 입력하면 명세서 양식이 채워집니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>직원별 발송</h3><p>링크 또는 PDF로 직원에게 보냅니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>보관함</h3><p>발급한 명세서를 월별로 보관하고 다시 내려받을 수 있습니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>엑셀 가져오기</h3><p>기존에 쓰던 급여 엑셀을 그대로 가져옵니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>직원·급여 입력</h3><p>쓰던 급여 엑셀을 그대로 가져옵니다.</p></div><div class="card"><div class="num">2</div><h3>명세서 자동 작성</h3><p>항목별 금액이 명세서 양식에 채워집니다.</p></div><div class="card"><div class="num">3</div><h3>링크·PDF 발송</h3><p>직원에게 보내고 3년간 자동 보관합니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">명세서봇</div>
-<div class="price">월 9,900원</div><div class="fine" style="margin:0">직원 10명까지 · 출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>명세서 자동 작성</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>직원별 발송</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>보관함</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>엑셀 가져오기</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>4대보험이나 세금을 계산해 주나요?</summary><p>입력한 금액으로 명세서를 작성하는 도구입니다. 공제액 산정은 사업장 기준으로 확인해 입력해 주세요.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">참고용 작성 도구이며 노무·세무 자문이 아닙니다.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="payslip">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 명세서봇 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 명세서봇 · 1인 메이커 프로젝트</div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>임금명세서 발급·발송·보관</b>월 9,900원 예정 · 출시 알림</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

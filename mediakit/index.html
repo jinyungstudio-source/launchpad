@@ -1,134 +1,207 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>미디어킷 - 숫자가 알아서 갱신되는 크리에이터 미디어킷과 협찬 관리</title><meta name="description" content="유튜브·인스타 채널을 연결하면 구독자, 평균 조회수, 시청자층이 자동으로 갱신되는 미디어킷 링크가 생깁니다. 협찬 문의부터 정산까지 한곳에서 관리하세요."><meta name="theme-color" content="#d6336c">
-<meta property="og:type" content="website"><meta property="og:title" content="미디어킷 - 숫자가 알아서 갱신되는 크리에이터 미디어킷과 협찬 관리"><meta property="og:description" content="유튜브·인스타 채널을 연결하면 구독자, 평균 조회수, 시청자층이 자동으로 갱신되는 미디어킷 링크가 생깁니다. 협찬 문의부터 정산까지 한곳에서 관리하세요."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/mediakit/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미디어킷 · 숫자가 알아서 갱신되는 크리에이터 미디어킷과 협찬 관리</title><meta name="description" content="유튜브·인스타 통계가 매일 갱신되는 미디어킷 링크 하나. 단가 계산, 협찬 문의부터 입금까지 한 보드에서. 구독자 1천~30만 크리에이터를 위해 만듭니다."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="미디어킷 · 숫자가 알아서 갱신되는 크리에이터 미디어킷과 협찬 관리"><meta property="og:description" content="유튜브·인스타 통계가 매일 갱신되는 미디어킷 링크 하나. 단가 계산, 협찬 문의부터 입금까지 한 보드에서. 구독자 1천~30만 크리에이터를 위해 만듭니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/mediakit/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/mediakit/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d6336c'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d9480f'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#d6336c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">미</span>미디어킷</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>협찬 제안서, 매번 캡처해서 만들지 마세요. 숫자가 스스로 갱신되는 미디어킷</h1><p class="lead">유튜브·인스타 채널을 연결하면 구독자, 평균 조회수, 시청자층이 자동으로 갱신되는 미디어킷 링크가 생깁니다. 협찬 문의부터 정산까지 한곳에서 관리하세요.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#d9480f}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">미</span>미디어킷</a><nav class="links"><a href="#kit">미디어킷</a><a href="#board">협찬 보드</a><a href="#rate">단가 계산</a><a href="#pricing">요금</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-yt" viewBox="0 0 24 24"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><path fill="#E4405F" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+</defs></svg>
+<style>
+.phone{max-width:340px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);padding:10px}
+.phone .scr{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.url{font-size:11.5px;color:var(--mut);text-align:center;padding:8px;border-bottom:1px solid var(--line);background:#fcfbf8}
+.prof{padding:18px 16px 12px;text-align:center}
+.prof .pic{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;background:#f4e3d7;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--cd)}
+.prof b{font-size:17px;display:block}
+.prof small{color:var(--mut);font-size:12.5px}
+.ch{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.ch span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ks div{padding:12px 4px;text-align:center;border-left:1px solid var(--line)}.ks div:first-child{border-left:0}
+.ks b{display:block;font-size:17px;letter-spacing:-.02em}.ks span{font-size:11px;color:var(--mut)}
+.aud{padding:14px 16px}
+.aud h5{margin:0 0 8px;font-size:12px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between}
+.ab{display:grid;grid-template-columns:62px 1fr 32px;gap:8px;align-items:center;font-size:12px;margin-top:6px}
+.ab em{font-style:normal;text-align:right;font-weight:700}
+.rc{margin:0 16px 14px;border:1px solid var(--line);border-radius:12px}
+.rc div{display:flex;justify-content:space-between;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}.rc div:first-child{border-top:0}
+.rc b{font-variant-numeric:tabular-nums}
+.ask{margin:0 16px 16px;display:block;text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:11px;font-size:13.5px;font-weight:700}
+.upd{font-size:11px;color:var(--mut2);text-align:center;padding-bottom:12px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.col{background:#f4f2ec;border-radius:12px;padding:10px;scroll-snap-align:start}
+.col h5{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between;color:var(--ink2)}
+.col h5 span{color:var(--mut)}
+.cd{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+.cd b{display:block;font-size:14px}.cd small{color:var(--mut);display:block}
+.cd .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:100%;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:11px}
+.calc input[type=range]{width:100%;accent-color:var(--c);height:28px}
+.calc .rg{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.out{margin-top:18px;padding:16px;border-radius:12px;background:var(--cs)}
+.out small{color:var(--mut);font-size:13px}
+.out b{display:block;font-size:28px;letter-spacing:-.03em;margin:2px 0;font-variant-numeric:tabular-nums}
+.adlist{counter-reset:a}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">구독자 1천~30만 크리에이터를 위한</p>
+    <h1>협찬 문의가 오면,<br>링크 하나만 보내세요</h1>
+    <p class="lead">매번 통계를 캡처해서 PDF를 새로 만들 필요가 없습니다. 미디어킷은 유튜브·인스타 숫자가 <mark>매일 알아서 갱신되는</mark> 소개 페이지를 만들어 주고, 문의부터 입금까지 한 보드에서 관리하게 해줍니다.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#rate">내 적정 단가 계산해 보기 →</a></div>
+    <ul class="facts"><li>기본 무료</li><li>비밀번호 받지 않음</li><li>수수료 없음</li></ul>
+  </div>
+  <div>
+    <div class="phone" aria-label="미디어킷 예시">
+      <div class="scr">
+        <div class="url">mediakit.link/ohmy_cook</div>
+        <div class="prof"><div class="pic">오</div><b>오늘의 집밥 · 오마이쿡</b><small>10분 자취 요리 · 2030 1인 가구</small>
+          <div class="ch"><span><svg width="14" height="14"><use href="#i-yt"/></svg>38.2만</span><span><svg width="12" height="12"><use href="#i-ig"/></svg>5.1만</span></div></div>
+        <div class="ks"><div><b>12.4만</b><span>평균 조회수</span></div><div><b>6.8%</b><span>참여율</span></div><div><b>61%</b><span>25~34세</span></div></div>
+        <div class="aud"><h5>시청자 <span>최근 28일</span></h5>
+          <div class="ab"><span>여성</span><div class="meter"><i style="width:64%"></i></div><em>64%</em></div>
+          <div class="ab"><span>서울·경기</span><div class="meter"><i style="width:57%"></i></div><em>57%</em></div>
+          <div class="ab"><span>모바일</span><div class="meter"><i style="width:88%"></i></div><em>88%</em></div>
+        </div>
+        <div class="rc"><div><span>유튜브 브랜디드 영상</span><b>협의</b></div><div><span>쇼츠 1편</span><b>협의</b></div><div><span>인스타 릴스 + 스토리</span><b>협의</b></div></div>
+        <span class="ask">협찬 문의하기</span>
+        <div class="upd">오늘 오전 6시 자동 갱신</div>
+      </div>
+    </div>
+    <p class="cap">예시 화면 · 가상의 채널입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">이런 적 있으시죠</p>
+    <h2>협찬보다 협찬 준비가<br>더 오래 걸립니다</h2>
+  </div>
+  <div class="voices rv">
+    <p>문의 올 때마다 스튜디오 통계를 캡처해서 PDF를 다시 만든다.</p>
+    <p>단가를 얼마 불러야 할지 몰라서 매번 감으로 정한다.</p>
+    <p>업로드 날짜, 입금 여부가 DM이랑 메모장에 흩어져 있다.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="kit"><div class="w split rev">
+  <div class="rv">
+    <ol class="steps">
+      <li><div><b>채널 연결</b><span>유튜브·인스타 공식 연동으로 통계를 불러옵니다. 비밀번호는 받지 않습니다.</span></div></li>
+      <li><div><b>소개와 단가 정리</b><span>어떤 채널인지, 어떤 광고 형태가 가능한지 한 번만 적어 두세요.</span></div></li>
+      <li><div><b>링크 하나 공유</b><span>광고주는 늘 최신 숫자를 봅니다. 보낸 뒤 열어봤는지도 알 수 있어요.</span></div></li>
+    </ol>
+  </div>
+  <div class="rv">
+    <p class="kicker">미디어킷</p>
+    <h2>숫자가 낡지 않는<br>소개서</h2>
+    <p class="lead">지난달에 만든 PDF는 지난달 숫자입니다. 미디어킷 링크는 매일 아침 최신 통계로 바뀌고, 광고주가 궁금해하는 시청자 성별·나이·지역을 함께 보여줍니다.</p>
+  </div>
+</div></section>
+
+<section class="sec paper" id="board"><div class="w">
+  <div class="head rv"><p class="kicker">협찬 보드</p><h2>문의부터 입금까지, 카드 한 장으로</h2><p>DM, 메일, 카톡으로 흩어진 협찬을 단계별로 정리합니다. 업로드 날짜가 다가오면 알려드리고, 입금이 늦어지면 표시해 둡니다.</p></div>
+  <div class="board rv">
+    <div class="col"><h5>문의 <span>2</span></h5>
+      <div class="cd"><b>OO식품</b><small>밀키트 브랜디드 1편</small><div class="ft"><span class="tiny">12/9 메일</span><span class="st n">신규</span></div></div>
+      <div class="cd"><b>OO주방</b><small>쇼츠 2편 제안</small><div class="ft"><span class="tiny">12/10 DM</span><span class="st n">신규</span></div></div></div>
+    <div class="col"><h5>협의 <span>1</span></h5>
+      <div class="cd"><b>OO앱</b><small>단가 제안 보냄</small><div class="ft"><span class="tiny">답장 대기 3일</span><span class="st warn">대기</span></div></div></div>
+    <div class="col"><h5>제작 <span>1</span></h5>
+      <div class="cd"><b>OO뷰티</b><small>가이드 확인 완료</small><div class="ft"><span class="tiny">업로드 12/18</span><span class="st c">D-8</span></div></div></div>
+    <div class="col"><h5>업로드 · 정산 <span>2</span></h5>
+      <div class="cd"><b>OO가전</b><small>12/2 업로드</small><div class="ft"><span class="tiny">입금 예정 12/16</span><span class="st warn">입금 대기</span></div></div>
+      <div class="cd"><b>OO커피</b><small>11/20 업로드</small><div class="ft"><span class="tiny">11/30 입금</span><span class="st ok">완료</span></div></div></div>
+  </div>
+  <p class="tiny" style="margin-top:8px">예시 화면 · 휴대폰에서는 옆으로 밀어서 보세요</p>
+</div></section>
+
+<section class="sec" id="rate"><div class="w split">
+  <div class="rv">
+    <p class="kicker">지금 바로 써보기</p>
+    <h2>내 적정 단가,<br>대략 얼마일까?</h2>
+    <p class="lead">흔히 쓰는 ‘평균 조회수 × 조회당 단가’ 방식으로 범위를 계산해 봅니다. 조회당 단가는 장르·참여율·광고 형태에 따라 크게 달라지니, 실제 받아본 금액이 있다면 그 기준으로 조정해 보세요.</p>
+    <p class="small mut">참고용 계산이며 실제 시세를 보장하지 않습니다. 입력값은 어디에도 저장·전송되지 않습니다.</p>
+  </div>
+  <div class="calc rv">
+    <label for="v">최근 영상 평균 조회수</label>
+    <input type="number" id="v" value="30000" min="0" step="1000" inputmode="numeric">
+    <label for="lo">조회당 단가 (낮게 잡으면)</label>
+    <input type="range" id="lo" min="5" max="100" value="20"><div class="rg"><span>5원</span><b id="lov">20원</b><span>100원</span></div>
+    <label for="hi">조회당 단가 (높게 잡으면)</label>
+    <input type="range" id="hi" min="5" max="150" value="50"><div class="rg"><span>5원</span><b id="hiv">50원</b><span>150원</span></div>
+    <div class="out"><small>브랜디드 영상 1편 예상 범위</small><b id="res">60만 ~ 150만원</b><small id="shorts">쇼츠는 보통 이보다 낮게 잡습니다</small></div>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w">
+  <div class="head rv"><p class="kicker">하는 일</p><h2>협찬 한 건에 필요한 것들</h2></div>
+  <div class="flist rv">
+    <div><b>자동 갱신 미디어킷</b><span>구독자, 평균 조회수, 시청자 구성이 매일 갱신되는 링크. PDF로도 내려받을 수 있어요.</span></div>
+    <div><b>단가 가이드</b><span>내 숫자와 광고 형태별로 제안 범위를 계산하고, 지난 협찬 기록을 기준으로 다듬습니다.</span></div>
+    <div><b>협찬 보드</b><span>문의 → 협의 → 제작 → 업로드 → 입금. 날짜가 다가오면 알려드립니다.</span></div>
+    <div><b>광고 표시 체크</b><span>업로드 전에 ‘유료 광고 포함’ 표시, 설명란 문구 등 기본 항목을 체크리스트로 확인합니다.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>기본은 무료입니다</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan rv"><div class="nm">기본</div><div class="pr">0원</div><p>미디어킷 링크 하나로 시작하세요.</p>
+      <ul class="checks"><li>자동 갱신 미디어킷 링크</li><li>유튜브·인스타 각 1채널</li><li>협찬 보드 카드 5장</li></ul><a class="btn line" href="#join">출시 알림 받기</a></div>
+    <div class="plan main rv"><div class="nm">프로 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">9,900원 <small>/ 월</small></div><p>협찬을 꾸준히 받는다면.</p>
+      <ul class="checks"><li>채널 무제한 연결</li><li>협찬 보드 무제한, 일정·입금 알림</li><li>단가 가이드, 광고 표시 체크</li><li>열람 확인, PDF 내려받기</li></ul><a class="btn" href="#join">대기 등록하기</a></div>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w narrow">
+  <div class="maker rv"><div class="me">J</div><div>
+    <p>주변 크리에이터가 협찬 메일 하나에 답하려고 스튜디오 화면을 열 장 넘게 캡처하는 걸 봤습니다. 숫자는 매일 바뀌는데 소개서는 늘 지난달 것이었고요.</p>
+    <p>광고 매칭 플랫폼을 만들려는 게 아닙니다. 크리에이터가 이미 받는 협찬을 덜 번거롭게 처리하도록 돕는 도구를 만들고 있습니다.</p>
+    <p class="sig">미디어킷 메이커</p>
+  </div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>광고주를 연결해 주나요?</summary><p>아니요. 매칭 플랫폼이 아니라 이미 들어온 협찬을 관리하는 도구입니다. 수수료를 받지 않습니다.</p></details>
+    <details><summary>계정 비밀번호를 줘야 하나요?</summary><p>아니요. 각 서비스의 공식 연동(로그인 후 권한 허용) 방식만 사용합니다.</p></details>
+    <details><summary>구독자가 적어도 쓸 수 있나요?</summary><p>네. 오히려 첫 협찬을 준비하는 단계에서 깔끔한 소개서가 더 도움이 됩니다.</p></details>
+    <details><summary>광고 표시 체크는 법률 검토인가요?</summary><p>아니요. 일반적인 기본 항목을 확인하는 체크리스트이며 법률 자문이 아닙니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var v=document.getElementById('v'),lo=document.getElementById('lo'),hi=document.getElementById('hi');
+function man(n){return n>=10000?(Math.round(n/1000)/10).toLocaleString()+'만':n.toLocaleString()}
+function f(){var a=+lo.value,b=+hi.value;if(b<a){b=a;hi.value=a}
+ document.getElementById('lov').textContent=a+'원';document.getElementById('hiv').textContent=b+'원';
+ var n=Math.max(0,+v.value||0),x=Math.round(n*a/10000)*10000,y=Math.round(n*b/10000)*10000;
+ document.getElementById('res').textContent=n?man(x)+' ~ '+man(y)+'원':'조회수를 넣어 주세요';}
+[v,lo,hi].forEach(function(el){el.addEventListener('input',f)});f();
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>내 미디어킷 링크, 먼저 받아보세요</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 프로 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="mediakit">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>미디어킷</span></div>
-<div class="app"><h4>미디어킷 · @OO채널<small>매일 갱신</small></h4><div class="stats"><div class="stat"><span>구독자</span><b>38.2K</b></div><div class="stat"><span>평균 조회수</span><b>12.4K</b></div><div class="stat"><span>2534 비중</span><b>61%</b></div></div><div class="rows"><div class="r"><span class="dot">O</span><div><b>OO뷰티 브랜드</b><small>제작 중 · 12/18 업로드</small></div><span class="badge">협의 완료</span></div><div class="r"><span class="dot">O</span><div><b>OO식품</b><small>단가 제안 받음</small></div><span class="badge">검토</span></div><div class="r"><span class="dot">O</span><div><b>OO앱</b><small>업로드 완료</small></div><span class="badge">입금 대기</span></div><div class="r"><span class="dot">O</span><div><b>OO의류</b><small>문의 접수</small></div><span class="badge">신규</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">광고주는 최신 숫자를 원하는데, 매번 통계를 캡처해 PDF를 다시 만들고, 협찬 일정·입금은 메모장과 DM에 흩어져 있습니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;협찬 문의 올 때마다 통계 캡처해서 PDF를 새로 만든다.&quot;</p></div><div class="card"><p class="pain">&quot;단가를 얼마 불러야 할지 매번 감으로 정한다.&quot;</p></div><div class="card"><p class="pain">&quot;업로드 날짜, 입금 여부가 DM이랑 메모장에 흩어져 있다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 구독자 1천~30만 유튜버, 인스타그램·블로그 인플루언서.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>미디어킷가 대신 해드리는 일</h2><p class="sub2">숫자가 알아서 갱신되는 크리에이터 미디어킷과 협찬 관리</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>자동 갱신 미디어킷</h3><p>채널 통계가 매일 갱신되는 링크 한 개. 광고주에게 링크만 보내면 됩니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>단가 가이드</h3><p>비슷한 규모 채널의 공개 사례를 참고해 단가를 정하는 계산기를 제공합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>협찬 보드</h3><p>문의 → 협의 → 제작 → 업로드 → 입금 단계를 카드로 관리합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>광고 표시 체크</h3><p>업로드 전 &#x27;유료광고 포함&#x27; 표시 등 기본 체크리스트를 확인합니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>채널 연결</h3><p>유튜브·인스타 공식 연동으로 통계를 불러옵니다. 비밀번호는 받지 않습니다.</p></div><div class="card"><div class="num">2</div><h3>미디어킷 링크 공유</h3><p>매일 갱신되는 링크 하나를 광고주에게 보내면 끝.</p></div><div class="card"><div class="num">3</div><h3>협찬 보드로 관리</h3><p>문의부터 입금까지 카드 한 장으로 관리합니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">미디어킷</div>
-<div class="price">기본 무료 · 프로 월 9,900원</div><div class="fine" style="margin:0">출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>자동 갱신 미디어킷 링크</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>단가 가이드 계산기</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>협찬 보드 (무제한 카드)</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>업로드 전 광고 표시 체크</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>광고를 연결해 주나요?</summary><p>매칭 플랫폼이 아니라 크리에이터의 협찬 업무 도구입니다. 수수료를 떼지 않습니다.</p></details><details><summary>계정 비밀번호를 줘야 하나요?</summary><p>아니요. 공식 연동 방식(공개 통계·공식 API)만 사용할 예정입니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">광고 표시 체크리스트는 일반 안내이며 법률 자문이 아닙니다.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="mediakit">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 미디어킷 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 미디어킷 · 1인 메이커 프로젝트<div>YouTube, Instagram 이름과 로고는 각 회사의 상표이며, 이 서비스와 제휴 관계가 없습니다.</div></div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>협찬 제안서, 이제 링크 하나로</b>기본 무료 · 출시 알림 받기</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

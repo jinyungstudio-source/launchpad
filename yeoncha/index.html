@@ -1,134 +1,142 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>연차노트 - 입사일만 넣으면 끝나는 직원 연차 관리</title><meta name="description" content="직원별 발생 연차와 사용 내역을 한 화면에서 보고, 남은 연차를 직원에게 링크로 알려줍니다."><meta name="theme-color" content="#c2255c">
-<meta property="og:type" content="website"><meta property="og:title" content="연차노트 - 입사일만 넣으면 끝나는 직원 연차 관리"><meta property="og:description" content="직원별 발생 연차와 사용 내역을 한 화면에서 보고, 남은 연차를 직원에게 링크로 알려줍니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/yeoncha/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연차노트 · 입사일만 넣으면 직원 연차가 자동으로 계산·관리</title><meta name="description" content="직원별 발생 연차와 사용·잔여를 한 화면에서. 직원은 링크로 자기 연차를 확인합니다. 직원 5~30명 사업장 사장님과 총무·인사 담당자를 위해."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="연차노트 · 입사일만 넣으면 직원 연차가 자동으로 계산·관리"><meta property="og:description" content="직원별 발생 연차와 사용·잔여를 한 화면에서. 직원은 링크로 자기 연차를 확인합니다. 직원 5~30명 사업장 사장님과 총무·인사 담당자를 위해."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/yeoncha/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/yeoncha/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c2255c'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235c940d'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#c2255c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">연</span>연차노트</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>직원 연차, 입사일만 넣으면 자동으로 계산·관리됩니다</h1><p class="lead">직원별 발생 연차와 사용 내역을 한 화면에서 보고, 남은 연차를 직원에게 링크로 알려줍니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#5c940d}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">연</span>연차노트</a><nav class="links"><a href="#calc">연차 계산기</a><a href="#team">팀 현황</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<style>
+.mon{padding:12px 14px 14px}
+.mon .dh,.mon .mr{display:grid;grid-template-columns:62px repeat(10,1fr);gap:3px;align-items:center}
+.mon .dh span{font-size:10.5px;color:var(--mut2);text-align:center}
+.mon .mr{margin-top:4px}
+.mon .mr b{font-size:12px;font-weight:600}
+.mon .mr i{height:22px;border-radius:4px;background:#f3f1eb;font-style:normal;font-size:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.mon .mr i.v{background:var(--c)}
+.mon .mr i.h{background:#a9c97a}
+.mon .mr i.we{background:transparent}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.cc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.cc label:first-child{margin-top:0}
+.cc input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:var(--paper)}
+.cc .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:18px;border-radius:12px;background:var(--cs);padding:16px}
+.res .big{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res .big small{font-size:16px;font-weight:600;color:var(--mut)}
+.res p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.rule{border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.rule div{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
+.rule div:first-child{border-top:0}
+.rule b{white-space:nowrap}
+.emp td{padding:10px 8px;border-top:1px solid var(--line);font-size:13.5px;white-space:nowrap}
+.emp tr:first-child td{border-top:0;color:var(--mut);font-size:12px}
+.emp td.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.mon .dh,.mon .mr{grid-template-columns:48px repeat(10,1fr);gap:2px}.mon .mr b{font-size:11px}}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">직원 5~30명 사업장 사장님·총무 담당자께</p>
+    <h1>“제 연차 며칠 남았어요?”<br>이제 링크로 답하세요</h1>
+    <p class="lead">입사일이 다 다른 직원들의 연차를 매번 계산할 필요가 없습니다. 입사일만 넣으면 <mark>발생·사용·잔여 연차</mark>가 자동으로 정리되고, 직원은 자기 연차를 링크로 확인합니다.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#calc">무료 연차 계산기 써보기 →</a></div>
+    <ul class="facts"><li>입사일 기준 자동 계산</li><li>직원용 확인 링크</li><li>소멸 전 미리 알림</li></ul>
+  </div>
+  <div id="team">
+    <div class="shot" aria-label="팀 연차 현황 예시">
+      <div class="bar"><b>12월 연차 현황</b><span class="sp">12/21 ~ 12/31 (평일)</span></div>
+      <div class="mon" id="mon"></div>
+      <div class="bar" style="border-top:1px solid var(--line);border-bottom:0"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:5px"></i>연차</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#a9c97a;margin-right:5px"></i>반차</span><span class="sp">이번 주 휴가자 3명</span></div>
+    </div>
+    <div class="shot" style="margin-top:12px">
+      <table class="emp" style="width:100%;border-collapse:collapse"><tr><td>직원</td><td>입사일</td><td class="n">발생</td><td class="n">사용</td><td class="n">잔여</td></tr>
+        <tr><td>김OO</td><td>2021.03.02</td><td class="n">17</td><td class="n">12</td><td class="n"><b>5</b></td></tr>
+        <tr><td>이OO</td><td>2026.04.01</td><td class="n">8</td><td class="n">5</td><td class="n"><b>3</b></td></tr>
+        <tr><td>박OO</td><td>2024.09.16</td><td class="n">15</td><td class="n">4</td><td class="n"><b>11</b> <span class="st warn">촉진</span></td></tr></table>
+    </div>
+    <p class="cap">예시 화면 · 가상의 직원입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper" id="calc"><div class="w split">
+  <div class="rv">
+    <p class="kicker">지금 바로 써보기</p>
+    <h2>입사일만 넣으면<br>연차가 며칠인지</h2>
+    <p class="lead">입사일과 기준일을 넣으면 근속 기간과 발생 연차를 계산합니다. 1년 미만은 매달 1일씩, 1년이 되면 15일, 그 뒤로 2년마다 1일씩 늘어나는 일반 기준으로 계산해요.</p>
+    <div class="rule" style="margin-top:22px">
+      <div><span>1년 미만 (한 달 개근마다)</span><b>1일, 최대 11일</b></div>
+      <div><span>1년 이상 (출근율 80% 이상)</span><b>15일</b></div>
+      <div><span>3년 이상부터 2년마다</span><b>+1일, 최대 25일</b></div>
+    </div>
+    <p class="small mut" style="margin-top:12px">상시 5인 이상 사업장, 입사일 기준의 일반적인 계산입니다. 회계연도 기준 운영, 결근 등 개별 사정은 반영하지 않으며 노무 자문이 아닙니다.</p>
+  </div>
+  <div class="cc rv">
+    <div class="r2"><div><label for="hd">입사일</label><input type="date" id="hd" value="2023-03-02"></div><div><label for="bd">기준일</label><input type="date" id="bd"></div></div>
+    <div class="res"><div class="big" id="ry">-</div><p id="rt"></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="head rv"><p class="kicker">하는 일</p><h2>연차 관리에서 귀찮은 것만 덜어냅니다</h2></div>
+  <div class="flist rv">
+    <div><b>자동 계산</b><span>입사일 기준으로 매달·매년 발생 연차를 자동 계산합니다.</span></div>
+    <div><b>사용 기록</b><span>휴가 날짜를 체크하면 사용·잔여가 갱신되고, 팀 달력에 표시됩니다.</span></div>
+    <div><b>직원 확인 링크</b><span>직원은 가입 없이 링크로 자기 연차만 확인합니다.</span></div>
+    <div><b>소멸 전 알림</b><span>사용하지 않은 연차가 소멸되기 전에 미리 알려드립니다.</span></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>계산기는 무료, 관리는 월정액</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan rv"><div class="nm">연차 계산기 <span class="tg" style="color:var(--ok)">지금 사용 가능</span></div><div class="pr">0원</div><p>이 페이지에서 바로 계산합니다.</p>
+      <ul class="checks"><li>입사일 기준 발생 연차</li><li>근속 기간 계산</li></ul><a class="btn line" href="#calc">계산해 보기</a></div>
+    <div class="plan main rv"><div class="nm">연차노트 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">9,900원 <small>/ 월</small></div><p>직원 30명까지.</p>
+      <ul class="checks"><li>직원별 자동 계산과 사용 기록</li><li>팀 연차 달력</li><li>직원 확인 링크, 소멸 전 알림</li></ul><a class="btn" href="#join">출시 알림 받기</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>법적 판단도 해주나요?</summary><p>아니요. 일반적인 기준으로 계산하는 관리 도구이며 노무 자문이 아닙니다. 특수한 경우는 노무 전문가와 확인해 주세요.</p></details>
+    <details><summary>회계연도 기준으로도 되나요?</summary><p>출시 버전에서 입사일 기준과 회계연도 기준 중 선택할 수 있게 준비하고 있습니다.</p></details>
+    <details><summary>직원도 가입해야 하나요?</summary><p>아니요. 직원은 받은 링크로 자기 연차만 확인합니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var days=[21,22,23,24,28,29,30,31],P=[['김OO',[0,0,1,1,0,0,0,0]],['이OO',[0,0,0,0,0,2,1,1]],['박OO',[2,0,0,0,0,0,0,0]],['최OO',[0,0,0,1,0,0,0,0]],['정OO',[0,0,0,0,0,0,0,0]]];
+var h='<div class="dh"><span></span>'+[21,22,23,24,25,28,29,30,31,''].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div>';
+P.forEach(function(p){h+='<div class="mr"><b>'+p[0]+'</b>';var v=p[1];var row=[v[0],v[1],v[2],v[3],-1,v[4],v[5],v[6],v[7],-2];row.forEach(function(x){h+='<i class="'+(x===1?'v':x===2?'h':x===-1?'':x===-2?'we':'')+'">'+(x===-1?'휴':'')+'</i>'});h+='</div>'});
+document.getElementById('mon').innerHTML=h;
+var hd=document.getElementById('hd'),bd=document.getElementById('bd');
+var t=new Date();bd.value=t.toISOString().slice(0,10);
+function calc(){
+  var a=new Date(hd.value),b=new Date(bd.value);
+  if(isNaN(a)||isNaN(b)||b<a){document.getElementById('ry').textContent='-';document.getElementById('rt').textContent='입사일이 기준일보다 앞이어야 해요.';return}
+  var m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;
+  var y=Math.floor(m/12),n,txt;
+  if(y<1){n=Math.min(m,11);txt='근속 '+m+'개월 · 1년 미만이라 한 달 개근마다 1일씩 발생 (최대 11일)'}
+  else{n=Math.min(25,15+Math.floor((y-1)/2));txt='근속 '+y+'년 '+(m%12)+'개월 · 올해 발생 기준 (출근율 80% 이상 가정)'}
+  document.getElementById('ry').innerHTML=n+'<small>일</small>';document.getElementById('rt').textContent=txt;
+}
+hd.addEventListener('input',calc);bd.addEventListener('input',calc);calc();
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>연차 질문에 엑셀 여는 일, 그만</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="yeoncha">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>연차노트</span></div>
-<div class="app"><h4>연차 현황<small>2026년</small></h4><div class="stats"><div class="stat"><span>직원</span><b>12명</b></div><div class="stat"><span>평균 사용률</span><b>64%</b></div><div class="stat"><span>소멸 예정</span><b>9일</b></div></div><div class="rows"><div class="r"><span class="dot">김</span><div><b>김OO</b><small>15일 중 11일 사용</small></div><span class="badge">잔여 4</span></div><div class="r"><span class="dot">이</span><div><b>이OO</b><small>월차 8개 발생</small></div><span class="badge">잔여 3</span></div><div class="r"><span class="dot">박</span><div><b>박OO</b><small>16일 중 6일 사용</small></div><span class="badge">촉진 대상</span></div><div class="r"><span class="dot">최</span><div><b>최OO</b><small>12/24 연차 신청</small></div><span class="badge">승인</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">입사일마다 연차 발생일이 달라 엑셀로 관리하다 보면 계산이 틀리거나 사용 기록이 흩어집니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;입사일이 다 달라서 연차 계산이 매번 헷갈린다.&quot;</p></div><div class="card"><p class="pain">&quot;직원이 남은 연차를 물을 때마다 엑셀을 연다.&quot;</p></div><div class="card"><p class="pain">&quot;연차 사용 기록이 메신저에 흩어져 있다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 직원 5~30명 사업장 사장님, 총무·인사 담당자.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>연차노트가 대신 해드리는 일</h2><p class="sub2">입사일만 넣으면 끝나는 직원 연차 관리</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>자동 계산</h3><p>입사일 기준 월 단위·연 단위 발생 연차를 계산합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>사용 기록</h3><p>날짜만 체크하면 사용·잔여 연차가 갱신됩니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>직원 공유 링크</h3><p>직원은 링크로 자기 잔여 연차를 확인합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>사용 촉진 알림</h3><p>소멸 예정 연차를 미리 알려드립니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>직원 등록</h3><p>이름과 입사일만 입력합니다.</p></div><div class="card"><div class="num">2</div><h3>사용 기록</h3><p>휴가 날짜를 체크하면 잔여가 갱신됩니다.</p></div><div class="card"><div class="num">3</div><h3>직원 공유</h3><p>직원은 링크로 자기 연차를 확인합니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">연차노트</div>
-<div class="price">월 9,900원</div><div class="fine" style="margin:0">직원 30명까지 · 출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>자동 계산</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>사용 기록</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>직원 공유 링크</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>사용 촉진 알림</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>법적 판단도 해주나요?</summary><p>아니요. 일반적인 기준으로 계산하는 참고용 도구입니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">참고용 계산 도구이며 노무 자문이 아닙니다.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="yeoncha">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 연차노트 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 연차노트 · 1인 메이커 프로젝트</div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>입사일만 넣으면 연차 자동 계산</b>무료 계산기 · 출시 알림</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

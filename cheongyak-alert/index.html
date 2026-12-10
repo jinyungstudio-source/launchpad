@@ -1,134 +1,141 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>청약콕 - 내 조건에 맞는 청약 공고만 골라서 알림</title><meta name="description" content="지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다."><meta name="theme-color" content="#5f3dc4">
-<meta property="og:type" content="website"><meta property="og:title" content="청약콕 - 내 조건에 맞는 청약 공고만 골라서 알림"><meta property="og:description" content="지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/cheongyak-alert/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>청약콕 · 내 조건에 맞는 청약 공고만 골라서 알림</title><meta name="description" content="지역, 평형, 분양가, 특별공급 유형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다. 접수·발표·계약 일정은 캘린더로."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="청약콕 · 내 조건에 맞는 청약 공고만 골라서 알림"><meta property="og:description" content="지역, 평형, 분양가, 특별공급 유형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다. 접수·발표·계약 일정은 캘린더로."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/cheongyak-alert/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/cheongyak-alert/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235f3dc4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b35c00'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#5f3dc4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">청</span>청약콕</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>내 조건에 맞는 청약 공고만 골라서 알려드려요</h1><p class="lead">지역, 무주택 기간, 소득 구간, 원하는 평형을 설정하면 해당하는 새 공고가 뜰 때 알림을 보냅니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#b35c00}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">청</span>청약콕</a><nav class="links"><a href="#alert">알림</a><a href="#cal">일정</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<style>
+.noti{display:grid;gap:10px;max-width:400px;margin:0 auto}
+.nt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);display:grid;grid-template-columns:36px 1fr;gap:12px}
+.nt .ic{width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.nt .tp{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.nt b{display:block;font-size:14.5px;margin:2px 0}
+.nt p{margin:0;font-size:13px;color:var(--ink2)}
+.nt.dim{opacity:.6;box-shadow:none}
+.cfg{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.cfg .f{padding:12px 0;border-top:1px solid var(--line)}
+.cfg .f:first-child{border-top:0;padding-top:0}
+.cfg .l{font-size:13px;color:var(--mut);margin-bottom:8px}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt span{font-size:13.5px;padding:6px 11px;border-radius:8px;border:1px solid var(--line2)}
+.opt span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cal .hd{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal .gr span{min-height:58px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:4px 5px;font-size:11.5px;color:var(--mut)}
+.cal .gr span:nth-child(7n+1){border-left:0}
+.cal .gr span.w{min-height:auto;border-top:0;text-align:center;padding:6px 0;font-weight:600}
+.cal em{display:block;font-style:normal;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 4px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e1{background:var(--cs);color:var(--cd)}.e2{background:var(--oks);color:var(--ok)}.e3{background:#eef2f8;color:#2b4a7a}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">첫 집을 준비하는 2030·신혼부부를 위한</p>
+    <h1>넣을 수 있는 청약만<br>골라서 알려드려요</h1>
+    <p class="lead">공고는 쏟아지는데, 내가 넣을 수 있는 건 몇 개 안 됩니다. 지역·평형·분양가·특별공급 유형을 정해 두면 <mark>조건에 맞는 공고만</mark> 바로 알림이 오고, 접수일은 캘린더에 들어갑니다.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#cal">일정 캘린더 보기 →</a></div>
+    <ul class="facts"><li>조건 맞춤 알림</li><li>접수·발표·계약일 캘린더</li><li>공식 공고 링크</li></ul>
+  </div>
+  <div id="alert">
+    <div class="noti" aria-label="알림 예시">
+      <div class="nt"><span class="ic">콕</span><div><div class="tp"><span>청약콕</span><span>방금</span></div><b>내 조건 새 공고 · OO역 OO 아파트</b><p>84㎡ · 신혼부부 특별공급 · 접수 12/16~17</p></div></div>
+      <div class="nt"><span class="ic">콕</span><div><div class="tp"><span>청약콕</span><span>오전 9:00</span></div><b>접수 D-3 · OO지구 공공분양</b><p>59㎡ · 생애최초 · 12/13 접수 시작</p></div></div>
+      <div class="nt dim"><span class="ic">콕</span><div><div class="tp"><span>청약콕</span><span>어제</span></div><b>당첨자 발표 · OO시 OO단지</b><p>발표일입니다. 공식 사이트에서 확인하세요.</p></div></div>
+    </div>
+    <p class="cap">예시 알림 · 단지명과 일정은 가상입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">이런 적 있으시죠</p>
+    <h2>공고를 놓친 게 아니라,<br>찾을 시간이 없었던 것</h2>
+  </div>
+  <div class="voices rv">
+    <p>청약 공고는 많은데 내가 넣을 수 있는 게 뭔지 모르겠다.</p>
+    <p>접수일을 놓쳐서 넣고 싶던 단지를 못 넣었다.</p>
+    <p>공고문 수십 페이지를 다 읽기가 너무 힘들다.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w split rev">
+  <div class="rv">
+    <p class="kicker">조건 설정</p>
+    <h2>한 번 정해 두면<br>알아서 걸러집니다</h2>
+    <p class="lead">관심 없는 지역, 맞지 않는 평형, 자격이 안 되는 특별공급은 처음부터 빼고 봅니다. 조건은 언제든 바꿀 수 있어요.</p>
+  </div>
+  <div class="cfg rv">
+    <div class="f"><div class="l">지역</div><div class="opt"><span class="on">서울</span><span class="on">경기 남부</span><span>인천</span><span>경기 북부</span></div></div>
+    <div class="f"><div class="l">전용면적</div><div class="opt"><span>~49㎡</span><span class="on">59㎡</span><span class="on">74㎡</span><span class="on">84㎡</span><span>85㎡~</span></div></div>
+    <div class="f"><div class="l">분양가 상한</div><div class="opt"><span>5억</span><span class="on">7억</span><span>9억</span><span>제한 없음</span></div></div>
+    <div class="f"><div class="l">특별공급</div><div class="opt"><span class="on">신혼부부</span><span class="on">생애최초</span><span>다자녀</span><span>청년</span><span>일반공급만</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="cal"><div class="w split">
+  <div class="rv">
+    <p class="kicker">일정 캘린더</p>
+    <h2>접수일, 발표일,<br>계약일까지 한 달력에</h2>
+    <p class="lead">관심 단지의 일정이 자동으로 들어가고, 하루 전에 알림이 옵니다. 휴대폰 캘린더로 내보낼 수도 있어요.</p>
+    <div class="legend" style="display:flex;gap:14px;margin-top:16px;font-size:13px;color:var(--mut)"><span><span class="st c">접수</span></span><span><span class="st ok">발표</span></span><span><span class="st" style="background:#eef2f8;color:#2b4a7a">계약</span></span></div>
+  </div>
+  <div class="cal rv" aria-label="12월 캘린더 예시">
+    <div class="hd"><span>2026년 12월</span><span class="tiny">관심 단지 3곳</span></div>
+    <div class="gr" id="cal"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="head rv"><p class="kicker">하는 일</p><h2>찾는 시간은 줄이고, 판단에 집중하게</h2></div>
+  <div class="flist rv">
+    <div><b>조건 맞춤 알림</b><span>지역·평형·분양가·특별공급 유형에 맞는 새 공고가 뜨면 바로 알려드립니다.</span></div>
+    <div><b>일정 캘린더</b><span>접수일·발표일·계약일을 캘린더에 넣고 하루 전에 알려드립니다.</span></div>
+    <div><b>공고 요약</b><span>공급 규모, 주요 자격, 일정만 먼저 정리합니다. 세부 자격은 원문에서 확인하세요.</span></div>
+    <div><b>공식 링크</b><span>신청은 청약홈 등 공식 사이트에서 직접 하시도록 링크를 붙여 드립니다.</span></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>단순한 요금</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan main rv"><div class="nm">청약콕 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">2,900원 <small>/ 월</small></div><p>언제든 해지할 수 있어요.</p>
+      <ul class="checks"><li>조건 맞춤 새 공고 알림</li><li>접수·발표·계약일 캘린더</li><li>공고 요약과 공식 링크</li></ul><a class="btn" href="#join">출시 알림 받기</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>당첨 확률을 알려주나요?</summary><p>아니요. 공고를 찾아 정리해 드리는 서비스이며 당첨을 예측하거나 보장하지 않습니다.</p></details>
+    <details><summary>청약 신청도 대신 해주나요?</summary><p>아니요. 신청은 공식 사이트에서 직접 하셔야 합니다. 바로 갈 수 있게 링크를 드립니다.</p></details>
+    <details><summary>자격 판단이 정확한가요?</summary><p>입력하신 조건으로 걸러낸 참고 정보입니다. 자격 요건은 반드시 공식 입주자모집공고에서 확인해 주세요.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var ev={8:['e3','OO단지 계약'],13:['e1','OO지구 접수'],16:['e1','OO역 접수'],17:['e1','OO역 접수'],21:['e2','OO지구 발표'],24:['e2','OO역 발표'],30:['e3','OO지구 계약']};
+var h='일월화수목금토'.split('').map(function(d){return '<span class="w">'+d+'</span>'}).join('');
+for(var i=0;i<2;i++)h+='<span></span>';
+for(var d=1;d<=31;d++){var e=ev[d];h+='<span>'+d+(e?'<em class="'+e[0]+'">'+e[1]+'</em>':'')+'</span>'}
+var r=(2+31)%7;if(r)for(var i=r;i<7;i++)h+='<span></span>';
+document.getElementById('cal').innerHTML=h;
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>다음 공고부터 놓치지 마세요</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="cheongyak-alert">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>청약콕</span></div>
-<div class="app"><h4>맞춤 청약 공고<small>조건 3개</small></h4><div class="stats"><div class="stat"><span>이번 달 공고</span><b>27</b></div><div class="stat"><span>내 조건 해당</span><b>4</b></div><div class="stat"><span>접수 임박</span><b>1</b></div></div><div class="rows"><div class="r"><span class="dot">O</span><div><b>OO역 OO 아파트</b><small>84㎡ · 신혼부부 특공</small></div><span class="badge">D-3</span></div><div class="r"><span class="dot">O</span><div><b>OO지구 공공분양</b><small>59㎡ · 생애최초</small></div><span class="badge">D-9</span></div><div class="r"><span class="dot">O</span><div><b>OO시 OO단지</b><small>74㎡ · 일반공급</small></div><span class="badge">D-15</span></div><div class="r"><span class="dot">O</span><div><b>OO 행복주택</b><small>청년 · 임대</small></div><span class="badge">신규</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">청약 공고는 많지만 내가 넣을 수 있는 공고를 찾으려면 공고문을 하나하나 열어봐야 합니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;청약 공고는 쏟아지는데 내가 넣을 수 있는 건 뭔지 모르겠다.&quot;</p></div><div class="card"><p class="pain">&quot;접수일을 놓쳐서 넣고 싶던 단지를 못 넣었다.&quot;</p></div><div class="card"><p class="pain">&quot;공고문 수십 페이지를 다 읽기가 너무 힘들다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 내 집 마련을 준비하는 무주택 2030, 신혼부부.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>청약콕가 대신 해드리는 일</h2><p class="sub2">내 조건에 맞는 청약 공고만 골라서 알림</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>조건 필터</h3><p>지역, 평형, 분양가 범위, 특별공급 유형으로 골라냅니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>일정 캘린더</h3><p>접수일, 발표일, 계약일을 캘린더에 넣어 드립니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>공고 요약</h3><p>공급 규모와 주요 일정을 한 장으로 요약합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>원문 링크</h3><p>청약 신청은 공식 청약 사이트에서 진행합니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>조건 설정</h3><p>지역, 평형, 분양가, 특별공급 유형을 고릅니다.</p></div><div class="card"><div class="num">2</div><h3>새 공고 알림</h3><p>조건에 맞는 공고가 뜨면 바로 알려드립니다.</p></div><div class="card"><div class="num">3</div><h3>일정 캘린더</h3><p>접수·발표·계약일을 캘린더에 넣어 드립니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">청약콕</div>
-<div class="price">월 2,900원</div><div class="fine" style="margin:0">출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>조건 필터</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>일정 캘린더</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>공고 요약</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>원문 링크</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>당첨 확률을 알려주나요?</summary><p>아니요. 공고를 찾아 정리해 드리는 서비스이며 당첨을 예측하거나 보장하지 않습니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">자격 요건과 일정은 반드시 공식 입주자 모집공고에서 확인해 주세요.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="cheongyak-alert">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 청약콕 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 청약콕 · 1인 메이커 프로젝트</div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>내 조건 청약만 알림</b>월 2,900원 예정 · 출시 알림</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

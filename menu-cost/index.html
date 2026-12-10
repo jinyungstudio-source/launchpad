@@ -1,134 +1,161 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>원가계산기 프로 - 재료값이 바뀌면 메뉴 마진이 바로 보이는 원가 관리</title><meta name="description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다."><meta name="theme-color" content="#5c940d">
-<meta property="og:type" content="website"><meta property="og:title" content="원가계산기 프로 - 재료값이 바뀌면 메뉴 마진이 바로 보이는 원가 관리"><meta property="og:description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/menu-cost/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>원가계산기 프로 · 재료값이 오르면 메뉴 마진이 바로 보입니다</title><meta name="description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 모든 메뉴의 원가율이 다시 계산됩니다. 식당, 카페, 베이커리, 도시락 가게를 위해."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="원가계산기 프로 · 재료값이 오르면 메뉴 마진이 바로 보입니다"><meta property="og:description" content="메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 모든 메뉴의 원가율이 다시 계산됩니다. 식당, 카페, 베이커리, 도시락 가게를 위해."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/menu-cost/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/menu-cost/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235c940d'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23087f5b'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#5c940d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">원</span>원가계산기 프로</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>재료값이 오르면 메뉴 마진이 바로 보입니다</h1><p class="lead">메뉴별 레시피와 재료 단가를 한 번 입력하면, 재료값이 바뀔 때마다 원가율과 마진을 다시 계산합니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#087f5b}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">원</span>원가계산기 프로</a><nav class="links"><a href="#try">직접 해보기</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<style>
+.mt td,.mt th{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;white-space:nowrap;text-align:left}
+.mt th{border-top:0;color:var(--mut);font-weight:600;font-size:12px;background:#fcfbf8}
+.mt td.n,.mt th.n{text-align:right;font-variant-numeric:tabular-nums}
+.mt tr.al td{background:#fdf6f5}
+.tw{overflow-x:auto}
+.pl{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;box-shadow:var(--sh)}
+.pl .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pl .hd b{font-size:15px}
+.ing{display:grid;grid-template-columns:1fr 92px 70px;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:14px}
+.ing:first-of-type{border-top:0}
+.ing input{width:100%;font:inherit;font-size:15px;min-height:40px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;text-align:right}
+.ing span.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.ing.h{font-size:12px;color:var(--mut);padding-top:10px;padding-bottom:4px}
+.ing.h span:not(:first-child){text-align:right}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.tot div{padding:14px 16px;border-left:1px solid var(--line)}
+.tot div:first-child{border-left:0}
+.tot small{display:block;font-size:12px;color:var(--mut)}
+.tot b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr2{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:14px}
+.pr2 input{width:110px;font:inherit;font-size:15px;min-height:40px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;text-align:right}
+.warnb{padding:10px 16px;font-size:13.5px;font-weight:600}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">식당·카페·베이커리·도시락 가게 사장님께</p>
+    <h1>재료값은 올랐는데,<br>어떤 메뉴가 손해일까요?</h1>
+    <p class="lead">레시피와 재료 단가를 한 번만 입력하세요. 우유값 하나만 바꿔도 <mark>그 우유가 들어가는 모든 메뉴</mark>의 원가율이 다시 계산되고, 기준을 넘는 메뉴가 빨갛게 표시됩니다.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#try">지금 직접 계산해 보기 →</a></div>
+    <ul class="facts"><li>재료 단가 일괄 반영</li><li>원가율 경고</li><li>가격 인상 시뮬레이션</li></ul>
+  </div>
+  <div>
+    <div class="shot tw" aria-label="메뉴 원가율 예시">
+      <div class="bar"><b>메뉴 원가율</b><span class="sp">기준 35% · 우유 단가 12/8 갱신</span></div>
+      <table class="mt" style="width:100%;border-collapse:collapse">
+        <tr><th>메뉴</th><th class="n">판매가</th><th class="n">원가</th><th class="n">원가율</th></tr>
+        <tr class="al"><td>크림 파스타</td><td class="n">15,000</td><td class="n">5,820</td><td class="n"><span class="st bad">38.8%</span></td></tr>
+        <tr><td>마르게리타 피자</td><td class="n">17,000</td><td class="n">4,960</td><td class="n"><span class="st ok">29.2%</span></td></tr>
+        <tr class="al"><td>스테이크 샐러드</td><td class="n">16,000</td><td class="n">6,240</td><td class="n"><span class="st bad">39.0%</span></td></tr>
+        <tr><td>카페라떼</td><td class="n">5,000</td><td class="n">1,180</td><td class="n"><span class="st ok">23.6%</span></td></tr>
+        <tr><td>아메리카노</td><td class="n">4,500</td><td class="n">740</td><td class="n"><span class="st ok">16.4%</span></td></tr>
+      </table>
+    </div>
+    <p class="cap">예시 화면 · 가상의 가게입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">이런 적 있으시죠</p>
+    <h2>원가 엑셀은 만들어 놓고<br>안 고치게 됩니다</h2>
+  </div>
+  <div class="voices rv">
+    <p>재료값은 오르는데 어떤 메뉴가 손해인지 모르겠다.</p>
+    <p>원가 계산 엑셀은 만들어 놓고 업데이트를 안 하게 된다.</p>
+    <p>가격을 올려야 하나 고민될 때 근거가 없다.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="try"><div class="w split">
+  <div class="rv">
+    <p class="kicker">지금 바로 써보기</p>
+    <h2>크림 파스타 한 접시,<br>직접 계산해 보세요</h2>
+    <p class="lead">재료 단가나 판매가를 바꾸면 원가와 원가율, 한 접시 남는 돈이 바로 다시 계산됩니다. 프로 버전에서는 이 계산이 모든 메뉴에 한꺼번에 적용돼요.</p>
+    <p class="small mut">예시 레시피이며 숫자는 자유롭게 바꿔 보세요. 입력값은 저장·전송되지 않습니다.</p>
+  </div>
+  <div class="pl rv">
+    <div class="hd"><b>크림 파스타 (1인분)</b><span class="tiny">기준 원가율 35%</span></div>
+    <div class="ing h"><span>재료 · 사용량</span><span>단가(원)</span><span>원가</span></div>
+    <div id="ings"></div>
+    <div class="pr2"><span>판매가</span><input type="number" id="price" value="15000" step="500" inputmode="numeric"><span>원</span></div>
+    <div class="tot"><div><small>원가</small><b id="tc">-</b></div><div><small>원가율</small><b id="tr">-</b></div><div><small>한 접시 남는 돈</small><b id="tm">-</b></div></div>
+    <div class="warnb" id="wb"></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="how"><div class="w split rev">
+  <div class="rv">
+    <p class="kicker">사용 방법</p>
+    <h2>처음 한 번만 입력,<br>그다음은 단가만</h2>
+    <ol class="steps" style="margin-top:24px">
+      <li><div><b>레시피 입력</b><span>메뉴별 재료와 사용량을 한 번 입력합니다. 소스처럼 여러 메뉴에 쓰는 반제품도 따로 만들 수 있어요.</span></div></li>
+      <li><div><b>단가 갱신</b><span>거래명세서를 보고 바뀐 재료 단가만 고칩니다.</span></div></li>
+      <li><div><b>경고 확인</b><span>원가율이 기준을 넘는 메뉴, 가격을 올리면 어떻게 되는지 바로 봅니다.</span></div></li>
+    </ol>
+  </div>
+  <div class="shot rv">
+    <div class="bar"><b>우유 1L 단가 변경</b><span class="sp">2,450원 → 2,780원</span></div>
+    <div class="rows" style="border:0;border-radius:0">
+      <div class="row"><div class="grow"><b>카페라떼</b><small>원가율 22.4% → 23.6%</small></div><span class="st warn">+1.2%p</span></div>
+      <div class="row"><div class="grow"><b>크림 파스타</b><small>원가율 37.9% → 38.8%</small></div><span class="st bad">기준 초과</span></div>
+      <div class="row"><div class="grow"><b>바닐라 라떼</b><small>원가율 25.1% → 26.4%</small></div><span class="st warn">+1.3%p</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="head rv"><p class="kicker">하는 일</p><h2>감 대신 숫자로 가격을 정하게</h2></div>
+  <div class="flist rv">
+    <div><b>레시피 원가</b><span>메뉴별 재료와 사용량으로 한 그릇 원가를 계산합니다.</span></div>
+    <div><b>단가 일괄 반영</b><span>재료 단가 하나를 바꾸면 그 재료가 들어간 모든 메뉴가 다시 계산됩니다.</span></div>
+    <div><b>원가율 경고</b><span>정한 기준을 넘는 메뉴를 표시하고, 지난달보다 얼마나 올랐는지 보여줍니다.</span></div>
+    <div><b>가격 인상 시뮬레이션</b><span>판매가를 500원 올리면 원가율과 남는 돈이 어떻게 바뀌는지 미리 봅니다.</span></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>한 메뉴만 바로잡아도 남는 가격</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan rv"><div class="nm">한 메뉴 계산기 <span class="tg" style="color:var(--ok)">지금 사용 가능</span></div><div class="pr">0원</div><p>이 페이지에서 바로 계산합니다.</p>
+      <ul class="checks"><li>재료 6개까지</li><li>원가율, 남는 돈 계산</li></ul><a class="btn line" href="#try">계산해 보기</a></div>
+    <div class="plan main rv"><div class="nm">프로 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">4,900원 <small>/ 월</small></div><p>메뉴 수 제한 없음.</p>
+      <ul class="checks"><li>전 메뉴 레시피 원가</li><li>단가 일괄 반영, 원가율 경고</li><li>가격 인상 시뮬레이션</li></ul><a class="btn" href="#join">출시 알림 받기</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>직원과 같이 쓸 수 있나요?</summary><p>네, 출시 버전에서 직원 계정을 추가해 레시피와 단가를 함께 관리할 수 있게 준비하고 있습니다.</p></details>
+    <details><summary>POS 매출과 연결되나요?</summary><p>지금은 레시피와 단가 기준의 원가 계산에 집중합니다. 판매량 연동은 대기자 의견을 듣고 정하겠습니다.</p></details>
+    <details><summary>쓰던 엑셀을 가져올 수 있나요?</summary><p>재료 목록과 단가는 엑셀로 붙여넣을 수 있게 만들고 있습니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var R=[['생면 150g',['면 1kg',6500,0.15]],['생크림 150ml',['생크림 1L',7800,0.15]],['우유 100ml',['우유 1L',2780,0.1]],['베이컨 60g',['베이컨 1kg',16000,0.06]],['양송이 60g',['양송이 1kg',9000,0.06]],['파마산·마늘·기타',['1인분',1900,1]]];
+var box=document.getElementById('ings');
+box.innerHTML=R.map(function(r,i){return '<div class="ing"><span>'+r[0]+'<br><span class="tiny">'+r[1][0]+' 기준</span></span><input type="number" data-i="'+i+'" value="'+r[1][1]+'" step="100" inputmode="numeric" aria-label="'+r[0]+' 단가"><span class="n" id="c'+i+'"></span></div>'}).join('');
+function f(){var t=0;R.forEach(function(r,i){var u=+box.querySelector('[data-i="'+i+'"]').value||0,c=Math.round(u*r[1][2]);t+=c;document.getElementById('c'+i).textContent=c.toLocaleString()});
+ var p=+document.getElementById('price').value||0,rt=p?t/p*100:0;
+ document.getElementById('tc').textContent=t.toLocaleString()+'원';document.getElementById('tr').textContent=p?rt.toFixed(1)+'%':'-';document.getElementById('tm').textContent=(p-t).toLocaleString()+'원';
+ var wb=document.getElementById('wb');if(rt>35){var need=Math.ceil(t/0.35/500)*500;wb.style.color='var(--bad)';wb.textContent='기준 35%를 넘어요. 판매가를 '+need.toLocaleString()+'원으로 올리면 기준 안으로 들어옵니다.'}else{wb.style.color='var(--ok)';wb.textContent='기준 35% 이내예요.'}}
+box.addEventListener('input',f);document.getElementById('price').addEventListener('input',f);f();
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>이번 달 재료값부터 반영해 보세요</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="menu-cost">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>원가계산기 프로</span></div>
-<div class="app"><h4>메뉴 원가율<small>기준 35%</small></h4><div class="stats"><div class="stat"><span>메뉴</span><b>24개</b></div><div class="stat"><span>평균 원가율</span><b>31.8%</b></div><div class="stat"><span>경고</span><b>3개</b></div></div><div class="rows"><div class="r"><span class="dot">크</span><div><b>크림 파스타</b><small>판매가 15,000원 · 원가 5,820원</small></div><span class="badge">38.8%</span></div><div class="r"><span class="dot">마</span><div><b>마르게리타 피자</b><small>판매가 17,000원 · 원가 4,960원</small></div><span class="badge">29.2%</span></div><div class="r"><span class="dot">스</span><div><b>스테이크 샐러드</b><small>판매가 16,000원 · 원가 6,240원</small></div><span class="badge">39.0%</span></div><div class="r"><span class="dot">아</span><div><b>아메리카노</b><small>판매가 4,500원 · 원가 740원</small></div><span class="badge">16.4%</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">재료값은 계속 오르는데 메뉴별 원가를 다시 계산하기 어려워 손해 보는 메뉴를 늦게 알아챕니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;재료값은 오르는데 어떤 메뉴가 손해인지 모르겠다.&quot;</p></div><div class="card"><p class="pain">&quot;원가 계산 엑셀은 만들어 놓고 업데이트를 안 하게 된다.&quot;</p></div><div class="card"><p class="pain">&quot;가격을 올려야 하나 고민될 때 근거가 없다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 식당, 카페, 베이커리, 도시락 가게 사장님.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>원가계산기 프로가 대신 해드리는 일</h2><p class="sub2">재료값이 바뀌면 메뉴 마진이 바로 보이는 원가 관리</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>레시피 원가</h3><p>메뉴별 재료 사용량으로 원가를 계산합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>단가 일괄 변경</h3><p>재료 단가 하나만 바꾸면 관련 메뉴가 모두 갱신됩니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>경고 표시</h3><p>원가율이 기준을 넘는 메뉴를 표시합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>가격 시뮬레이션</h3><p>판매가를 바꿨을 때 마진을 미리 봅니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>레시피 입력</h3><p>메뉴별 재료와 사용량을 한 번만 입력합니다.</p></div><div class="card"><div class="num">2</div><h3>단가 갱신</h3><p>재료 단가 하나만 바꾸면 모든 메뉴가 다시 계산됩니다.</p></div><div class="card"><div class="num">3</div><h3>경고 확인</h3><p>원가율이 기준을 넘는 메뉴를 바로 확인합니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">원가계산기 프로</div>
-<div class="price">월 4,900원</div><div class="fine" style="margin:0">출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>레시피 원가</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>단가 일괄 변경</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>경고 표시</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>가격 시뮬레이션</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>엑셀로 가져올 수 있나요?</summary><p>네, 재료 목록과 레시피를 엑셀로 가져오고 내보낼 수 있게 만들 예정입니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="menu-cost">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 원가계산기 프로 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 원가계산기 프로 · 1인 메이커 프로젝트</div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>메뉴별 원가율 자동 계산</b>무료 체험 · 출시 알림</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

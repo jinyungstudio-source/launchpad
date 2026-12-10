@@ -1,134 +1,144 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>리뷰답장 - 가게 말투 그대로, 리뷰 답글 초안을 한 번에</title><meta name="description" content="리뷰 내용을 붙여넣으면 가게 말투에 맞춘 답글 초안을 바로 만들어 드립니다. 확인 후 붙여넣기만 하세요."><meta name="theme-color" content="#f08c00">
-<meta property="og:type" content="website"><meta property="og:title" content="리뷰답장 - 가게 말투 그대로, 리뷰 답글 초안을 한 번에"><meta property="og:description" content="리뷰 내용을 붙여넣으면 가게 말투에 맞춘 답글 초안을 바로 만들어 드립니다. 확인 후 붙여넣기만 하세요."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/review-reply/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>리뷰답장 · 쌓여 있는 리뷰 답글, 가게 말투 그대로 초안으로</title><meta name="description" content="리뷰를 붙여넣으면 가게 말투에 맞춘 답글 초안을 바로 만들어 드립니다. 불만 리뷰는 사과와 해결 안내 중심으로. 스마트플레이스·배달앱·지도 리뷰를 관리하는 사장님을 위해."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="리뷰답장 · 쌓여 있는 리뷰 답글, 가게 말투 그대로 초안으로"><meta property="og:description" content="리뷰를 붙여넣으면 가게 말투에 맞춘 답글 초안을 바로 만들어 드립니다. 불만 리뷰는 사과와 해결 안내 중심으로. 스마트플레이스·배달앱·지도 리뷰를 관리하는 사장님을 위해."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/review-reply/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/review-reply/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f08c00'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e67700'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#f08c00}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">리</span>리뷰답장</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>쌓여 있는 리뷰 답글, 매일 아침 초안으로 받아보세요</h1><p class="lead">리뷰 내용을 붙여넣으면 가게 말투에 맞춘 답글 초안을 바로 만들어 드립니다. 확인 후 붙여넣기만 하세요.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#e67700}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">리</span>리뷰답장</a><nav class="links"><a href="#tone">말투 고르기</a><a href="#bad">불만 리뷰</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<style>
+.rv-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.rvw{padding:16px;border-bottom:1px solid var(--line)}
+.rvw .h{display:flex;align-items:center;gap:10px}
+.rvw .h b{font-size:14px}.rvw .h small{color:var(--mut);font-size:12px;display:block}
+.stars{color:#f59f00;letter-spacing:1px;font-size:14px}
+.rvw p{margin:10px 0 0;font-size:14.5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#f1efe9;border-radius:10px;margin:14px 16px 0}
+.seg button{font:inherit;font-size:13.5px;font-weight:600;min-height:38px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.draft{padding:14px 16px 16px}
+.draft .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.draft p{margin:0;padding:12px 14px;border-radius:10px;background:#fff8ec;border:1px solid #f6dcae;font-size:14.5px;min-height:96px;transition:opacity .2s}
+.draft .act{display:flex;gap:8px;margin-top:10px}
+.pair{display:grid;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.box .lb{font-size:12.5px;font-weight:700;margin-bottom:8px}
+.box p{margin:0;font-size:14.5px}
+.box.bad .lb{color:var(--bad)}.box.good .lb{color:var(--ok)}
+.queue .row{gap:12px}
+@media(min-width:960px){.pair{grid-template-columns:1fr 1fr}}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">스마트플레이스·배달앱 리뷰를 직접 챙기는 사장님께</p>
+    <h1>리뷰 답글,<br>쓰는 건 1분이면 됩니다</h1>
+    <p class="lead">답글을 달아야 하는 건 아는데, 매일 수십 개라 손이 안 가죠. 리뷰를 붙여넣으면 <mark>가게 말투 그대로</mark> 답글 초안이 나옵니다. 읽어 보고 고쳐서 직접 올리기만 하세요.</p>
+    <div class="ctas"><a class="btn" href="#join">출시 알림 받기</a><a class="tlink" href="#tone">말투 바꿔 보기 →</a></div>
+    <ul class="facts"><li>친근·정중·유쾌 말투</li><li>불만 리뷰 따로 처리</li><li>등록은 사장님이 직접</li></ul>
+  </div>
+  <div id="tone">
+    <div class="rv-card" aria-label="답글 초안 예시">
+      <div class="rvw"><div class="h"><span class="av">민</span><div><b>민트초코러버</b><small>방문 2회 · 3일 전</small></div><span class="stars" style="margin-left:auto">★★★★★</span></div>
+        <p>양도 많고 사장님이 너무 친절하세요! 크림파스타 진짜 맛있어요. 다음엔 친구들이랑 올게요~</p></div>
+      <div class="seg" role="tablist"><button class="on" data-t="0">친근하게</button><button data-t="1">정중하게</button><button data-t="2">유쾌하게</button></div>
+      <div class="draft"><div class="l"><span>답글 초안</span><span id="len"></span></div><p id="dr"></p>
+        <div class="act"><span class="btn sm line">복사</span><span class="btn sm line">다시 쓰기</span></div></div>
+    </div>
+    <p class="cap">예시 화면 · 리뷰와 답글은 예시입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">이런 적 있으시죠</p>
+    <h2>답글을 안 다는 게 아니라<br>못 다는 겁니다</h2>
+  </div>
+  <div class="voices rv">
+    <p>리뷰 답글 달아야 하는 건 아는데 매일 수십 개라 손이 안 간다.</p>
+    <p>매번 ‘감사합니다’만 쓰니 성의 없어 보인다.</p>
+    <p>불만 리뷰에 뭐라고 답해야 할지 한참 고민한다.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="bad"><div class="w">
+  <div class="head rv"><p class="kicker">불만 리뷰</p><h2>화난 손님에게는, 변명 대신 해결</h2><p>불만 리뷰는 따로 골라내서 사과와 해결 안내 중심으로 초안을 만듭니다. 다른 손님들도 읽는다는 걸 기억하면서요.</p></div>
+  <div class="box rv" style="margin-bottom:14px"><span class="stars">★★☆☆☆</span> <span class="tiny">배달 · 어제</span><p style="margin-top:6px">40분 넘게 걸렸고 면이 다 불어서 왔어요. 맛은 괜찮았는데 아쉽네요.</p></div>
+  <div class="pair rv">
+    <div class="box bad"><div class="lb">피하고 싶은 답글</div><p>주문이 몰려서 어쩔 수 없었습니다. 배달은 저희가 어떻게 할 수 있는 부분이 아니라서요.</p></div>
+    <div class="box good"><div class="lb">리뷰답장 초안</div><p>오래 기다리셨는데 면까지 불어서 도착했다니 정말 죄송합니다. 바쁜 시간대에는 면을 따로 담아 보내는 방식으로 바꿔 보겠습니다. 다음 주문 때 요청사항에 리뷰 닉네임 남겨 주시면 꼭 신경 써서 보내드릴게요.</p></div>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">사용 방법</p>
+    <h2>한꺼번에 붙여넣고,<br>한꺼번에 받기</h2>
+    <ol class="steps" style="margin-top:24px">
+      <li><div><b>말투 정하기</b><span>친근, 정중, 유쾌 중 고르고 자주 쓰는 인사말을 알려 주세요.</span></div></li>
+      <li><div><b>리뷰 붙여넣기</b><span>리뷰 여러 개를 한 번에 붙여넣습니다. 별점이 낮은 리뷰는 따로 표시돼요.</span></div></li>
+      <li><div><b>확인하고 직접 등록</b><span>초안을 고쳐서 각 플랫폼에 직접 올리세요.</span></div></li>
+    </ol>
+  </div>
+  <div class="shot queue rv">
+    <div class="bar"><b>오늘의 리뷰 23개</b><span class="sp">초안 완료 23</span></div>
+    <div class="rows" style="border:0;border-radius:0">
+      <div class="row"><span class="stars" style="font-size:12px">★★★★★</span><div class="grow"><b>“양 많고 맛있어요”</b><small>넉넉하게 드리는 게 저희 자랑이에요…</small></div><span class="st ok">초안</span></div>
+      <div class="row"><span class="stars" style="font-size:12px">★★☆☆☆</span><div class="grow"><b>“배달이 늦었어요”</b><small>오래 기다리게 해드려 정말 죄송합니다…</small></div><span class="st bad">불만</span></div>
+      <div class="row"><span class="stars" style="font-size:12px">★★★★☆</span><div class="grow"><b>“재주문 의사 있음”</b><small>다음에도 맛있게 준비할게요…</small></div><span class="st ok">초안</span></div>
+      <div class="row"><span class="stars" style="font-size:12px">★★★★★</span><div class="grow"><b>“사장님 친절”</b><small>따뜻한 말씀 감사해요…</small></div><span class="st ok">초안</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="head rv"><p class="kicker">하는 일</p><h2>답글에 들어가는 시간만 줄입니다</h2></div>
+  <div class="flist rv">
+    <div><b>가게 말투 학습</b><span>자주 쓰는 인사말과 말투를 기억해서 매번 같은 톤으로 씁니다.</span></div>
+    <div><b>리뷰 내용 반영</b><span>‘크림파스타’, ‘친구들이랑’처럼 리뷰에 나온 말을 짚어서 성의 있게.</span></div>
+    <div><b>불만 리뷰 따로</b><span>낮은 별점은 사과와 해결 안내 중심으로, 변명처럼 들리는 표현은 피합니다.</span></div>
+    <div><b>과장 표현 거르기</b><span>사실과 다른 약속이나 과한 표현, 개인정보가 들어가지 않게 확인합니다.</span></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>하루 300원으로 답글 걱정 끝</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan main rv"><div class="nm">리뷰답장 <span class="tg">대기자 첫 달 무료</span></div><div class="pr">9,900원 <small>/ 월</small></div><p>가게 하나 기준.</p>
+      <ul class="checks"><li>답글 초안 무제한</li><li>말투 설정과 인사말 기억</li><li>불만 리뷰 전용 초안</li></ul><a class="btn" href="#join">출시 알림 받기</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>리뷰를 자동으로 가져오나요? 자동으로 등록하나요?</summary><p>아니요. 각 플랫폼 약관을 지키기 위해 리뷰는 직접 붙여넣고, 답글도 직접 등록하는 방식입니다.</p></details>
+    <details><summary>답글이 다 비슷해지지 않나요?</summary><p>리뷰에 나온 메뉴나 상황을 짚어서 쓰기 때문에 매번 다르게 나옵니다. 마음에 안 들면 다시 쓰기를 누르세요.</p></details>
+    <details><summary>가짜 리뷰도 만들어 주나요?</summary><p>아니요. 답글 초안만 만들며, 리뷰 작성이나 조작은 하지 않습니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var T=['크림파스타 맛있게 드셔 주셔서 너무 기뻐요! 양은 저희 자존심이라 앞으로도 넉넉하게 드릴게요 😊 친구분들이랑 오시는 날 기다리고 있을게요~',
+'두 번이나 찾아 주셔서 진심으로 감사드립니다. 크림파스타를 맛있게 드셨다니 다행입니다. 다음에 친구분들과 방문해 주실 때도 같은 맛과 양으로 정성껏 준비하겠습니다.',
+'크림파스타 맛을 알아봐 주시다니, 저희 주방장이 오늘 하루 종일 웃고 다닐 예정입니다 😄 친구분들 데려오시면 양은 더 든든하게! 진짜로 기다릴게요~'];
+var b=[].slice.call(document.querySelectorAll('.seg button')),dr=document.getElementById('dr');
+function set(i){b.forEach(function(x,j){x.classList.toggle('on',i===j)});dr.style.opacity=0;setTimeout(function(){dr.textContent=T[i];document.getElementById('len').textContent=T[i].length+'자';dr.style.opacity=1},150)}
+b.forEach(function(x,i){x.addEventListener('click',function(){set(i)})});set(0);
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>내일 아침 리뷰부터 덜 부담스럽게</h2><p class="mut" style="margin:0">출시되면 가장 먼저 알려드리고, 대기자에게는 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="review-reply">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>리뷰답장</span></div>
-<div class="app"><h4>오늘의 리뷰 답글<small>말투: 친근</small></h4><div class="stats"><div class="stat"><span>새 리뷰</span><b>23</b></div><div class="stat"><span>초안 완료</span><b>23</b></div><div class="stat"><span>불만 리뷰</span><b>2</b></div></div><div class="rows"><div class="r"><span class="dot">★</span><div><b>★★★★★ &quot;양 많고 맛있어요&quot;</b><small>&quot;넉넉하게 드리는 게 저희 자랑이에요!&quot;</small></div><span class="badge">초안</span></div><div class="r"><span class="dot">★</span><div><b>★★☆☆☆ &quot;배달이 늦었어요&quot;</b><small>&quot;기다리게 해드려 정말 죄송합니다…&quot;</small></div><span class="badge">불만</span></div><div class="r"><span class="dot">★</span><div><b>★★★★☆ &quot;재주문 의사 있음&quot;</b><small>&quot;다음에도 맛있게 준비할게요&quot;</small></div><span class="badge">초안</span></div><div class="r"><span class="dot">★</span><div><b>★★★★★ &quot;사장님 친절&quot;</b><small>&quot;따뜻한 말씀 감사해요&quot;</small></div><span class="badge">초안</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">리뷰 답글이 매출에 도움이 되는 걸 알지만, 매일 수십 개씩 다르게 쓰기는 힘듭니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;리뷰 답글 달아야 하는 건 아는데 매일 수십 개라 손이 안 간다.&quot;</p></div><div class="card"><p class="pain">&quot;매번 &#x27;감사합니다&#x27;만 쓰니 성의 없어 보인다.&quot;</p></div><div class="card"><p class="pain">&quot;불만 리뷰에 뭐라고 답해야 할지 한참 고민한다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 스마트스토어·배달앱·지도 리뷰를 관리하는 사장님과 셀러.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>리뷰답장가 대신 해드리는 일</h2><p class="sub2">가게 말투 그대로, 리뷰 답글 초안을 한 번에</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>말투 설정</h3><p>친근, 정중, 유쾌 등 가게 말투를 정해 두면 그대로 씁니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>불만 리뷰 대응</h3><p>불만 리뷰는 사과와 해결 안내 중심으로 초안을 씁니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>여러 개 한 번에</h3><p>리뷰 여러 개를 붙여넣으면 한꺼번에 답글을 만듭니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>금지어 필터</h3><p>과장이나 민감한 표현을 피하도록 검토합니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>말투 설정</h3><p>친근, 정중, 유쾌 중 가게에 맞는 말투를 고릅니다.</p></div><div class="card"><div class="num">2</div><h3>리뷰 붙여넣기</h3><p>리뷰 여러 개를 한꺼번에 붙여넣습니다.</p></div><div class="card"><div class="num">3</div><h3>초안 확인 후 등록</h3><p>초안을 고쳐서 직접 등록하세요.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">리뷰답장</div>
-<div class="price">월 9,900원</div><div class="fine" style="margin:0">출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>말투 설정</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>불만 리뷰 대응</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>여러 개 한 번에</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>금지어 필터</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>리뷰를 자동으로 가져오나요?</summary><p>아니요. 플랫폼 약관을 지키기 위해 리뷰는 직접 붙여넣고, 답글도 직접 등록합니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="review-reply">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 리뷰답장 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 리뷰답장 · 1인 메이커 프로젝트</div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>리뷰 답글 초안, 가게 말투로</b>월 9,900원 예정 · 출시 알림</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>

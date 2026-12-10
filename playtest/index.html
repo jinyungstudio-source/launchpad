@@ -1,134 +1,162 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>테스트품앗이 - 플레이스토어 비공개 테스트, 개발자끼리 품앗이로 해결</title><meta name="description" content="내 앱을 테스트해 준 만큼 다른 개발자의 앱을 테스트합니다. 14일 유지 여부를 자동으로 체크하고, 서로 실제 피드백을 남깁니다."><meta name="theme-color" content="#2f9e44">
-<meta property="og:type" content="website"><meta property="og:title" content="테스트품앗이 - 플레이스토어 비공개 테스트, 개발자끼리 품앗이로 해결"><meta property="og:description" content="내 앱을 테스트해 준 만큼 다른 개발자의 앱을 테스트합니다. 14일 유지 여부를 자동으로 체크하고, 서로 실제 피드백을 남깁니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/playtest/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테스트품앗이 · 플레이스토어 비공개 테스트 12명·14일, 개발자끼리 서로 해결</title><meta name="description" content="내 앱 테스트를 받은 만큼 다른 개발자의 앱을 테스트합니다. 14일 유지 여부를 매일 확인하고, 이탈하면 예비 인원이 채웁니다. 1인·사이드 프로젝트 안드로이드 개발자를 위해."><meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="website"><meta property="og:title" content="테스트품앗이 · 플레이스토어 비공개 테스트 12명·14일, 개발자끼리 서로 해결"><meta property="og:description" content="내 앱 테스트를 받은 만큼 다른 개발자의 앱을 테스트합니다. 14일 유지 여부를 매일 확인하고, 이탈하면 예비 인원이 채웁니다. 1인·사이드 프로젝트 안드로이드 개발자를 위해."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/playtest/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/playtest/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f9e44'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b8a3e'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>:root{--c:#2f9e44}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#0f1115;background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-.tint{background:color-mix(in srgb,var(--c) 8%,#fff)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eef0f3}
-.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
-.links{display:flex;gap:28px;font-size:15px;color:#4b5563}.links a:hover{color:#0f1115}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;transition:filter .15s,transform .15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
-.btn.sec{background:#fff;color:#0f1115;border:1px solid #d9dde3}.btn.sec:hover{background:#f6f7f9;filter:none}
-.btn:disabled{background:#9aa1ab;cursor:not-allowed}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 88px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent) 0,transparent 62%);pointer-events:none}
-.hero .w{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);padding:5px 12px;border-radius:99px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
-h1{font-size:46px;line-height:1.22;letter-spacing:-.025em;margin:18px 0 18px;font-weight:800}
-.lead{font-size:18.5px;color:#4b5563;margin:0 0 28px;max-width:560px}
-.inline{display:flex;gap:8px;max-width:520px}
-.inline input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
-input[type=email]:focus{outline:3px solid color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
-.consent{display:grid;gap:4px;margin-top:10px;max-width:520px}
-.consent label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#6b7280;line-height:1.5}
-.consent input{margin-top:3px;accent-color:var(--c)}
-.micro{font-size:13px;color:#6b7280;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.micro span:before{content:"✓ ";color:var(--c);font-weight:800}
-.ok{display:none;margin-top:12px;font-weight:700;color:var(--c)}
-.alt{margin-top:18px}
-/* mockup */
-.mock{background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 30px 60px -20px rgba(15,17,21,.25),0 10px 20px -10px rgba(15,17,21,.12);overflow:hidden}
-.chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f6f7f9;border-bottom:1px solid #eceef1}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#dfe2e6}
-.chrome span{margin-left:10px;flex:1;font-size:12px;color:#8a919c;background:#fff;border:1px solid #eceef1;border-radius:7px;padding:3px 10px}
-.app{padding:18px}
-.app h4{margin:0 0 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.app h4 small{font-weight:600;font-size:12px;color:#8a919c}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1px solid #eceef1;border-radius:12px;padding:10px 12px}
-.stat span{display:block;font-size:11.5px;color:#8a919c}.stat b{font-size:20px;letter-spacing:-.02em}
-.rows{border:1px solid #eceef1;border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #f1f2f4;font-size:13.5px}.r:first-child{border-top:0}
-.r .dot{width:28px;height:28px;border-radius:8px;flex:0 0 auto;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:12px}
-.r div{flex:1;min-width:0}.r b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r small{color:#8a919c}
-.badge{font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:3px 8px;border-radius:99px;white-space:nowrap}
-.cap{font-size:12px;color:#9aa1ab;text-align:center;margin-top:10px}
-/* sections */
-section.s{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--c);text-transform:uppercase}
-h2{font-size:34px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
-.sub2{font-size:17px;color:#4b5563;max-width:640px;margin:0}
-.center{text-align:center}.center .sub2{margin:0 auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:26px}
-.card h3{font-size:18px;margin:14px 0 6px;letter-spacing:-.01em}.card p{margin:0;color:#4b5563;font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
-.pain{font-size:17px;font-weight:600;line-height:1.5}.pain:before{content:"“";display:block;font-size:40px;line-height:1;color:var(--c);font-weight:800}
-.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
-.who{margin-top:28px;display:inline-flex;gap:10px;align-items:center;font-size:15px;color:#374151;background:#fff;border:1px solid #eceef1;border-radius:99px;padding:8px 16px}
-/* pricing */
-.price-card{max-width:440px;margin:44px auto 0;background:#fff;border:2px solid var(--c);border-radius:22px;padding:32px;text-align:left;position:relative}
-.ribbon{position:absolute;top:-13px;left:32px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.plan{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}.plan svg{color:var(--c);flex:0 0 auto;margin-top:3px}
-.price-card .btn{width:100%;padding:14px}
-.fine{font-size:12.5px;color:#8a919c;margin-top:12px}
-/* faq */
-.faq{max-width:760px;margin:40px auto 0}
-details{border-bottom:1px solid #eceef1;padding:20px 4px}
-summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:#9aa1ab;line-height:1}
-details[open] summary:after{content:"−"}
-details p{color:#4b5563;margin:10px 0 0}
-/* final */
-.final{background:#0f1115;color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%)}
-.final>*{position:relative}.final h2{color:#fff}.final .sub2{color:#c9cdd3;margin:0 auto 28px}
-.final .inline{margin:0 auto}.final .consent{margin:10px auto 0;text-align:left}.final .consent label{color:#aab0b9}
-.final .ok{color:#fff}
-footer{padding:48px 0 64px;color:#8a919c;font-size:13.5px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.disc{font-size:13px;color:#8a919c;max-width:760px;margin:24px auto 0;text-align:center}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}h1{font-size:36px}.links{display:none}.grid3,.grid2{grid-template-columns:1fr}section.s{padding:72px 0}h2{font-size:28px}.final{padding:48px 22px;border-radius:20px}}
-@media(max-width:520px){h1{font-size:30px}.lead{font-size:17px}.inline{flex-direction:column}.inline .btn{width:100%;padding:13px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:16px}.hero{padding:48px 0 64px}}
-</style></head><body>
-<nav class="nav"><div class="w"><a class="logo" href="#"><span class="mark">테</span>테스트품앗이</a>
-<div class="links"><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">요금</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#join">대기 등록</a></div></nav>
-<header class="hero"><div class="w"><div>
-<span class="pill"><i></i>출시 준비 중 · 얼리버드 모집</span>
-<h1>플레이스토어 비공개 테스트 12명·14일, 개발자끼리 서로 테스트해 해결하세요</h1><p class="lead">내 앱을 테스트해 준 만큼 다른 개발자의 앱을 테스트합니다. 14일 유지 여부를 자동으로 체크하고, 서로 실제 피드백을 남깁니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f1">
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#2b8a3e}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">테</span>테스트품앗이</a><nav class="links"><a href="#how">작동 방식</a><a href="#track">14일 추적</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#join">대기 등록</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-gp" viewBox="0 0 24 24"><path fill="#414141" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
+<symbol id="i-and" viewBox="0 0 24 24"><path fill="#3DDC84" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+</defs></svg>
+<style>
+.grid14{padding:14px 16px 16px}
+.g-head,.g-row{display:grid;grid-template-columns:72px repeat(14,1fr);gap:3px;align-items:center}
+.g-head span{font-size:10px;color:var(--mut2);text-align:center}
+.g-head span:first-child{text-align:left}
+.g-row{margin-top:3px}
+.g-row b{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-row i{display:block;aspect-ratio:1;border-radius:3px;background:#ebe8e0}
+.g-row i.k{background:var(--c)}
+.g-row i.x{background:var(--bad)}
+.g-row i.s{background:#9ccfaa}
+.g-row.res b{color:var(--mut)}
+.today{outline:1.5px solid var(--ink);outline-offset:1px}
+.loop{display:grid;gap:12px}
+.lp{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lp .n{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--cs);color:var(--cd);display:grid;place-items:center;font-weight:800}
+.lp b{display:block}.lp span{color:var(--mut);font-size:14.5px}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;font-size:14px}
+.cr b{font-size:22px;font-variant-numeric:tabular-nums}
+.fb .row{align-items:flex-start}
+.req{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.req div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px}
+.req div:first-child{border-top:0}
+.req b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:420px){.g-head,.g-row{grid-template-columns:54px repeat(14,1fr);gap:2px}.g-row b{font-size:10.5px}.g-head span{font-size:9px}}
+</style>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kicker">1인·사이드 프로젝트 안드로이드 개발자를 위한</p>
+    <h1>비공개 테스트 12명·14일,<br>부탁하지 말고 품앗이하세요</h1>
+    <p class="lead">새 개인 개발자 계정은 프로덕션 출시 전에 비공개 테스트를 거쳐야 합니다. 지인에게 부탁하기는 민망하고, 중간에 한 명만 빠져도 처음부터 다시죠. 테스트품앗이는 <mark>내가 테스트한 만큼 테스트를 받는</mark> 개발자 모임입니다.</p>
+    <div class="ctas"><a class="btn" href="#join">대기 등록하기</a><a class="tlink" href="#how">어떻게 돌아가나요 →</a></div>
+    <ul class="facts"><li>기본 무료</li><li>실제 개발자끼리</li><li>14일 유지 매일 확인</li></ul>
+  </div>
+  <div>
+    <div class="shot" aria-label="14일 유지 현황 예시">
+      <div class="bar"><svg width="16" height="16"><use href="#i-and"/></svg><b>가계부 메이트 · 비공개 테스트</b><span class="sp">Day 9 / 14</span></div>
+      <div class="body" style="padding-bottom:0"><div class="kv"><div><span>유지 중</span><b>12명</b></div><div><span>필요 인원</span><b>12명</b></div><div><span>받은 피드백</span><b>11개</b></div></div></div>
+      <div class="grid14" id="g14"></div>
+      <div class="bar" style="border-top:1px solid var(--line);border-bottom:0"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:5px"></i>유지</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--bad);margin-right:5px"></i>이탈</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#9ccfaa;margin-right:5px"></i>예비 투입</span><span class="sp">12명 이상 유지 중</span></div>
+    </div>
+    <p class="cap">예시 화면 · 가상의 앱과 참여자입니다</p>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w split">
+  <div class="rv">
+    <p class="kicker">출시 전 마지막 관문</p>
+    <h2>코드는 다 짰는데,<br>테스터가 없습니다</h2>
+    <p class="lead">혼자 만든 앱일수록 이 단계에서 멈춥니다. 앱 완성도의 문제가 아니라 사람을 모으는 문제라서요.</p>
+  </div>
+  <div class="rv">
+    <div class="req">
+      <div><span>필요한 테스터</span><b>12명 이상</b></div>
+      <div><span>연속 유지 기간</span><b>14일</b></div>
+      <div><span>대상</span><b>2023.11.13 이후 만든 개인 계정</b></div>
+      <div><span>중간에 이탈하면</span><b>기간이 다시 늘어남</b></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">Google Play 정책은 바뀔 수 있습니다. 최신 내용은 Play Console 도움말을 확인해 주세요.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="w split">
+  <div class="rv">
+    <p class="kicker">작동 방식</p>
+    <h2>주고받는 만큼<br>공정하게</h2>
+    <p class="lead">돈으로 테스터를 사는 게 아니라, 같은 처지의 개발자끼리 서로의 앱을 설치하고 써 봅니다. 그래서 피드백도 진짜입니다.</p>
+    <div class="cr" style="margin-top:24px"><span>내 크레딧<br><span style="color:rgba(255,255,255,.6);font-size:12.5px">다른 앱 테스트 3개 완료</span></span><b>+36</b></div>
+  </div>
+  <div class="loop rv">
+    <div class="lp"><span class="n">1</span><div><b>내 앱 등록</b><span>비공개 테스트 링크와 필요한 인원, 테스트해 줬으면 하는 화면을 적습니다.</span></div></div>
+    <div class="lp"><span class="n">2</span><div><b>다른 앱 테스트하고 크레딧 받기</b><span>설치해서 써 보고 짧은 피드백을 남기면 크레딧이 쌓입니다. 하루 몇 분이면 됩니다.</span></div></div>
+    <div class="lp"><span class="n">3</span><div><b>크레딧으로 내 테스터 받기</b><span>쌓인 크레딧만큼 다른 개발자가 내 앱을 테스트합니다. 필요 인원보다 2명 더 배정해 이탈에 대비합니다.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="track"><div class="w split rev">
+  <div class="rv">
+    <p class="kicker">14일 추적과 피드백</p>
+    <h2>빠지면 바로 채우고,<br>의견은 한곳에</h2>
+    <ul class="checks" style="margin-top:20px">
+      <li>참여자의 설치 유지 여부를 매일 확인</li>
+      <li>이탈이 생기면 예비 인원을 바로 투입</li>
+      <li>12명 아래로 떨어질 것 같으면 미리 알림</li>
+      <li>피드백과 버그 리포트를 화면별로 모아 보기</li>
+    </ul>
+  </div>
+  <div class="shot fb rv">
+    <div class="bar"><b>받은 피드백</b><span class="sp">11개</span></div>
+    <div class="rows" style="border:0;border-radius:0">
+      <div class="row"><span class="av">K</span><div class="grow"><b>“설정 화면 글씨가 작아요”</b><small>dev_kim · 설정 화면 · Day 9</small></div><span class="st warn">개선</span></div>
+      <div class="row"><span class="av">S</span><div class="grow"><b>로그인 후 홈 진입 시 멈춤</b><small>sora_app · Galaxy S21 · Day 9</small></div><span class="st bad">버그</span></div>
+      <div class="row"><span class="av">P</span><div class="grow"><b>“지출 알림 기능 좋네요”</b><small>parkdev · 알림 · Day 8</small></div><span class="st ok">좋음</span></div>
+      <div class="row"><span class="av">L</span><div class="grow"><b>다크 모드에서 그래프가 안 보여요</b><small>lee.codes · 통계 화면 · Day 7</small></div><span class="st bad">버그</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="w">
+  <div class="head rv"><p class="kicker">요금</p><h2>품앗이는 무료입니다</h2><p>출시 전 예정 가격이며, 지금 결제되는 것은 없습니다.</p></div>
+  <div class="plans two">
+    <div class="plan main rv"><div class="nm">품앗이 <span class="tg">기본</span></div><div class="pr">0원</div><p>테스트해 준 만큼 테스트를 받습니다.</p>
+      <ul class="checks"><li>크레딧으로 테스터 배정</li><li>14일 유지 매일 확인, 예비 인원</li><li>피드백·버그 리포트 모음</li></ul><a class="btn" href="#join">대기 등록하기</a></div>
+    <div class="plan rv"><div class="nm">빠른 모집</div><div class="pr">9,900원 <small>/ 앱당</small></div><p>크레딧이 부족하거나 마감이 급할 때.</p>
+      <ul class="checks"><li>크레딧 없이 우선 배정</li><li>그룹 열리는 즉시 시작</li><li>나머지는 품앗이와 같음</li></ul><a class="btn line" href="#join">대기 등록으로 받기</a></div>
+  </div>
+</div></section>
+
+<section class="sec paper"><div class="w narrow">
+  <div class="maker rv"><div class="me">J</div><div>
+    <p>저도 앱을 올리려다 이 단계에서 2주를 날렸습니다. 테스터 모집 글에 댓글로 서로 품앗이하자는 개발자가 정말 많은데, 누가 빠졌는지 확인하고 다시 사람을 구하는 일은 다 수작업이더라고요.</p>
+    <p>그 확인과 재모집을 대신해 주는 도구를 만들고 있습니다. 가짜 테스터나 계정 대여는 하지 않습니다.</p>
+    <p class="sig">테스트품앗이 메이커</p>
+  </div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="w narrow">
+  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>가짜 테스터인가요?</summary><p>아니요. 실제 개발자들이 서로의 앱을 직접 설치하고 사용하며 피드백을 남기는 방식입니다.</p></details>
+    <details><summary>프로덕션 출시 승인을 보장하나요?</summary><p>아니요. 출시 승인은 Google 심사에 달려 있습니다. 테스트 요건을 채우고 피드백으로 앱을 다듬는 과정을 돕습니다.</p></details>
+    <details><summary>하루에 얼마나 시간을 써야 하나요?</summary><p>배정된 앱을 설치해 두고 가끔 열어 써 보는 정도면 됩니다. 피드백은 짧게 남겨도 크레딧이 쌓입니다.</p></details>
+    <details><summary>아이폰도 되나요?</summary><p>지금은 Google Play 비공개 테스트만 다룹니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 기본 이용은 무료입니다.</p></details>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var P=['dev_kim','sora_app','parkdev','lee.codes','min_j','hana.dev','oh_studio','taeyang','jiwoo','codecat','bom_app','yuna.k'];
+var h='<div class="g-head"><span>참여자</span>';for(var d=1;d<=14;d++)h+='<span>'+d+'</span>';h+='</div>';
+P.forEach(function(p,i){h+='<div class="g-row"><b>'+p+'</b>';for(var d=1;d<=14;d++){var c='';if(d<=9){c='k';if(i===4&&d>=6)c='x'}if(i===4&&d>6)c='';h+='<i class="'+c+(d===9?' today':'')+'"></i>'}h+='</div>'});
+h+='<div class="g-row res"><b>예비 1</b>';for(var d=1;d<=14;d++)h+='<i class="'+(d>=6&&d<=9?'s':'')+(d===9?' today':'')+'"></i>';h+='</div>';
+document.getElementById('g14').innerHTML=h;
+})();
+</script>
+
+<section class="join" id="join"><div class="w"><div class="box">
+<h2>첫 품앗이 그룹에 들어오세요</h2><p class="mut" style="margin:0">인원이 모이는 순서대로 그룹을 열고 이메일로 초대합니다. 기본 이용은 무료입니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="playtest">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form>
-<div class="micro"><span>이메일만 남기면 끝</span><span>대기자 첫 달 무료</span><span>스팸 없음</span></div>
-</div><div><div class="mock" aria-hidden="true"><div class="chrome"><i></i><i></i><i></i><span>테스트품앗이</span></div>
-<div class="app"><h4>내 앱 · 비공개 테스트<small>Day 9 / 14</small></h4><div class="stats"><div class="stat"><span>참여 중</span><b>14명</b></div><div class="stat"><span>유지율</span><b>100%</b></div><div class="stat"><span>받은 피드백</span><b>11개</b></div></div><div class="rows"><div class="r"><span class="dot">d</span><div><b>dev_kim</b><small>&quot;설정 화면 글씨가 작아요&quot;</small></div><span class="badge">Day 9</span></div><div class="r"><span class="dot">s</span><div><b>sora_app</b><small>버그 1건 · 로그인 오류</small></div><span class="badge">Day 9</span></div><div class="r"><span class="dot">p</span><div><b>parkdev</b><small>&quot;알림 기능 좋네요&quot;</small></div><span class="badge">Day 8</span></div><div class="r"><span class="dot">예</span><div><b>예비 인원</b><small>대기 2명</small></div><span class="badge">준비됨</span></div></div></div></div>
-<div class="cap">예시 화면 · 출시 버전과 다를 수 있습니다</div></div></div></header>
-<section class="s tint"><div class="w center"><div class="eyebrow">Problem</div><h2>이런 적 있으시죠?</h2><p class="sub2">새 앱마다 테스터 12명을 14일 동안 유지해야 하는데, 지인에게 부탁하기는 미안하고 중간에 이탈하면 처음부터 다시 해야 합니다.</p>
-<div class="grid3"><div class="card"><p class="pain">&quot;테스터 12명 모으려고 지인한테 부탁하기가 민망하다.&quot;</p></div><div class="card"><p class="pain">&quot;10일째에 두 명이 앱을 지워서 처음부터 다시 했다.&quot;</p></div><div class="card"><p class="pain">&quot;테스터가 실제로 앱을 써보긴 했는지 알 수가 없다.&quot;</p></div></div><div class="who"><b>이런 분께</b> 2023년 11월 이후 개인 계정을 만든 1인·사이드 프로젝트 안드로이드 개발자.</div></div></section>
-<section class="s" id="features"><div class="w"><div class="eyebrow">Features</div><h2>테스트품앗이가 대신 해드리는 일</h2><p class="sub2">플레이스토어 비공개 테스트, 개발자끼리 품앗이로 해결</p>
-<div class="grid2"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>크레딧 품앗이</h3><p>다른 앱을 테스트하면 크레딧이 쌓이고, 내 앱 테스터 모집에 씁니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>14일 유지 체크</h3><p>참여자가 앱을 유지하고 있는지 날짜별로 확인합니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>진짜 피드백</h3><p>테스트한 사람은 짧은 사용 후기와 버그를 남겨야 크레딧을 받습니다.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>이탈 대비 예비 인원</h3><p>여유 인원을 함께 모집해 12명 아래로 떨어지지 않게 합니다.</p></div></div></div></section>
-<section class="s tint" id="how"><div class="w center"><div class="eyebrow">How it works</div><h2>3단계면 충분합니다</h2><div class="grid3" style="text-align:left"><div class="card"><div class="num">1</div><h3>내 앱 등록</h3><p>비공개 테스트 링크와 필요한 인원을 등록합니다.</p></div><div class="card"><div class="num">2</div><h3>다른 앱 테스트</h3><p>다른 개발자의 앱을 설치하고 피드백을 남기면 크레딧이 쌓입니다.</p></div><div class="card"><div class="num">3</div><h3>14일 유지 확인</h3><p>참여자의 유지 여부를 매일 확인하고 이탈하면 예비 인원을 채웁니다.</p></div></div></div></section>
-<section class="s" id="pricing"><div class="w center"><div class="eyebrow">Pricing</div><h2>단순한 요금</h2><p class="sub2">출시 전 예정 가격입니다. 지금 결제되는 것은 없습니다.</p>
-<div class="price-card"><span class="ribbon">대기자 혜택 · 첫 달 무료</span><div style="font-weight:700;color:#4b5563">테스트품앗이</div>
-<div class="price">기본 무료(품앗이) · 빠른 모집 앱당 9,900원</div><div class="fine" style="margin:0">출시 후 언제든 해지</div><ul class="plan"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>품앗이 크레딧 무제한</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>14일 유지 체크</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>피드백·버그 리포트 모음</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>빠른 모집 (유료 옵션)</span></li></ul><a class="btn" href="#join">대기자로 먼저 받기</a></div></div></section>
-<section class="s tint" id="faq"><div class="w"><div class="center"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>가짜 테스터인가요?</summary><p>아니요. 실제 개발자들이 서로의 앱을 설치하고 사용하며 피드백을 남기는 방식입니다.</p></details><details><summary>프로덕션 승인을 보장하나요?</summary><p>아니요. 승인 여부는 Google의 심사에 따릅니다.</p></details><details><summary>지금 바로 쓸 수 있나요?</summary><p>아직 출시 전입니다. 대기자가 충분히 모이면 만들고, 출시되면 이메일로 가장 먼저 알려드립니다. 출시하지 않기로 하면 그 사실을 알리고 이메일을 삭제합니다.</p></details><details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 지금은 이메일만 남기시면 됩니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details></div><p class="disc">Google Play 정책은 바뀔 수 있으며, 최신 기준은 Play Console 고객센터를 확인해 주세요.</p></div></section>
-<section class="s" id="join"><div class="w"><div class="final"><h2>출시되면 가장 먼저 알려드릴게요</h2><p class="sub2">대기자에게는 첫 달 무료와 출시 할인 혜택을 먼저 드립니다.</p>
-<form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe" id="f2">
-<input type="hidden" name="entry.315834477" value="playtest">
-<div class="inline"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록하기</button></div>
-<div class="consent"><label><input type="checkbox" name="entry.1193874823" value="동의" required> (필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
-<label><input type="checkbox" name="entry.228410415" value="동의"> (선택) 할인·이벤트 소식 받기</label></div>
-<div class="ok">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</div></form></div></div></section>
-<footer><div class="w"><span>© 2026 테스트품앗이 · 1인 메이커 프로젝트</span><a href="../">다른 출시 예정 서비스 보기 →</a></div></footer>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록</button></div>
+<div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
+<label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
+<p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
+<footer class="foot"><div class="w"><div>© 2026 테스트품앗이 · 1인 메이커 프로젝트<div>Google Play와 Android는 Google LLC의 상표이며, 이 서비스는 Google과 제휴 관계가 없습니다.</div></div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>비공개 테스트 12명·14일</b>개발자끼리 품앗이로 · 무료</span><a class="btn sm" href="#join">대기 등록</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
-<script>document.querySelectorAll('form.wl').forEach(function(f){f.addEventListener('submit',function(){setTimeout(function(){f.querySelector('.ok').style.display='block';f.querySelector('.inline').style.display='none'},400)})});</script>
+<script src="../assets/lp.js"></script>
 </body></html>
