@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>nomen · 손님이 AI에게 물을 때, 우리 가게 이름이 나오는지 매주 확인</title><meta name="description" content="nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더."><meta name="theme-color" content="#f7f6f2">
 <meta property="og:type" content="website"><meta property="og:site_name" content="nomen"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="nomen · 손님이 AI에게 물을 때, 우리 가게 이름이 나오는지 매주 확인"><meta property="og:description" content="nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
-<meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=3">
+<meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=4">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "nomen", "description": "nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더.", "url": "https://jinyungstudio-source.github.io/launchpad/ai-radar/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko"}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141414'/><path d='M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/><circle cx='23.6' cy='8.6' r='3.3' fill='%23f0532c'/></svg>">
@@ -381,7 +381,7 @@ var D=[
  {ic:'i-ppx',intro:'출처 6곳을 참고한 답변입니다.',it:[['A카페','블로그 후기 다수'],['D카페','작은 놀이 공간'],['C커피','넓은 매장']],rate:'1번',miss:1},
  {ic:'i-gem',intro:'아이와 가기 좋은 연남동 카페입니다.',it:[['B베이커리','오전 방문 추천'],['온기커피','2층 좌석이 넓어요',1],['A카페','키즈 메뉴']],rate:'2번'}
 ];
-var tabs=[].slice.call(document.querySelectorAll('.hm-tab')),cur=0,auto=true;
+var tabs=[].slice.call(document.querySelectorAll('.hm-tab')),cur=0,auto=location.hash!=='#og';
 function show(k){cur=k;tabs.forEach(function(t,i){t.classList.toggle('on',i===k);t.setAttribute('aria-selected',i===k)});var d=D[k];
  document.getElementById('aic').innerHTML='<svg width="16" height="16"><use href="#'+d.ic+'"/></svg>';
  document.getElementById('intro').textContent=d.intro;document.getElementById('rate').textContent=d.rate;
