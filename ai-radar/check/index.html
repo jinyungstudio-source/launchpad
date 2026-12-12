@@ -386,7 +386,8 @@ function running(){step(2);showOnly('s2');var li=[].slice.call($('rs').children)
 function finishRun(cb){clearInterval(timer);var li=[].slice.call($('rs').children);li.forEach(function(x){x.className='dn'});$('pb').style.width='100%';setTimeout(cb,RM?0:500)}
 
 function mark(t){var s=esc(t);[st.n].concat(st.alias).filter(Boolean).forEach(function(k){s=s.split(esc(k)).join('<mark>'+esc(k)+'</mark>')});return s}
-function result(r){step(3);showOnly(['s3','su']);
+var lastId='';
+function result(r){step(3);showOnly(['s3','su']);lastId=r.id||'';
  var gen=r.results.filter(function(x){return x.kind==='general'}),hit=gen.filter(function(x){return x.mentioned}).length,ok=gen.filter(function(x){return !x.error}).length;
  $('rmeta').innerHTML='<span><svg width="13" height="13"><use href="#i-gem"/></svg>'+esc(r.engine||'Gemini')+'</span><span>'+esc(st.n)+' · '+esc(st.a)+' · '+esc(st.b)+'</span><span>'+new Date(r.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</span>';
  $('rbig').innerHTML=hit?'질문 '+ok+'개 중 <em>'+hit+'개</em>에서<br>우리 가게가 불렸습니다':'질문 '+ok+'개에서<br>우리 가게는 <em>한 번도</em> 불리지 않았습니다';
@@ -402,7 +403,7 @@ function result(r){step(3);showOnly(['s3','su']);
  var rows=rv.map(function(x){return [x.name,x.count,0]});rows.push([st.n+' (우리)',hit,1]);rows.sort(function(a,b){return b[1]-a[1]});
  $('rr').innerHTML=rv.length?rows.map(function(x){return '<div class="'+(x[2]?'me':'')+'"><span>'+esc(x[0])+'</span><span class="b"><i data-w="'+Math.round(x[1]/mx*100)+'"></i></span><em>'+x[1]+'</em></div>'}).join(''):'<p class="box-s" style="margin:0">답변에서 가게 이름을 뽑지 못했습니다.</p>';
  setTimeout(function(){[].forEach.call($('rr').querySelectorAll('i'),function(i){i.style.width=i.dataset.w+'%'})},200);
- $('rs2').innerHTML=(r.sources||[]).length?r.sources.map(function(s){return '<span>'+esc(s.domain)+'<b>'+s.count+'</b></span>'}).join(''):'<p class="box-s" style="margin:0">이번 답변에는 출처 표시가 없었습니다.</p>';
+ $('rs2').innerHTML=(r.sources||[]).length?r.sources.map(function(s){return '<span>'+esc(s.domain)+'<b>'+s.count+'</b></span>'}).join(''):'<p class="box-s" style="margin:0">'+(r.grounded===false?'이번 체크는 검색 없이, Gemini가 이미 알고 있는 정보만으로 답했습니다. 그래서 출처가 없습니다. 전체 리포트는 검색이 켜진 상태로 측정합니다.':'이번 답변에는 출처 표시가 없었습니다.')+'</p>';
  var acts=(ins.actions&&ins.actions.length)?ins.actions:defaultActs(r,hit);
  $('ra').innerHTML=acts.slice(0,3).map(function(a,i){return '<div class="act"><span class="n">'+(i+1)+'</span><div><b>'+esc(a.title)+'</b>'+(a.why?'<p><i>근거</i>'+esc(a.why)+'</p>':'')+(a.how?'<p><i>방법</i>'+esc(a.how)+'</p>':'')+'</div></div>'}).join('');
  $('uph').innerHTML=hit?'Gemini 한 번으로는 <em>'+hit+'/'+ok+'</em>.<br>다른 AI에서는 어떨까요?':'Gemini에서는 0번.<br><em>원인부터 정확히</em> 찾아보세요.';
@@ -420,7 +421,7 @@ function fallback(kind){step(3);showOnly(['sx','su']);
  $('uph').innerHTML='결과를 <em>이메일로</em><br>보내드릴게요.'}
 
 $('wl').addEventListener('submit',function(){var em=$('em').value;
- if(window.NOMEN_API){try{fetch(window.NOMEN_API,{method:'POST',body:JSON.stringify({action:'lead',email:em,consent:true,marketing:this.querySelector('[name="entry.228410415"]').checked,store:payload(),checkId:''})})}catch(e){}}
+ if(window.NOMEN_API){try{fetch(window.NOMEN_API,{method:'POST',body:JSON.stringify({action:'lead',email:em,consent:true,marketing:this.querySelector('[name="entry.228410415"]').checked,store:payload(),checkId:lastId})})}catch(e){}}
  setTimeout(function(){$('wl').style.display='none';$('done').style.display='block';$('donep').textContent=em+'로 48시간 안에 전체 리포트를 보내드릴게요.'},400)});
 $('share').onclick=function(){var u='https://jinyungstudio-source.github.io/launchpad/ai-radar/',t='우리 가게가 AI 답변에 나오는지 20초 만에 확인해 볼 수 있어요.';
  if(navigator.share)navigator.share({title:'nomen',text:t,url:u}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+u);this.textContent='링크를 복사했어요'}};
