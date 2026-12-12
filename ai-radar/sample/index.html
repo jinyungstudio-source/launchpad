@@ -1,35 +1,331 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>카페 온도 · nomen 리포트</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>리포트 견본 · 카페 하로 주간 AI 노출 리포트 · nomen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:title" content="nomen 주간 AI 노출 리포트 견본">
+<meta property="og:description" content="질문 30개 × AI 3곳 × 5회. 어디서 불리고 어디서 빠지는지, 누가 왜 대신 불리는지, 이번 주 무엇을 고칠지.">
+<meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141414'/><path d='M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/><circle cx='23.6' cy='8.6' r='3.3' fill='%23e5492a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#141414;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.w{max-width:760px;margin:0 auto;padding:32px 18px 60px}
-.top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#4a4945}
-.top i{width:26px;height:26px;border-radius:7px;background:#e5492a;display:grid;place-items:center}
-h1{font-size:28px;line-height:1.3;letter-spacing:-.03em;margin:22px 0 6px}.meta{color:#76746e;font-size:14px;margin:0}
-.card{background:#fff;border:1px solid #e6e2d9;border-radius:14px;padding:20px;margin-top:16px}
-h2{font-size:17px;margin:0 0 12px;letter-spacing:-.02em}
-.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.score .big{font-size:52px;font-weight:800;letter-spacing:-.04em;color:#e5492a;line-height:1}
-.big small{font-size:.45em;color:#76746e;font-weight:600}
-.egs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
-.eg{border:1px solid #efece5;border-radius:11px;padding:12px 14px;display:grid;gap:6px}.eg .big{font-size:26px;font-weight:800}.eg small{color:#76746e;font-size:13px}
-.bar{display:block;height:6px;background:#efece5;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#e5492a;border-radius:3px}
-ol.rv,ul.src{list-style:none;margin:0;padding:0}
-.rv li,.src li{display:grid;grid-template-columns:24px 1fr 120px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ede6;font-size:15px}
-.src li{grid-template-columns:1fr 50px}.n{color:#9a978f;font-size:13px;font-weight:700}.ct{text-align:right;color:#76746e;font-size:14px}
-.todo{margin:0;padding-left:20px}.todo li{margin:6px 0}
-.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}td{padding:9px 8px;border-bottom:1px solid #f0ede6;vertical-align:top}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}.ok{background:#fdeee9;color:#c73a1e}.no{background:#f3f1ec;color:#8a877f}.er{background:#fde8e8;color:#b42318}
-.mut{color:#76746e}.mock{background:#fff4e0;color:#7a4d0b;border-radius:10px;padding:10px 14px;font-size:14px}
-.foot{color:#9a978f;font-size:13px;margin-top:24px}
-@media(max-width:520px){h1{font-size:23px}.egs{grid-template-columns:repeat(3,1fr);gap:6px}.eg{padding:10px}.eg b{font-size:13px}.rv li{grid-template-columns:22px 1fr 60px 40px}}
-</style></head><body><div class="w">
-<div class="top"><svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="#141414"/><path d="M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.6" cy="8.6" r="3.3" fill="#e5492a"/></svg><b style="font-family:'Inter Tight',sans-serif;font-size:19px;letter-spacing:-.045em;color:#141414">nomen</b><span style="color:#9a978f;font-weight:500">AI노출레이더</span></div>
-<h1>카페 온도 · nomen 리포트</h1><p class="meta">성수동 · 카페 · 2026-12-12 17:32 측정</p><p class="mock">예시 리포트입니다. 실제 AI 답변이 아니라 화면 확인용 가짜 데이터입니다.</p>
-<div class="card"><div class="score"><span class="big">73<small>%</small></span><span>질문 30번 중 <b>22번</b> 언급</span></div><div class="egs"><div class="eg"><b>ChatGPT</b><span class="big">8<small>/10</small></span><span class="bar"><i style="width:80%"></i></span><small>평균 1.9번째</small></div><div class="eg"><b>Gemini</b><span class="big">8<small>/10</small></span><span class="bar"><i style="width:80%"></i></span><small>평균 2.0번째</small></div><div class="eg"><b>Perplexity</b><span class="big">6<small>/10</small></span><span class="bar"><i style="width:60%"></i></span><small>평균 2.7번째</small></div></div></div>
-<div class="card"><h2>우리 대신 추천된 곳</h2><ol class="rv"><li><span class="n">1</span><span class="nm">오렌지빛</span><span class="bar"><i style="width:100%"></i></span><span class="ct">14회</span></li><li><span class="n">2</span><span class="nm">소금창고</span><span class="bar"><i style="width:100%"></i></span><span class="ct">14회</span></li><li><span class="n">3</span><span class="nm">밀물</span><span class="bar"><i style="width:93%"></i></span><span class="ct">13회</span></li><li><span class="n">4</span><span class="nm">브릭하우스</span><span class="bar"><i style="width:79%"></i></span><span class="ct">11회</span></li><li><span class="n">5</span><span class="nm">숲속서재</span><span class="bar"><i style="width:79%"></i></span><span class="ct">11회</span></li><li><span class="n">6</span><span class="nm">레몬트리</span><span class="bar"><i style="width:71%"></i></span><span class="ct">10회</span></li><li><span class="n">7</span><span class="nm">모래정원</span><span class="bar"><i style="width:71%"></i></span><span class="ct">10회</span></li><li><span class="n">8</span><span class="nm">하얀계단</span><span class="bar"><i style="width:64%"></i></span><span class="ct">9회</span></li><li><span class="n">9</span><span class="nm">느린오후</span><span class="bar"><i style="width:57%"></i></span><span class="ct">8회</span></li></ol></div>
-<div class="card"><h2>AI가 참고한 출처</h2><ul class="src"><li><span class="nm">diningcode.com</span><span class="ct">21회</span></li><li><span class="nm">map.kakao.com</span><span class="ct">20회</span></li><li><span class="nm">instagram.com</span><span class="ct">19회</span></li><li><span class="nm">mangoplate.com</span><span class="ct">15회</span></li><li><span class="nm">blog.naver.com</span><span class="ct">12회</span></li><li><span class="nm">m.place.naver.com</span><span class="ct">10회</span></li></ul></div>
-<div class='card'><h2>이번 주 할 일</h2><ol class='todo'><li>AI가 네이버 블로그 후기를 자주 근거로 씁니다. 최근 3개월 방문 후기가 몇 개인지 확인하고, 손님에게 후기 부탁 문구를 매장에 두세요.</li><li>지도·플레이스 정보가 근거로 쓰입니다. 소개글에 손님이 실제로 묻는 말(예: 조용한, 주차, 단체석)을 그대로 넣으세요.</li><li>AI가 대신 추천한 곳(오렌지빛, 소금창고, 밀물)의 후기·소개글에 반복되는 단어를 비교해, 우리 가게에도 해당하면 소개글에 반영하세요.</li><li>2주 뒤 같은 질문으로 다시 측정해 바뀐 점을 확인하세요. AI 답변은 매번 조금씩 달라지므로 한 번의 결과로 판단하지 마세요.</li></ol></div>
-<div class="card"><h2>질문별 결과</h2><div class="tbl"><table><tr><td>ChatGPT</td><td>성수동 노트북 하기 좋은 카페</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 오렌지빛, 브릭하우스, 소금창고</td></tr><tr><td>ChatGPT</td><td>성수동 디저트 맛있는 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">오렌지빛, 카페 온도, 숲속서재</td></tr><tr><td>ChatGPT</td><td>성수동 조용한 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">오렌지빛, 카페 온도, 소금창고, 느린오후</td></tr><tr><td>ChatGPT</td><td>성수동 카페 추천해줘</td><td><span class="tag ok">2번째</span></td><td class="mut">오렌지빛, 카페 온도, 레몬트리, 밀물</td></tr><tr><td>ChatGPT</td><td>성수동에서 카페 어디가 좋아?</td><td><span class="tag ok">3번째</span></td><td class="mut">숲속서재, 소금창고, 카페 온도</td></tr><tr><td>ChatGPT</td><td>성수동 데이트하기 좋은 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">소금창고, 카페 온도, 오렌지빛, 하얀계단</td></tr><tr><td>ChatGPT</td><td>성수동 혼자 가기 좋은 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">숲속서재, 카페 온도, 브릭하우스, 느린오후</td></tr><tr><td>ChatGPT</td><td>성수동 카페 가성비 좋은 곳</td><td><span class="tag no">없음</span></td><td class="mut">밀물, 하얀계단, 소금창고, 숲속서재</td></tr><tr><td>ChatGPT</td><td>성수동 분위기 좋은 카페 알려줘</td><td><span class="tag no">없음</span></td><td class="mut">밀물, 숲속서재, 오렌지빛, 레몬트리</td></tr><tr><td>ChatGPT</td><td>성수동 카페 현지인 추천</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 모래정원, 소금창고, 오렌지빛</td></tr><tr><td>Gemini</td><td>성수동 노트북 하기 좋은 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">브릭하우스, 카페 온도, 모래정원, 소금창고</td></tr><tr><td>Gemini</td><td>성수동 디저트 맛있는 카페</td><td><span class="tag ok">3번째</span></td><td class="mut">모래정원, 오렌지빛, 카페 온도, 밀물</td></tr><tr><td>Gemini</td><td>성수동 조용한 카페</td><td><span class="tag ok">3번째</span></td><td class="mut">하얀계단, 레몬트리, 카페 온도</td></tr><tr><td>Gemini</td><td>성수동 카페 추천해줘</td><td><span class="tag no">없음</span></td><td class="mut">오렌지빛, 레몬트리, 모래정원</td></tr><tr><td>Gemini</td><td>성수동에서 카페 어디가 좋아?</td><td><span class="tag ok">2번째</span></td><td class="mut">숲속서재, 카페 온도, 밀물</td></tr><tr><td>Gemini</td><td>성수동 데이트하기 좋은 카페</td><td><span class="tag ok">2번째</span></td><td class="mut">브릭하우스, 카페 온도, 밀물, 모래정원</td></tr><tr><td>Gemini</td><td>성수동 혼자 가기 좋은 카페</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 밀물, 느린오후</td></tr><tr><td>Gemini</td><td>성수동 카페 가성비 좋은 곳</td><td><span class="tag no">없음</span></td><td class="mut">브릭하우스, 소금창고, 밀물, 하얀계단</td></tr><tr><td>Gemini</td><td>성수동 분위기 좋은 카페 알려줘</td><td><span class="tag ok">2번째</span></td><td class="mut">브릭하우스, 카페 온도, 숲속서재, 레몬트리</td></tr><tr><td>Gemini</td><td>성수동 카페 현지인 추천</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 느린오후, 오렌지빛, 레몬트리</td></tr><tr><td>Perplexity</td><td>성수동 노트북 하기 좋은 카페</td><td><span class="tag no">없음</span></td><td class="mut">모래정원, 소금창고, 숲속서재, 브릭하우스</td></tr><tr><td>Perplexity</td><td>성수동 디저트 맛있는 카페</td><td><span class="tag ok">4번째</span></td><td class="mut">모래정원, 오렌지빛, 하얀계단, 카페 온도</td></tr><tr><td>Perplexity</td><td>성수동 조용한 카페</td><td><span class="tag ok">4번째</span></td><td class="mut">모래정원, 레몬트리, 하얀계단, 카페 온도</td></tr><tr><td>Perplexity</td><td>성수동 카페 추천해줘</td><td><span class="tag no">없음</span></td><td class="mut">밀물, 모래정원, 느린오후, 오렌지빛</td></tr><tr><td>Perplexity</td><td>성수동에서 카페 어디가 좋아?</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 하얀계단, 밀물, 소금창고</td></tr><tr><td>Perplexity</td><td>성수동 데이트하기 좋은 카페</td><td><span class="tag no">없음</span></td><td class="mut">숲속서재, 오렌지빛, 느린오후, 레몬트리</td></tr><tr><td>Perplexity</td><td>성수동 혼자 가기 좋은 카페</td><td><span class="tag ok">1번째</span></td><td class="mut">카페 온도, 레몬트리, 느린오후, 브릭하우스</td></tr><tr><td>Perplexity</td><td>성수동 카페 가성비 좋은 곳</td><td><span class="tag ok">3번째</span></td><td class="mut">느린오후, 브릭하우스, 카페 온도</td></tr><tr><td>Perplexity</td><td>성수동 분위기 좋은 카페 알려줘</td><td><span class="tag ok">3번째</span></td><td class="mut">레몬트리, 하얀계단, 카페 온도</td></tr><tr><td>Perplexity</td><td>성수동 카페 현지인 추천</td><td><span class="tag no">없음</span></td><td class="mut">소금창고, 오렌지빛, 숲속서재, 밀물</td></tr></table></div></div>
-<p class="foot">AI 답변은 질문할 때마다 달라질 수 있습니다. 이 리포트는 측정 시점의 결과이며 특정 순위를 보장하지 않습니다. ChatGPT·Gemini·Perplexity는 각 회사의 상표이며 제휴 관계가 없습니다.</p>
-</div></body></html>
+:root{--ink:#141414;--ink2:#3a3936;--mut:#74726c;--line:#e6e3dc;--line2:#d4d0c6;--paper:#fff;--bg:#f7f6f2;--seal:#e5492a;--sealD:#c73a1e;--sealS:#fdeee9;--ok:#1f7a4d;--okS:#e3f3ea;--warn:#8a5a0b;--warnS:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.f{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"ss01"}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.95);border-bottom:1px solid var(--line);backdrop-filter:none}
+.bar .in{max-width:1080px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:12px}
+.bar .lg{display:flex;align-items:center;gap:9px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.045em;text-decoration:none}
+.bar .tag{font-size:12.5px;font-weight:700;color:var(--warn);background:var(--warnS);padding:4px 9px;border-radius:6px}
+.bar .r{margin-left:auto;display:flex;gap:8px}
+.bar .r a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.bar .r .p{background:var(--ink);color:#fff}
+.bar .r .s{border:1px solid var(--line2)}
+.doc{max-width:1080px;margin:0 auto;padding:36px 20px 80px}
+.cover{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.cover small{display:block;font-size:14px;color:var(--mut);margin-bottom:8px}
+.cover h1{margin:0;font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1.2}
+.cover h1 span{color:var(--mut);font-weight:700}
+.cover dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:14px}
+.cover dt{color:var(--mut)}.cover dd{margin:0;font-weight:600;text-align:right}
+.sec{margin-top:52px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh b{font-family:"Inter Tight",sans-serif;font-size:14px;color:var(--seal);font-weight:800}
+.sh h2{margin:0;font-size:24px;letter-spacing:-.03em}
+.sd{margin:0 0 20px;color:var(--mut);font-size:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.pad{padding:22px}
+.sum{display:grid;grid-template-columns:1.2fr 1fr;gap:0}
+.sum>div{padding:24px}
+.sum>div+div{border-left:1px solid var(--line)}
+.sum .lead{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.65;margin:0}
+.sum .lead em{font-style:normal;color:var(--sealD);font-weight:800}
+.find{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.find li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;line-height:1.6}
+.find li i{font-style:normal;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.find .g i{background:var(--okS);color:var(--ok)}.find .b i{background:var(--sealS);color:var(--sealD)}.find .w i{background:var(--warnS);color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.kpis>div{padding:20px 22px;border-left:1px solid var(--line)}
+.kpis>div:first-child{border-left:0}
+.kpis small{display:block;font-size:13px;color:var(--mut);margin-bottom:8px;line-height:1.35}
+.kpis b{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.kpis b small{display:inline;font-size:.45em;color:inherit;margin:0 0 0 2px}
+.kpis em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:8px}
+.up{color:var(--ok)}.dn{color:var(--sealD)}.nt{color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+table{width:100%;border-collapse:collapse}
+.tb th{font-size:12.5px;color:var(--mut);font-weight:600;text-align:left;padding:0 10px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tb td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb .n{text-align:right;font-family:"Inter Tight",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb th.n{text-align:right}
+.eng{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.heat td.h{text-align:center;font-weight:700;border-radius:7px;border:3px solid #fff;font-variant-numeric:tabular-nums}
+.heat th{text-align:center}.heat th:first-child{text-align:left}
+.verdict{font-size:13px;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px}
+.sov{display:grid;gap:12px}
+.sov div{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:14.5px}
+.sov .b{height:10px;border-radius:5px;background:#ece7dd;overflow:hidden}
+.sov .b i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.sov .me{font-weight:800;color:var(--sealD)}.sov .me .b i{background:var(--seal)}
+.sov em{font-style:normal;text-align:right;font-weight:800;font-family:"Inter Tight",sans-serif}
+.attr td.c{text-align:center;font-family:"Inter Tight",sans-serif;font-weight:700}
+.dotc{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 6px;border-radius:6px;font-size:13px}
+.src .b{height:8px;border-radius:4px;background:#ece7dd;overflow:hidden;min-width:60px}.src .b i{display:block;height:100%;background:var(--ink)}
+.st{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.st.g{background:var(--okS);color:var(--ok)}.st.b{background:var(--sealS);color:var(--sealD)}.st.w{background:var(--warnS);color:var(--warn)}.st.x{background:#efede7;color:var(--mut)}
+.acts{display:grid;gap:14px}
+.act{display:grid;grid-template-columns:56px 1fr 220px;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.act .no{display:grid;place-items:start center;padding-top:22px;background:#191714;color:#fff;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:20px}
+.act .bd{padding:20px 22px}
+.act h3{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.45}
+.act p{margin:8px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.65}
+.act p i{font-style:normal;font-weight:800;color:var(--mut);margin-right:8px;font-size:13px}
+.act .sd2{padding:20px 22px;border-left:1px solid var(--line);background:#faf8f3;display:grid;gap:10px;align-content:start;font-size:13.5px}
+.act .sd2 div{display:flex;justify-content:space-between;gap:10px}
+.act .sd2 span{color:var(--mut)}.act .sd2 b{text-align:right}
+.prev{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.prev>div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px}
+.prev b{display:block;margin-bottom:4px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.quote .q{font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quote .q b{color:var(--ink)}
+.quote blockquote{margin:12px 0 0;padding:14px 16px;background:#faf8f3;border-radius:12px;font-size:15px;line-height:1.8;color:var(--ink2)}
+.quote mark{background:var(--sealS);color:var(--sealD);font-weight:800;padding:1px 4px;border-radius:4px;box-shadow:inset 0 -2px 0 var(--seal)}
+.quote u{text-decoration:none;border-bottom:1.5px dashed #a9a395}
+.quote .nt2{margin-top:12px;font-size:14px;color:var(--ink2)}
+.quote .nt2 b{color:var(--sealD)}
+.meth{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.meth>div{padding:20px 22px;border-left:1px solid var(--line)}
+.meth>div:first-child{border-left:0}
+.meth h4{margin:0 0 8px;font-size:15px}
+.meth p,.meth li{font-size:14px;color:var(--ink2);line-height:1.7;margin:0}
+.meth ul{margin:0;padding-left:18px}
+.cta{margin-top:56px;background:#191714;color:#f3eee5;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0;font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:28px;letter-spacing:-.035em;line-height:1.3}
+.cta p{margin:8px 0 0;color:#cfc8bc}
+.cta a{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 10px 0 22px;border-radius:14px;background:var(--seal);color:#fff;font-weight:700;font-size:16.5px;text-decoration:none}
+.cta a span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(0,0,0,.18)}
+.foot{margin-top:40px;font-size:13px;color:var(--mut);line-height:1.7}
+.chart text{font-family:"Pretendard Variable",sans-serif;font-size:12px;fill:#8a867d}
+@media(max-width:900px){
+ .sum{grid-template-columns:1fr}.sum>div+div{border-left:0;border-top:1px solid var(--line)}
+ .kpis{grid-template-columns:repeat(2,1fr)}.kpis>div{border-top:1px solid var(--line)}.kpis>div:nth-child(odd){border-left:0}.kpis>div:first-child{grid-column:1/-1;border-top:0}
+ .two{grid-template-columns:1fr}
+ .act{grid-template-columns:44px 1fr}.act .sd2{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);grid-template-columns:1fr 1fr}
+ .act .no{font-size:17px}
+ .meth{grid-template-columns:1fr}.meth>div{border-left:0;border-top:1px solid var(--line)}.meth>div:first-child{border-top:0}
+ .prev{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .bar .in{padding:0 14px;gap:8px}.bar .r .s{display:none}.bar .tag{display:none}
+ .doc{padding:26px 14px 60px}
+ .cover{grid-template-columns:1fr}.cover h1{font-size:29px}.cover dd{text-align:left}
+ .sec{margin-top:42px}.sh h2{font-size:21px}
+ .sum>div,.pad{padding:18px}.sum .lead{font-size:17px}
+ .kpis>div{padding:16px}.kpis b{font-size:28px}
+ .sov div{grid-template-columns:96px 1fr 38px;font-size:13.5px}
+ .tb td{font-size:14px;padding:12px 8px}.tb th{padding:0 8px 10px}
+ .act .bd{padding:16px}.act .sd2{padding:14px 16px;grid-template-columns:1fr}
+ .cta{padding:24px 20px}.cta h2{font-size:22px}.cta a{width:100%;justify-content:space-between}
+ .hide-m{display:none}
+}
+@media print{.bar,.cta{display:none}body{background:#fff}.card,.act,.quote{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-gem" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1C7DFF"/><stop offset=".55" stop-color="#8A6CF0"/><stop offset="1" stop-color="#E5679B"/></linearGradient><symbol id="i-gpt" viewBox="0 0 24 24"><path fill="#0d0d0d" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path fill="url(#g-gem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol><symbol id="i-ppx" viewBox="0 0 24 24"><path fill="#1FB8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></symbol><symbol id="i-naver" viewBox="0 0 24 24"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></symbol></defs></svg>
+<div class="bar"><div class="in">
+  <a class="lg" href="../"><svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="#141414"/><path d="M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.6" cy="8.6" r="3.3" fill="#e5492a"/></svg>nomen</a>
+  <span class="tag">견본 · 가상의 가게</span>
+  <div class="r"><a class="s" href="../">서비스 소개</a><a class="p" href="../#start">우리 가게 체크</a></div>
+</div></div>
+
+<main class="doc">
+  <header class="cover">
+    <div><small>주간 AI 노출 리포트 · 50주차</small><h1>카페 하로 <span>· 연남동 카페</span></h1></div>
+    <dl><dt>측정 기간</dt><dd>2026.12.07 – 12.13</dd><dt>측정 설계</dt><dd>질문 30 × AI 3곳 × 5회</dd><dt>분석한 답변</dt><dd>450개 + 네이버 표본 10회</dd><dt>발행</dt><dd>12월 14일 월요일</dd></dl>
+  </header>
+
+  <section class="sec">
+    <div class="sh"><b>01</b><h2>이번 주 요약</h2></div>
+    <p class="sd">한 문장 진단과 핵심 지표</p>
+    <div class="card">
+      <div class="sum">
+        <div><p class="lead">카페 하로는 ‘작업·공부’ 질문에서는 동네 1위로 불리지만, <em>주차·데이트·저녁</em> 질문에서는 거의 불리지 않습니다. 실력 문제가 아니라 <em>정보 문제</em>입니다. AI가 참고하는 지도·블로그에 주차 정보가 없고, 영업시간이 틀리게 적혀 있습니다.</p></div>
+        <div><ul class="find">
+          <li class="g"><i>강</i><span>작업·공부 질문 언급률 65%. 경쟁 가게 중 가장 높고, 3주째 1위로 가장 먼저 불립니다.</span></li>
+          <li class="b"><i>약</i><span>주차 질문 45번 중 1번. 실제로는 주차 2대가 가능하지만 어느 출처에도 그 정보가 없습니다.</span></li>
+          <li class="w"><i>오류</i><span>ChatGPT·Perplexity가 마감 시간을 22시로 안내 중(실제 23시). 저녁 질문에서 빠지는 원인으로 보입니다.</span></li>
+        </ul></div>
+      </div>
+      <div class="kpis">
+        <div><small>언급률<br>답변 450개 중 불린 비율</small><b>31<small>%</small></b><em class="up">지난주 27% → 4%p ↑</em></div>
+        <div><small>첫 번째로<br>불린 비율</small><b>9<small>%</small></b><em class="up">1%p ↑</em></div>
+        <div><small>불렸을 때<br>평균 순위</small><b>2.4<small>위</small></b><em class="up">0.3위 앞당김</em></div>
+        <div><small>동네 점유율<br>모든 가게 언급 중</small><b>14<small>%</small></b><em class="nt">2위 · 1위는 22%</em></div>
+        <div><small>AI가 아는<br>정보 정확도</small><b>5<small>/7</small></b><em class="dn">영업시간·주차 틀림</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>02</b><h2>8주 추이</h2></div>
+    <p class="sd">언급률은 오르는 중이지만, 1위와의 차이는 아직 8%p입니다</p>
+    <div class="card pad">
+      <svg class="chart" viewBox="0 0 720 230" style="width:100%;height:auto;display:block" role="img" aria-label="8주 언급률 추이">
+        <g stroke="#ece8df"><line x1="40" y1="30" x2="710" y2="30"/><line x1="40" y1="80" x2="710" y2="80"/><line x1="40" y1="130" x2="710" y2="130"/><line x1="40" y1="180" x2="710" y2="180"/></g>
+        <text x="0" y="34">40%</text><text x="0" y="84">30%</text><text x="0" y="134">20%</text><text x="0" y="184">10%</text>
+        <polyline fill="none" stroke="#b9b4a8" stroke-width="2" stroke-dasharray="5 5" points="40,64 135,60 231,58 327,55 422,57 518,52 614,50 710,50"/>
+        <polyline fill="none" stroke="#e5492a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="40,155 135,150 231,148 327,140 422,132 518,124 614,115 710,95"/>
+        <circle cx="710" cy="95" r="5" fill="#e5492a"/><circle cx="710" cy="50" r="4" fill="#b9b4a8"/>
+        <text x="618" y="88" style="fill:#c73a1e;font-weight:800">31%</text><text x="618" y="44" style="font-weight:700">39%</text>
+        <g><text x="30" y="214">43주</text><text x="125" y="214">44</text><text x="221" y="214">45</text><text x="317" y="214">46</text><text x="412" y="214">47</text><text x="508" y="214">48</text><text x="604" y="214">49</text><text x="684" y="214">50주</text></g>
+        <line x1="518" y1="24" x2="518" y2="190" stroke="#141414" stroke-dasharray="2 4"/><text x="526" y="198" style="fill:#141414;font-weight:700">48주: 플레이스 소개글 수정</text>
+      </svg>
+      <div class="legend"><span><i style="background:#e5492a"></i>카페 하로 언급률</span><span><i style="background:#b9b4a8"></i>동네 1위 연남 브루어스</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>03</b><h2>AI별 성과</h2></div>
+    <p class="sd">AI마다 참고하는 출처가 달라 결과도 다릅니다</p>
+    <div class="card pad scroll"><table class="tb" style="min-width:620px">
+      <tr><th>AI</th><th class="n">언급률</th><th class="n">평균 순위</th><th class="n">첫 번째</th><th>주로 참고한 출처</th><th class="n">지난주 대비</th></tr>
+      <tr><td><span class="eng"><svg width="16" height="16"><use href="#i-gpt"/></svg>ChatGPT</span></td><td class="n">38%</td><td class="n">2.1위</td><td class="n">12%</td><td>네이버 블로그, 리스트형 기사</td><td class="n up">+6%p</td></tr>
+      <tr><td><span class="eng"><svg width="14" height="14"><use href="#i-gem"/></svg>Gemini</span></td><td class="n">33%</td><td class="n">2.3위</td><td class="n">10%</td><td>구글 지도 리뷰, 네이버 블로그</td><td class="n up">+3%p</td></tr>
+      <tr><td><span class="eng"><svg width="14" height="14"><use href="#i-ppx"/></svg>Perplexity</span></td><td class="n">21%</td><td class="n">3.0위</td><td class="n">4%</td><td>블로그, 인스타그램, 카카오맵</td><td class="n up">+2%p</td></tr>
+      <tr><td><span class="eng"><svg width="12" height="12"><use href="#i-naver"/></svg>네이버 AI 브리핑</span></td><td class="n">3/10</td><td class="n">–</td><td class="n">–</td><td>네이버 플레이스 리뷰 (표본)</td><td class="n nt">같음</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>04</b><h2>질문 유형별 노출 지도</h2></div>
+    <p class="sd">손님이 무엇을 찾을 때 불리고, 무엇을 찾을 때 빠지는지</p>
+    <div class="card pad scroll"><table class="tb heat" id="heat" style="min-width:560px"></table>
+      <div class="legend"><span><i style="background:#e5492a"></i>50% 이상</span><span><i style="background:#f4a08d"></i>30–49%</span><span><i style="background:#fbd6cb"></i>15–29%</span><span><i style="background:#fdeee9"></i>1–14%</span><span><i style="background:#f1eee7"></i>0%</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>05</b><h2>경쟁 분석</h2></div>
+    <p class="sd">같은 질문에서 누가 대신 불리고, 어떤 말과 함께 불리는지</p>
+    <div class="two">
+      <div class="card pad">
+        <p style="margin:0 0 4px;font-weight:800">동네 점유율</p><p style="margin:0 0 16px;font-size:13px;color:var(--mut)">AI 답변에 등장한 모든 가게 언급 중 비율</p>
+        <div class="sov">
+          <div><span>연남 브루어스</span><span class="b"><i style="width:100%"></i></span><em>22%</em></div>
+          <div class="me"><span>카페 하로</span><span class="b"><i style="width:64%"></i></span><em>14%</em></div>
+          <div><span>포근 베이커리</span><span class="b"><i style="width:55%"></i></span><em>12%</em></div>
+          <div><span>숲길 로스터스</span><span class="b"><i style="width:45%"></i></span><em>10%</em></div>
+          <div><span>오후 세시</span><span class="b"><i style="width:36%"></i></span><em>8%</em></div>
+          <div><span style="color:var(--mut)">그 외 23곳</span><span class="b"><i style="width:100%;background:#cfcabf"></i></span><em style="color:var(--mut)">34%</em></div>
+        </div>
+      </div>
+      <div class="card pad scroll">
+        <p style="margin:0 0 4px;font-weight:800">어떤 말과 함께 불리나</p><p style="margin:0 0 12px;font-size:13px;color:var(--mut)">가게 이름 바로 옆에 붙은 표현의 횟수</p>
+        <table class="tb attr" id="attr" style="min-width:380px"></table>
+      </div>
+    </div>
+    <div class="prev">
+      <div><b>연남 브루어스가 1위인 이유</b>‘주차’, ‘넓은 좌석’, ‘키즈 메뉴’ 세 가지 표현이 블로그 후기와 구글 지도 리뷰 양쪽에 반복해서 등장합니다. 가족·주말 질문을 거의 모두 가져갑니다.</div>
+      <div><b>카페 하로가 이길 수 있는 곳</b>‘조용함’, ‘콘센트’에서는 이미 압도적입니다. 실제로 있는 ‘주차 2대’, ‘유모차 진입’ 정보만 보이게 해도 아이 동반·주차 질문 12개에서 경쟁할 수 있습니다.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>06</b><h2>AI가 참고한 출처</h2></div>
+    <p class="sd">AI 답변에 인용되거나 검색 근거로 쓰인 곳, 그리고 그곳의 우리 가게 상태</p>
+    <div class="card pad scroll"><table class="tb src" style="min-width:640px">
+      <tr><th>출처</th><th style="width:28%">인용 비중</th><th class="n">%</th><th>우리 가게 상태</th><th>판정</th></tr>
+      <tr><td>네이버 블로그</td><td><div class="b"><i style="width:100%"></i></div></td><td class="n">41%</td><td>후기 23건. ‘조용함’ 14건, ‘주차’ 언급 0건</td><td><span class="st w">보강</span></td></tr>
+      <tr><td>구글 지도 리뷰·프로필</td><td><div class="b"><i style="width:46%"></i></div></td><td class="n">19%</td><td>프로필 있음. 편의 정보(주차·유아 시설) 비어 있음</td><td><span class="st b">빈칸</span></td></tr>
+      <tr><td>인스타그램</td><td><div class="b"><i style="width:29%"></i></div></td><td class="n">12%</td><td>계정 있음. 게시물 위치 태그 사용 20%</td><td><span class="st w">보강</span></td></tr>
+      <tr><td>리스트형 기사·큐레이션</td><td><div class="b"><i style="width:27%"></i></div></td><td class="n">11%</td><td>“연남동 작업 카페” 글 2곳에 등장, 그 외 없음</td><td><span class="st x">기회</span></td></tr>
+      <tr><td>카카오맵</td><td><div class="b"><i style="width:22%"></i></div></td><td class="n">9%</td><td>영업시간이 예전 정보(22시)로 남아 있음</td><td><span class="st b">오류</span></td></tr>
+      <tr><td>공식 홈페이지</td><td><div class="b"><i style="width:2%"></i></div></td><td class="n">0%</td><td>없음</td><td><span class="st x">선택</span></td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>07</b><h2>AI가 아는 정보, 맞나요?</h2></div>
+    <p class="sd">가게 이름으로 직접 물었을 때 AI가 한 설명을 실제 정보와 비교했습니다</p>
+    <div class="card pad scroll"><table class="tb" style="min-width:640px">
+      <tr><th>항목</th><th>실제</th><th>AI가 한 말</th><th>어디서</th><th>판정</th></tr>
+      <tr><td>위치</td><td>연남동, 홍대입구역 3번 출구 7분</td><td>같음</td><td>3곳 모두</td><td><span class="st g">맞음</span></td></tr>
+      <tr><td>대표 메뉴</td><td>핸드드립, 소금빵</td><td>같음</td><td>3곳 모두</td><td><span class="st g">맞음</span></td></tr>
+      <tr><td>분위기</td><td>조용함, 2층 좌석</td><td>같음</td><td>3곳 모두</td><td><span class="st g">맞음</span></td></tr>
+      <tr><td>콘센트·와이파이</td><td>있음</td><td>있음</td><td>ChatGPT, Gemini</td><td><span class="st g">맞음</span></td></tr>
+      <tr><td>가격대</td><td>음료 5,000~7,000원</td><td>“6천 원대”</td><td>Gemini</td><td><span class="st g">맞음</span></td></tr>
+      <tr><td>영업시간</td><td>11:00–23:00</td><td>“22시 마감”</td><td>ChatGPT, Perplexity</td><td><span class="st b">틀림</span></td></tr>
+      <tr><td>주차</td><td>건물 뒤 2대 가능</td><td>“주차 공간 없음”</td><td>ChatGPT</td><td><span class="st b">틀림</span></td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>08</b><h2>이번 주 실행 계획</h2></div>
+    <p class="sd">효과가 큰 순서입니다. 모두 사장님이 직접, 무료로 할 수 있는 일만 골랐습니다</p>
+    <div class="acts">
+      <div class="act"><div class="no">1</div><div class="bd"><h3>구글 지도 프로필에 주차·유아 시설 정보를 채우세요</h3><p><i>근거</i>주차 질문 45번 중 1번만 불림. Gemini 답변 근거의 19%가 구글 지도이고, 1위 가게는 프로필에 ‘주차 가능’이 표시되어 있습니다.</p><p><i>방법</i>구글 비즈니스 프로필 → 정보 수정 → 편의시설에서 ‘주차’, ‘유아용 의자’를 켜고, 주차 공간 사진 1장을 “건물 뒤 주차 2대” 설명과 함께 올립니다.</p></div><div class="sd2"><div><span>영향 받는 질문</span><b>12개</b></div><div><span>예상 효과</span><b class="dn">큼</b></div><div><span>걸리는 시간</span><b>10분</b></div><div><span>다음 주 확인</span><b>주차 질문 언급률</b></div></div></div>
+      <div class="act"><div class="no">2</div><div class="bd"><h3>카카오맵과 네이버 플레이스의 영업시간을 23시로 맞추세요</h3><p><i>근거</i>ChatGPT·Perplexity가 “22시 마감”으로 안내 중. 출처를 따라가면 카카오맵의 예전 정보입니다. ‘늦게까지 하는 카페’ 질문 30번 중 1번.</p><p><i>방법</i>카카오맵 장소 정보 수정 요청, 네이버 스마트플레이스 영업시간 확인. 블로그 고정 글에도 “밤 11시까지”를 적어 둡니다.</p></div><div class="sd2"><div><span>영향 받는 질문</span><b>5개</b></div><div><span>예상 효과</span><b class="dn">큼</b></div><div><span>걸리는 시간</span><b>5분</b></div><div><span>다음 주 확인</span><b>정보 정확도</b></div></div></div>
+      <div class="act"><div class="no">3</div><div class="bd"><h3>플레이스 소개글에 손님이 묻는 말 그대로 강점을 적으세요</h3><p><i>근거</i>1위 가게는 ‘유모차’, ‘키즈’라는 단어와 함께 아이 동반 질문에서 9번 불렸습니다. 카페 하로의 소개글에는 해당 표현이 없습니다.</p><p><i>방법</i>“유모차 그대로 들어올 수 있어요. 건물 뒤 주차 2대. 밤 11시까지.”처럼 짧은 문장 세 개를 소개글 첫머리에 넣습니다.</p></div><div class="sd2"><div><span>영향 받는 질문</span><b>9개</b></div><div><span>예상 효과</span><b>중간</b></div><div><span>걸리는 시간</span><b>10분</b></div><div><span>다음 주 확인</span><b>아이 동반 언급률</b></div></div></div>
+      <div class="act"><div class="no">4</div><div class="bd"><h3>자주 받는 질문 5개를 블로그 글 하나로 정리하세요</h3><p><i>근거</i>AI 답변 근거의 41%가 네이버 블로그. 질문·답 형식의 글은 AI가 문장을 그대로 가져가기 쉽습니다.</p><p><i>방법</i>“주차 되나요? / 아이랑 가도 되나요? / 몇 시까지 하나요? / 작업해도 되나요? / 단체 가능한가요?”에 한두 문장씩 답한 글을 올리고 고정합니다.</p></div><div class="sd2"><div><span>영향 받는 질문</span><b>14개</b></div><div><span>예상 효과</span><b>중간</b></div><div><span>걸리는 시간</span><b>30분</b></div><div><span>다음 주 확인</span><b>블로그 인용 비중</b></div></div></div>
+    </div>
+    <div class="card pad" style="margin-top:14px">
+      <p style="margin:0 0 10px;font-weight:800">지난주 할 일 점검</p>
+      <table class="tb"><tr><td style="width:56%">플레이스 소개글에 ‘콘센트 많음’, ‘2층 조용함’ 추가</td><td><span class="st g">완료</span></td><td>작업·공부 질문 언급률 58% → 65%</td></tr>
+      <tr><td>인스타그램 게시물에 위치 태그 달기</td><td><span class="st w">일부</span></td><td>변화 아직 없음, 2주 더 지켜봅니다</td></tr></table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>09</b><h2>실제 답변에서 본 것</h2></div>
+    <p class="sd">숫자 뒤의 원문. 리포트의 모든 답변은 원문으로 확인할 수 있습니다</p>
+    <div class="two">
+      <div class="quote"><div class="q"><svg width="15" height="15"><use href="#i-gpt"/></svg><b>ChatGPT</b> · “연남동 주차 되는 카페 있어?” · 3회차</div>
+        <blockquote>연남동은 골목이 좁아 주차가 어려운 편이에요. <u>연남 브루어스</u>는 건물 주차 2대가 가능하고, <u>오후 세시</u>는 근처 공영주차장을 이용하면 편해요. 카페 하로는 주차 공간이 없어 대중교통을 추천해요.</blockquote>
+        <p class="nt2"><b>틀린 정보</b>로 우리 가게가 오히려 제외되었습니다. 할 일 1·3번과 연결됩니다.</p></div>
+      <div class="quote"><div class="q"><svg width="14" height="14"><use href="#i-gem"/></svg><b>Gemini</b> · “연남동 조용히 작업하기 좋은 카페” · 1회차</div>
+        <blockquote>조용히 작업하기 좋은 곳으로는 <mark>카페 하로</mark>가 자주 꼽혀요. 2층 좌석 간격이 넓고 콘센트가 많다는 후기가 많습니다. <u>숲길 로스터스</u>도 오전에는 한적한 편이에요.</blockquote>
+        <p class="nt2">후기 속 ‘콘센트’, ‘2층’이라는 <b>구체적인 표현</b>이 그대로 추천 이유가 되었습니다.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><b>10</b><h2>측정 방법과 한계</h2></div>
+    <p class="sd">숫자를 어떻게 셌는지 모두 공개합니다</p>
+    <div class="card meth">
+      <div><h4>질문</h4><p>업종·동네·강점을 바탕으로 손님 말투의 질문 30개를 만들고, 매주 같은 질문을 씁니다. 일반 추천, 상황, 속성, 가격, 시간대, 가게 이름 질문으로 나눕니다.</p></div>
+      <div><h4>측정과 판정</h4><ul><li>AI마다 같은 질문을 5번, 새 대화로 묻습니다.</li><li>답변에 가게 이름이나 등록한 별칭이 나오면 ‘불림’.</li><li>순위는 답변 안에서 가게가 나온 순서입니다.</li><li>점유율은 모든 가게 언급 중 우리 가게의 비율입니다.</li></ul></div>
+      <div><h4>한계</h4><p>AI의 대답은 사용자 위치, 로그인 상태, 시점에 따라 달라질 수 있습니다. 네이버 AI 브리핑은 자동 수집하지 않고 표본으로 확인합니다. 결과는 ‘가능성’을 보여줄 뿐 순위를 보장하지 않습니다.</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div><h2>우리 가게는 어떨까요?</h2><p>Gemini에게 20초 만에 무료로 물어볼 수 있습니다.</p></div>
+    <a href="../#start">무료로 체크하기<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <p class="foot">이 리포트는 견본입니다. ‘카페 하로’를 비롯한 가게 이름과 모든 수치는 형식을 보여드리기 위한 가상의 예시이며, 실제 가게나 실제 AI 답변이 아닙니다.<br>ChatGPT, Gemini, Perplexity, NAVER 등 서비스명과 로고는 각 회사의 상표이며, nomen과 제휴 관계가 없습니다. © 2026 nomen · Jinyung Studio</p>
+</main>
+<script>
+(function(){
+var H=[['작업·공부',6,72,64,58,'강함'],['아이 동반',5,40,35,20,'보통'],['디저트',4,30,26,18,'보통'],['일반 추천',6,22,28,12,'약함'],['데이트·분위기',3,18,12,6,'약함'],['늦게까지',2,0,10,0,'정보 오류'],['주차',3,0,7,0,'정보 없음'],['가게 이름',1,100,100,90,'알고 있음']];
+function col(v){if(v>=50)return['#e5492a','#fff'];if(v>=30)return['#f4a08d','#3b1a12'];if(v>=15)return['#fbd6cb','#5c2a1d'];if(v>0)return['#fdeee9','#8a4a3a'];return['#f1eee7','#a39d92']}
+function vc(t){return /강함|알고/.test(t)?'up':/오류|없음/.test(t)?'dn':'nt'}
+document.getElementById('heat').innerHTML='<tr><th>질문 유형</th><th class="n">질문 수</th><th><svg width="15" height="15"><use href="#i-gpt"/></svg></th><th><svg width="13" height="13"><use href="#i-gem"/></svg></th><th><svg width="13" height="13"><use href="#i-ppx"/></svg></th><th>판단</th></tr>'+H.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="n">'+r[1]+'</td>'+r.slice(2,5).map(function(v){var c=col(v);return '<td class="h" style="background:'+c[0]+';color:'+c[1]+'">'+v+'%</td>'}).join('')+'<td><span class="verdict '+vc(r[5])+'">'+r[5]+'</span></td></tr>'}).join('');
+var A=[['주차',9,0,1],['넓은 좌석',14,3,5],['키즈 메뉴·아이',7,2,6],['조용함',2,21,1],['콘센트',0,15,0],['디저트',3,4,11]];
+function cc(v,mx){var a=v/mx;return v?'background:rgba(229,73,42,'+(.12+a*.75).toFixed(2)+');color:'+(a>.55?'#fff':'#5c2a1d'):'background:#f1eee7;color:#a39d92'}
+document.getElementById('attr').innerHTML='<tr><th>표현</th><th class="n">연남 브루어스</th><th class="n" style="color:#c73a1e">카페 하로</th><th class="n">포근 베이커리</th></tr>'+A.map(function(r){return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(function(v){return '<td class="c"><span class="dotc" style="'+cc(v,21)+'">'+v+'</span></td>'}).join('')+'</tr>'}).join('');
+})();
+</script>
+</body>
+</html>
