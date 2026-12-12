@@ -1,13 +1,15 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI노출레이더 · 손님이 AI에게 물을 때 우리 가게가 추천되는지 매주 측정</title><meta name="description" content="ChatGPT, Gemini, Perplexity, 네이버 AI 브리핑이 우리 가게를 추천하는지 매주 반복 측정합니다. 추천률, 대신 추천된 가게, 이번 주에 고칠 것까지. 가게 이름·업종·지역만 넣으면 됩니다."><meta name="theme-color" content="#faf9f6">
-<meta property="og:type" content="website"><meta property="og:site_name" content="1인 메이커 실험실"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="AI노출레이더 · 손님이 AI에게 물을 때 우리 가게가 추천되는지 매주 측정"><meta property="og:description" content="ChatGPT, Gemini, Perplexity, 네이버 AI 브리핑이 우리 가게를 추천하는지 매주 반복 측정합니다. 추천률, 대신 추천된 가게, 이번 주에 고칠 것까지. 가게 이름·업종·지역만 넣으면 됩니다."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
+<title>nomen · 손님이 AI에게 물을 때, 우리 가게 이름이 나오는지 매주 확인</title><meta name="description" content="nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더."><meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website"><meta property="og:site_name" content="nomen"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="nomen · 손님이 AI에게 물을 때, 우리 가게 이름이 나오는지 매주 확인"><meta property="og:description" content="nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더."><meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
 <meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=3">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/ai-radar/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI노출레이더", "description": "ChatGPT, Gemini, Perplexity, 네이버 AI 브리핑이 우리 가게를 추천하는지 매주 반복 측정합니다. 추천률, 대신 추천된 가게, 이번 주에 고칠 것까지. 가게 이름·업종·지역만 넣으면 됩니다.", "url": "https://jinyungstudio-source.github.io/launchpad/ai-radar/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko"}</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232456d6'/></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "nomen", "description": "nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·Perplexity·네이버 AI에 매주 대신 던지고, 우리 가게가 몇 번 불렸는지, 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지 알려드립니다. AI노출레이더.", "url": "https://jinyungstudio-source.github.io/launchpad/ai-radar/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141414'/><path d='M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/><circle cx='23.6' cy='8.6' r='3.3' fill='%23f0532c'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#2456d6}</style></head><body>
-<header class="top"><div class="w"><a class="logo" href="#"><span class="mk" style="background:#2456d6;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.6-5.6"/><circle cx="15.6" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>AI노출레이더</a><nav class="links"><a href="#why">측정 방식</a><a href="#report">리포트</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#start">점수 보기</a></div></header>
+<link rel="stylesheet" href="../assets/lp.css"><style>:root{--c:#e5492a}body{background:#f7f6f2}.top{background:rgba(247,246,242,.96)}.top .logo{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.045em;gap:9px}.top .btn.sm,.mbar .btn{background:#141414;border-color:#141414}</style></head><body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk" style="width:28px;height:28px;display:grid;flex:0 0 auto;background:none"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141414"/><path d="M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.6" cy="8.6" r="3.3" fill="#f0532c"/></svg></span>nomen</a><nav class="links"><a href="#how">하는 일</a><a href="#report">리포트</a><a href="#pricing">요금</a><a href="#faq">자주 묻는 질문</a></nav><a class="btn sm" href="#start">무료로 확인</a></div></header>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-naver" viewBox="0 0 24 24"><path fill="#03C75A" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></symbol>
 <symbol id="i-ppx" viewBox="0 0 24 24"><path fill="#1FB8CD" d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></symbol>
@@ -15,241 +17,391 @@
 <symbol id="i-gpt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#10a37f"/><path fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5h9M7.5 12.5h6M8 17l2.2-1.9H16a1.5 1.5 0 0 0 1.5-1.5V8A1.5 1.5 0 0 0 16 6.5H8A1.5 1.5 0 0 0 6.5 8v7.6Z"/></symbol>
 </defs></svg>
 <style>
-.start{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);max-width:520px}
-.start .fl{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:10px}
-.start input,.start select{display:block;width:100%;min-width:0;margin-top:6px;font:inherit;font-size:16px;min-height:48px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--ink)}
-.start input:focus,.start select:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px var(--cm)}
-.start .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.start .two>*{min-width:0}
-.start .btn{width:100%;margin-top:4px}
-.engs{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13.5px;color:var(--mut)}
-.engs span{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-weight:600}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-.tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;font:inherit;font-size:13px;font-weight:600;color:var(--mut);background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
-.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
-.conv{padding:16px;min-height:330px}
-.ask{margin-left:auto;width:fit-content;max-width:88%;background:#f1efe9;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:14px}
-.ans{display:flex;gap:10px;margin-top:14px}
-.ans .ic{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
-.ans .tx{flex:1;min-width:0;font-size:14px;color:var(--ink2)}
-.ans .tx p{margin:3px 0 10px}
-.pick{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;transition:opacity .3s}
-.pick .n{font-size:12px;font-weight:700;color:var(--mut);width:16px;text-align:center}
-.pick .grow{flex:1;min-width:0}.pick b{display:block;font-size:14px}.pick small{color:var(--mut);font-size:12px}
-.pick.me{border-color:var(--c);background:var(--cs)}
-.miss{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--bads);color:var(--bad);font-size:13px;font-weight:600}
-.convfoot{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-.convfoot b{color:var(--ink)}
-.mx{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
-.mx .r{display:grid;grid-template-columns:92px repeat(5,1fr) 46px;gap:5px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.mx .r:first-child{border-top:0;font-size:12px;color:var(--mut)}
-.mx .r:first-child span{text-align:center}
-.mx .e{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;min-width:0;white-space:nowrap}
-.mx .d{height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}
-.d.y{background:var(--oks);color:var(--ok)}.d.m{background:var(--warns);color:var(--warn)}.d.n{background:var(--bads);color:var(--bad)}
-.mx .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
-.rep{display:grid;gap:0}
-.rep>div{padding:18px;border-top:1px solid var(--line)}
-.rep>div:first-child{border-top:0}
-.rep h4{margin:0 0 12px;font-size:13px;color:var(--mut);font-weight:600}
-.big{display:flex;align-items:flex-end;gap:10px}
-.big b{font-size:52px;line-height:1;letter-spacing:-.04em}
-.eb{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;font-size:13.5px;margin-top:10px}
-.eb span{display:flex;gap:7px;align-items:center;font-weight:600}
-.eb em{font-style:normal;text-align:right;font-weight:700}
-.share td{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
-.share tr:first-child td{border-top:0}
-.share td:last-child{text-align:right;font-weight:700}
-.share .me td{color:var(--cd);font-weight:700}
-.todo{display:grid;gap:8px}
-.todo div{display:flex;gap:10px;font-size:14px}
-.todo div:before{content:"";width:16px;height:16px;border:1.5px solid var(--line2);border-radius:4px;flex:0 0 auto;margin-top:3px}
-@media(min-width:900px){.rep{grid-template-columns:260px 1fr 1fr}.rep>div{border-top:0;border-left:1px solid var(--line)}.rep>div:first-child{border-left:0}.rep>.full{grid-column:1/-1;border-top:1px solid var(--line);border-left:0}}
-@media(max-width:420px){.tab .lb{display:none}.mx .r{grid-template-columns:70px repeat(5,1fr) 38px}.mx .e svg{display:none}.mx .e{font-size:12px}}
+:root{--ink:#141414;--ink2:#3a3936;--mut:#74726c;--line:#e6e3dc;--line2:#d4d0c6;--paper:#fff;--seal:#e5492a;--sealD:#c73a1e;--sealS:#fdeee9}
+.hm-serif{font-family:"Inter Tight","Pretendard Variable",sans-serif}
+.hm-hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hm-hero .w{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.hm-eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 0 26px;letter-spacing:-.01em}
+.hm-eyebrow b{color:var(--ink);font-weight:700}
+.hm-eyebrow i{width:4px;height:4px;border-radius:50%;background:var(--line2)}
+.hm-h1{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:60px;line-height:1.16;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.hm-h1 em{font-style:normal;color:var(--seal)}
+.hm-h1,.hm-h2,.hm-num,.hm-score b,.hm-plan .pr{font-feature-settings:"ss01"}
+.hm-sub{font-size:21px;line-height:1.55;color:var(--ink);margin:22px 0 0;letter-spacing:-.02em;font-weight:600}
+.hm-lead{font-size:17px;line-height:1.75;color:var(--ink2);margin:14px 0 0;max-width:520px}
+.hm-form{margin-top:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:520px;box-shadow:0 1px 0 rgba(25,23,20,.03),0 18px 40px -26px rgba(25,23,20,.28)}
+.hm-form .hm-r1{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.hm-form label{display:block;font-size:13px;font-weight:700;color:var(--ink2);min-width:0}
+.hm-form input,.hm-form select{display:block;width:100%;min-width:0;margin-top:6px;font:inherit;font-size:16px;min-height:50px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:#fff;color:var(--ink);font-weight:500}
+.hm-form input::placeholder{color:#a19d94;font-weight:400}
+.hm-form input:focus,.hm-form select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(25,23,20,.08)}
+.hm-form .hm-r2{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px;align-items:end}
+.hm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:11px;background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.hm-btn:hover{background:#000}
+.hm-btn.line{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.hm-note{font-size:13.5px;color:var(--mut);margin:12px 2px 0}
+.hm-engs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:26px;font-size:13.5px;color:var(--mut)}
+.hm-engs span{display:inline-flex;align-items:center;gap:7px;color:var(--ink2);font-weight:600}
+
+/* answer card */
+.hm-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 0 rgba(25,23,20,.03),0 30px 60px -36px rgba(25,23,20,.35);overflow:hidden}
+.hm-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:#fbf9f4}
+.hm-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.hm-tab.on{color:var(--ink);border-bottom-color:var(--ink);background:var(--paper)}
+.hm-conv{padding:22px 22px 8px;min-height:338px}
+.hm-ask{margin-left:auto;width:fit-content;max-width:86%;background:#efebe2;padding:11px 15px;border-radius:16px 16px 4px 16px;font-size:15px}
+.hm-ans{display:flex;gap:12px;margin-top:18px}
+.hm-ans .ic{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto;background:#fff}
+.hm-ans .tx{flex:1;min-width:0;font-size:15px;color:var(--ink2)}
+.hm-ans .tx p{margin:4px 0 12px}
+.hm-pick{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
+.hm-pick .n{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:14px;font-weight:700;color:var(--mut);width:14px;text-align:center}
+.hm-pick .g{flex:1;min-width:0}.hm-pick b{display:block;font-size:15.5px;color:var(--ink)}.hm-pick small{color:var(--mut);font-size:13px}
+.hm-pick.me{border-color:var(--seal);background:var(--sealS)}
+.hm-stamp{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12.5px;font-weight:700;color:#fff;background:var(--seal);padding:5px 10px 5px 8px;border-radius:7px;animation:hmIn .35s ease both}
+.hm-stamp:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+@keyframes hmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hm-stamp{animation:none}}
+.hm-miss{margin-top:10px;padding:10px 14px;border-radius:11px;border:1px dashed var(--line2);color:var(--mut);font-size:14px}
+.hm-cfoot{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.hm-cfoot b{color:var(--ink);font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:15px}
+.hm-cap{font-size:13px;color:var(--mut);margin:12px 4px 0;text-align:right}
+.hm-cap a{color:inherit}
+
+/* sections */
+.hm-sec{padding:96px 0}
+.hm-sec.alt{background:#efede7}
+.hm-label{font-size:14px;font-weight:700;color:var(--sealD);margin:0 0 16px;letter-spacing:-.01em}
+.hm-h2{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:40px;line-height:1.32;letter-spacing:-.032em;margin:0;color:var(--ink)}
+.hm-p{font-size:17px;line-height:1.75;color:var(--ink2);margin:18px 0 0;max-width:620px}
+
+.hm-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--ink)}
+.hm-facts>div{padding:28px 28px 0 0}
+.hm-facts>div+div{padding-left:28px;border-left:1px solid var(--line2)}
+.hm-num{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:56px;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.hm-num small{font-size:.42em;margin-left:2px}
+.hm-facts p{font-size:15.5px;color:var(--ink2);margin:16px 0 0;line-height:1.7}
+.hm-src{font-size:13px;color:var(--mut);margin-top:28px}
+.hm-src a{color:inherit}
+
+.hm-steps{margin-top:56px;display:grid;gap:0;border-top:1px solid var(--line2)}
+.hm-step{display:grid;grid-template-columns:90px 1fr 1.05fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--line2);align-items:center}
+.hm-step .no{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:15px;font-weight:700;color:var(--sealD);letter-spacing:.02em;line-height:1}
+.hm-step h3{font-size:22px;letter-spacing:-.03em;margin:0}
+.hm-step p{font-size:16px;color:var(--ink2);margin:10px 0 0;line-height:1.7}
+.hm-vis{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:7px}
+.hm-chips span{font-size:14px;padding:7px 12px;border-radius:999px;background:#f1ede4;color:var(--ink2)}
+.hm-grid{display:grid;grid-template-columns:96px repeat(5,1fr);gap:6px;align-items:center;font-size:13.5px}
+.hm-grid .e{display:flex;align-items:center;gap:7px;font-weight:600;white-space:nowrap}
+.hm-grid i{display:block;height:22px;border-radius:6px;background:#ece7dd}
+.hm-grid i.y{background:var(--seal)}
+.hm-mini{display:grid;gap:9px}
+.hm-mini div{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.hm-mini .b{height:8px;border-radius:4px;background:#ece7dd;overflow:hidden}.hm-mini .b i{display:block;height:100%;background:var(--ink)}
+.hm-mini .me .b i{background:var(--seal)}.hm-mini .me{color:var(--seal);font-weight:700}
+.hm-mini em{font-style:normal;text-align:right;font-weight:700}
+
+/* report */
+.hm-rep{margin-top:48px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(25,23,20,.35)}
+.hm-rep .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.hm-rep .bar b{color:var(--ink);font-size:15px}
+.hm-rep .cols{display:grid;grid-template-columns:280px 1fr 1fr}
+.hm-rep .cols>div{padding:24px;border-left:1px solid var(--line)}
+.hm-rep .cols>div:first-child{border-left:0}
+.hm-rep h4{margin:0 0 14px;font-size:13.5px;color:var(--mut);font-weight:600}
+.hm-score{display:flex;align-items:flex-end;gap:12px}
+.hm-score b{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:64px;line-height:.9;font-weight:800;letter-spacing:-.04em}
+.hm-score span{font-size:13.5px;color:#1f7a4d;font-weight:700;margin-bottom:6px}
+.hm-share td{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.hm-share tr:first-child td{border-top:0}.hm-share td:last-child{text-align:right;font-weight:700}
+.hm-share .me td{color:var(--seal);font-weight:700}
+.hm-todo{padding:22px 24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hm-todo div{display:flex;gap:10px;font-size:15px;line-height:1.6}
+.hm-todo div span{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;color:var(--seal)}
+.hm-replink{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--mut)}
+.hm-replink a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);font-size:15px}
+
+/* pricing */
+.hm-plans{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--paper)}
+.hm-plan{padding:28px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.hm-plan:first-child{border-left:0}
+.hm-plan.main{background:#191714;color:#f6f3ec}
+.hm-plan .nm{font-size:15px;font-weight:700}
+.hm-plan .pr{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:34px;font-weight:800;letter-spacing:-.03em;margin:14px 0 2px}
+.hm-plan .pr small{font-family:"Pretendard Variable",sans-serif;font-size:14px;font-weight:500;opacity:.7;margin-left:3px}
+.hm-plan p{font-size:14.5px;line-height:1.65;margin:8px 0 18px;opacity:.85}
+.hm-plan ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;font-size:14.5px}
+.hm-plan li{display:flex;gap:8px}.hm-plan li:before{content:"—";color:var(--seal)}
+.hm-plan .hm-btn{margin-top:auto;width:100%}
+.hm-plan.main .hm-btn{background:var(--seal)}
+.hm-plan.main .hm-btn:hover{background:#b23a24}
+.hm-pnote{font-size:13.5px;color:var(--mut);margin-top:14px}
+
+/* promise */
+.hm-prom{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+.hm-prom>div{padding:28px 32px 0 0}
+.hm-prom>div+div{padding-left:32px;border-left:1px solid var(--line2)}
+.hm-prom h3{font-size:18px;margin:0 0 14px}
+.hm-prom ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hm-prom li{font-size:16px;line-height:1.6;padding-left:26px;position:relative;color:var(--ink2)}
+.hm-prom .yes li:before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--seal)}
+.hm-prom .no li:before{content:"";position:absolute;left:0;top:12px;width:13px;height:2px;background:var(--mut)}
+
+.hm-maker{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:start}
+.hm-maker .av{width:64px;height:64px;border-radius:50%;background:#e7e1d5;display:grid;place-items:center;font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:22px;color:var(--ink2)}
+.hm-maker p{font-size:16.5px;line-height:1.85;color:var(--ink2);margin:0 0 14px}
+.hm-maker .sig{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:700;color:var(--ink)}
+
+.hm-faq details{border-bottom:1px solid var(--line2);padding:4px 0}
+.hm-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;font-size:17px;font-weight:700}
+.hm-faq summary::-webkit-details-marker{display:none}
+.hm-faq summary:after{content:"+";font-family:"Inter Tight","Pretendard Variable",sans-serif;font-size:24px;color:var(--mut);font-weight:500}
+.hm-faq details[open] summary:after{content:"–"}
+.hm-faq p{margin:0 0 18px;color:var(--ink2);font-size:16px;line-height:1.75}
+
+.join{background:#191714!important;color:#f6f3ec}
+.join .box{background:transparent!important;border:0!important;box-shadow:none!important}
+.join h2{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:34px;letter-spacing:-.04em;color:#f6f3ec}
+.join .mut{color:#bdb6aa!important}
+.join .btn{background:var(--seal)!important;border-color:var(--seal)!important}
+.join label,.join .tiny,.join small{color:#cfc8bc}
+.join a{color:#f6f3ec}
+
+@media(max-width:980px){
+ .hm-hero .w{grid-template-columns:1fr;gap:44px}
+ .hm-h1{font-size:46px}
+ .hm-plans{grid-template-columns:1fr 1fr}.hm-plan:nth-child(3){border-left:0}.hm-plan:nth-child(n+3){border-top:1px solid var(--line)}
+ .hm-rep .cols{grid-template-columns:1fr}.hm-rep .cols>div{border-left:0;border-top:1px solid var(--line)}.hm-rep .cols>div:first-child{border-top:0}
+ .hm-step{grid-template-columns:60px 1fr;gap:18px}.hm-step .hm-vis{grid-column:2}
+}
+@media(max-width:640px){
+ .hm-hero{padding:36px 0 52px}
+ .hm-eyebrow{margin-bottom:18px;font-size:13px}
+ .hm-h1{font-size:36px;line-height:1.22}
+ .hm-sub{font-size:18px;margin-top:16px}
+ .hm-lead{font-size:16px}
+ .hm-form{padding:14px}
+ .hm-form .row,.hm-form .hm-r2{grid-template-columns:1fr}
+ .hm-btn{width:100%}
+ .hm-tab .lb{display:none}
+ .hm-conv{padding:18px 16px 6px;min-height:316px}
+ .hm-cfoot{padding:12px 16px;font-size:12.5px}
+ .hm-stamp{width:44px;height:44px;font-size:14px}
+ .hm-sec{padding:64px 0}
+ .hm-h2{font-size:29px}
+ .hm-facts{grid-template-columns:1fr;margin-top:36px}
+ .hm-facts>div,.hm-facts>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line2)}
+ .hm-num{font-size:46px}
+ .hm-step{grid-template-columns:1fr;gap:10px;padding:28px 0}.hm-step .hm-vis{grid-column:1;margin-top:8px}
+ .hm-step .no{font-size:32px}
+ .hm-grid{grid-template-columns:76px repeat(5,1fr)}.hm-grid .e svg{display:none}
+ .hm-mini div{grid-template-columns:86px 1fr 36px;font-size:13.5px}
+ .hm-todo{grid-template-columns:1fr}
+ .hm-plans{grid-template-columns:1fr}.hm-plan{border-left:0!important;border-top:1px solid var(--line)}.hm-plan:first-child{border-top:0}
+ .hm-prom{grid-template-columns:1fr}.hm-prom>div+div{padding-left:0;border-left:0;margin-top:28px;border-top:1px solid var(--line2);padding-top:28px}
+ .hm-maker{grid-template-columns:1fr}
+ .join h2{font-size:27px}
+}
 </style>
 
-<section class="hero"><div class="w">
+<section class="hm-hero"><div class="w">
   <div>
-    <p class="kicker">동네 가게·병원·학원 사장님을 위한</p>
-    <h1>손님이 AI에게 “근처 추천해줘” 할 때,<br>우리 가게가 나오나요?</h1>
-    <p class="lead">검색창 대신 ChatGPT와 네이버 AI 요약을 보는 손님이 늘고 있습니다. AI노출레이더는 손님이 실제로 할 법한 질문을 AI마다 여러 번 던져서, 우리 가게가 <mark>몇 번 추천되는지</mark> 매주 숫자로 알려드립니다.</p>
-    <form class="start" action="check/" method="get" id="start">
-      <label class="fl">가게·브랜드 이름<input name="n" required placeholder="예: 연남동 OO카페" autocomplete="organization"></label>
-      <div class="two"><label class="fl">업종<select name="b"><option>카페</option><option>식당·맛집</option><option>피부과·성형외과</option><option>치과</option><option>한의원·병원</option><option>학원·과외</option><option>미용실·네일·뷰티</option><option>헬스·PT·필라테스</option><option>인테리어·시공</option><option>부동산</option><option>온라인 쇼핑몰·브랜드</option><option>기타 서비스</option></select></label><label class="fl">지역<input name="a" required placeholder="예: 연남동"></label></div>
-      <button class="btn">우리 가게 AI 노출 점수 보기</button>
-      <p class="tiny" style="margin:10px 0 0">가입 없이 30초 · 자동 측정은 출시 준비 중이며, 지금 신청하면 첫 리포트를 무료로 보내드려요</p>
+    <p class="hm-eyebrow"><b>nomen</b><i></i>AI노출레이더<i></i>동네 가게를 위한</p>
+    <h1 class="hm-h1">손님은 이제<br><em>AI에게</em> 묻습니다.</h1>
+    <p class="hm-sub">그 대답 속에서, 우리 가게의 이름이 불리고 있나요?</p>
+    <p class="hm-lead">nomen(노멘)은 손님이 실제로 할 질문을 ChatGPT·Gemini·네이버 AI에 매주 대신 던집니다. 우리 가게가 몇 번 불렸는지, 그 자리에 누가 대신 불렸는지, 이번 주 무엇을 고치면 되는지를 한 장으로 알려드립니다.</p>
+    <form class="hm-form" action="check/" method="get" id="start">
+      <div class="hm-r1">
+        <label>가게 이름<input name="n" required placeholder="예: 연남동 온기커피" autocomplete="organization"></label>
+        <label>동네<input name="a" required placeholder="예: 연남동"></label>
+      </div>
+      <div class="hm-r2">
+        <label>업종<select name="b"><option>카페</option><option>식당·맛집</option><option>술집·바</option><option>미용실·네일·뷰티</option><option>피부과·성형외과</option><option>치과</option><option>한의원·병원</option><option>학원·과외</option><option>헬스·PT·필라테스</option><option>인테리어·시공</option><option>부동산</option><option>기타 서비스</option></select></label>
+        <button class="hm-btn">무료로 확인하기</button>
+      </div>
+      <p class="hm-note">가입 없이 30초. 정식 출시 전이라, 신청하신 순서대로 첫 리포트를 무료로 보내드립니다.</p>
     </form>
-    <div class="engs">측정하는 곳
-      <span><svg width="15" height="15"><use href="#i-gpt"/></svg>ChatGPT</span>
-      <span><svg width="13" height="13"><use href="#i-gem"/></svg>Gemini</span>
-      <span><svg width="13" height="13"><use href="#i-ppx"/></svg>Perplexity</span>
-      <span><svg width="11" height="11"><use href="#i-naver"/></svg>네이버</span>
+    <div class="hm-engs">묻는 곳
+      <span><svg width="16" height="16"><use href="#i-gpt"/></svg>ChatGPT</span>
+      <span><svg width="14" height="14"><use href="#i-gem"/></svg>Gemini</span>
+      <span><svg width="14" height="14"><use href="#i-ppx"/></svg>Perplexity</span>
+      <span><svg width="12" height="12"><use href="#i-naver"/></svg>네이버 AI</span>
     </div>
   </div>
   <div>
-    <div class="shot" aria-label="AI 답변 예시">
-      <div class="tabs" role="tablist">
-        <button class="tab on" data-k="0"><svg width="15" height="15"><use href="#i-gpt"/></svg><span class="lb">ChatGPT</span></button>
-        <button class="tab" data-k="1"><svg width="12" height="12"><use href="#i-naver"/></svg><span class="lb">네이버</span></button>
-        <button class="tab" data-k="2"><svg width="14" height="14"><use href="#i-ppx"/></svg><span class="lb">Perplexity</span></button>
-        <button class="tab" data-k="3"><svg width="14" height="14"><use href="#i-gem"/></svg><span class="lb">Gemini</span></button>
+    <div class="hm-card" aria-label="AI 답변 예시">
+      <div class="hm-tabs" role="tablist">
+        <button class="hm-tab on" type="button"><svg width="16" height="16"><use href="#i-gpt"/></svg><span class="lb">ChatGPT</span></button>
+        <button class="hm-tab" type="button"><svg width="12" height="12"><use href="#i-naver"/></svg><span class="lb">네이버</span></button>
+        <button class="hm-tab" type="button"><svg width="14" height="14"><use href="#i-ppx"/></svg><span class="lb">Perplexity</span></button>
+        <button class="hm-tab" type="button"><svg width="14" height="14"><use href="#i-gem"/></svg><span class="lb">Gemini</span></button>
       </div>
-      <div class="conv">
-        <div class="ask">연남동에서 아이랑 가기 좋은 카페 추천해줘</div>
-        <div class="ans"><span class="ic" id="aic"></span><div class="tx"><p id="intro"></p><div id="res"></div><div class="miss" id="miss" hidden>우리 가게(OO카페)는 이 답변에 나오지 않았어요</div></div></div>
+      <div class="hm-conv">
+        <div class="hm-ask">연남동에서 아이랑 가기 좋은 카페 추천해줘</div>
+        <div class="hm-ans"><span class="ic" id="aic"></span><div class="tx"><p id="intro"></p><div id="res"></div><div class="hm-miss" id="miss" hidden>이번 답변에서는 온기커피가 불리지 않았습니다.</div></div></div>
       </div>
-      <div class="convfoot"><span>이번 주 · 질문 30개 × 5회 반복</span><span>이 질문 추천률 <b id="rate">-</b></span></div>
+      <div class="hm-cfoot"><span>이 질문, 5번 물어 <b id="rate">-</b> 불림</span><span>12월 셋째 주</span></div>
     </div>
-    <p class="cap">예시 화면 · 가게 이름은 가상이며 실제 AI 답변이 아닙니다 · <a href="sample/" style="color:inherit;text-decoration:underline">리포트 견본 보기</a></p>
+    <p class="hm-cap">예시 화면입니다. 가게 이름은 가상이며 실제 AI 답변이 아닙니다.</p>
   </div>
 </div></section>
 
-<section class="sec paper" id="why"><div class="w split">
-  <div class="rv">
-    <p class="kicker">왜 반복해서 묻나요</p>
-    <h2>한 번 물어봐서는<br>알 수 없습니다</h2>
-    <p class="lead">AI는 같은 질문에도 매번 조금씩 다르게 답합니다. 오늘 한 번 나왔다고 안심할 수도, 안 나왔다고 포기할 수도 없어요. 그래서 같은 질문을 AI마다 다섯 번씩 묻고 <b>추천률</b>로 봅니다.</p>
-    <ul class="checks" style="margin-top:22px">
-      <li>질문 하나당 5회 반복해서 운에 좌우되지 않게</li>
-      <li>매주 같은 조건으로 기록해서 나아졌는지 비교</li>
-      <li>우리 대신 추천된 가게까지 함께 기록</li>
-    </ul>
+<section class="hm-sec" id="why"><div class="w">
+  <p class="hm-label">무엇이 달라졌나</p>
+  <h2 class="hm-h2">검색 결과 열 개를 훑던 손님이,<br>이제는 AI의 대답 세 줄을 믿습니다.</h2>
+  <p class="hm-p">손님은 더 이상 블로그 열 개를 비교하지 않습니다. “근처 괜찮은 곳”을 AI에게 묻고, 맨 위에 불린 이름을 찾아갑니다. 그 세 줄 안에 들지 못하면, 손님은 우리 가게가 있다는 사실조차 모르고 지나갑니다.</p>
+  <div class="hm-facts">
+    <div><div class="hm-num">40<small>%</small></div><p>네이버는 가게 리뷰를 AI가 요약해 보여주는 플레이스 AI 브리핑을 연내 업체 40%까지 넓힌다고 밝혔습니다.</p></div>
+    <div><div class="hm-num">8<small>%</small></div><p>AI 브리핑이 노출된 업체는 노출 전보다 예약·주문이 약 8% 늘었다고 네이버가 자체 분석해 발표했습니다.</p></div>
+    <div><div class="hm-num">매번</div><p>같은 질문에도 AI의 대답은 매번 달라집니다. 한 번 물어봐서는 우리 가게가 정말 불리는지 알 수 없습니다.</p></div>
   </div>
-  <div class="rv">
-    <div class="mx">
-      <div class="r"><span style="text-align:left">질문 1 · 5회</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span style="text-align:right">추천률</span></div>
-      <div class="r"><span class="e"><svg width="15" height="15"><use href="#i-gpt"/></svg>ChatGPT</span><span class="d y">✓</span><span class="d y">✓</span><span class="d n">✕</span><span class="d y">✓</span><span class="d y">✓</span><span class="p">80%</span></div>
-      <div class="r"><span class="e"><svg width="12" height="12"><use href="#i-naver"/></svg>네이버</span><span class="d m">–</span><span class="d y">✓</span><span class="d m">–</span><span class="d n">✕</span><span class="d y">✓</span><span class="p">60%</span></div>
-      <div class="r"><span class="e"><svg width="14" height="14"><use href="#i-ppx"/></svg>Perplexity</span><span class="d n">✕</span><span class="d n">✕</span><span class="d y">✓</span><span class="d n">✕</span><span class="d n">✕</span><span class="p">20%</span></div>
-      <div class="r"><span class="e"><svg width="14" height="14"><use href="#i-gem"/></svg>Gemini</span><span class="d n">✕</span><span class="d m">–</span><span class="d n">✕</span><span class="d n">✕</span><span class="d m">–</span><span class="p">20%</span></div>
-      <div class="legend"><span><i style="background:var(--ok)"></i>추천</span><span><i style="background:var(--warn)"></i>이름만 언급</span><span><i style="background:var(--bad)"></i>안 나옴</span><span style="margin-left:auto">예시 데이터</span></div>
+  <p class="hm-src">출처: <a href="https://www.hankyung.com/article/202604137458g" target="_blank" rel="noopener">한국경제</a> · <a href="https://byline.network/2025/08/21_naver-2/" target="_blank" rel="noopener">바이라인네트워크</a> (네이버 발표 인용)</p>
+</div></section>
+
+<section class="hm-sec alt" id="how"><div class="w">
+  <p class="hm-label">nomen이 하는 일</p>
+  <h2 class="hm-h2">사장님 대신 매주 묻고,<br>들은 그대로 기록합니다.</h2>
+  <div class="hm-steps">
+    <div class="hm-step">
+      <div class="no">01</div>
+      <div><h3>손님의 말로 질문을 만듭니다</h3><p>업종과 동네만 알려주시면, 손님이 실제로 묻는 말투로 질문 30개를 만듭니다. 원하는 질문은 직접 더하고 고칠 수 있습니다.</p></div>
+      <div class="hm-vis"><div class="hm-chips"><span>연남동 아이랑 가기 좋은 카페</span><span>주차 되는 브런치</span><span>조용히 작업하기 좋은 곳</span><span>디저트 맛있는 카페</span><span>비 오는 날 가기 좋은 곳</span></div></div>
+    </div>
+    <div class="hm-step">
+      <div class="no">02</div>
+      <div><h3>여러 AI에, 여러 번 묻습니다</h3><p>AI의 대답은 매번 달라서 한 번으로는 알 수 없습니다. 같은 질문을 AI마다 다섯 번씩, 매주 같은 조건으로 반복합니다.</p></div>
+      <div class="hm-vis"><div class="hm-grid">
+        <span class="e"><svg width="15" height="15"><use href="#i-gpt"/></svg>ChatGPT</span><i class="y"></i><i class="y"></i><i></i><i class="y"></i><i class="y"></i>
+        <span class="e"><svg width="13" height="13"><use href="#i-gem"/></svg>Gemini</span><i></i><i class="y"></i><i></i><i></i><i class="y"></i>
+        <span class="e"><svg width="13" height="13"><use href="#i-ppx"/></svg>Perplexity</span><i></i><i></i><i class="y"></i><i></i><i></i>
+      </div></div>
+    </div>
+    <div class="hm-step">
+      <div class="no">03</div>
+      <div><h3>불렸는지, 누가 대신 불렸는지</h3><p>우리 가게가 불린 비율과 순서, 그 자리에 대신 불린 가게, AI가 참고한 출처까지. 그리고 이번 주에 고칠 일 세 가지.</p></div>
+      <div class="hm-vis"><div class="hm-mini">
+        <div><span>A카페</span><span class="b"><i style="width:68%"></i></span><em>34%</em></div>
+        <div class="me"><span>온기커피</span><span class="b"><i style="width:54%"></i></span><em>27%</em></div>
+        <div><span>B베이커리</span><span class="b"><i style="width:36%"></i></span><em>18%</em></div>
+      </div></div>
     </div>
   </div>
 </div></section>
 
-<section class="sec" id="report"><div class="w">
-  <div class="head rv"><p class="kicker">매주 월요일에 받는 것</p><h2>리포트 한 장이면 충분합니다</h2><p>점수와 추이, AI별 차이, 우리 자리를 가져간 가게, 그리고 이번 주에 할 일 세 가지.</p></div>
-  <div class="shot rv">
-    <div class="bar"><b>연남동 OO카페 · AI 노출 리포트</b><span class="sp">12월 3주차</span></div>
-    <div class="rep">
+<section class="hm-sec" id="report"><div class="w">
+  <p class="hm-label">월요일 아침에 받는 것</p>
+  <h2 class="hm-h2">숫자 하나와, 할 일 세 가지.</h2>
+  <p class="hm-p">복잡한 대시보드는 없습니다. 이번 주 우리 가게가 얼마나 불렸는지, 지난주보다 나아졌는지, 무엇을 고치면 되는지만 한 장에 담습니다.</p>
+  <div class="hm-rep">
+    <div class="bar"><b>온기커피 · nomen 리포트</b><span>연남동 · 카페 · 12월 셋째 주</span></div>
+    <div class="cols">
       <div>
-        <h4>AI 노출 점수</h4>
-        <div class="big"><b>62</b><span class="st ok" style="margin-bottom:8px">지난주보다 8점 ↑</span></div>
-        <svg viewBox="0 0 240 60" style="width:100%;height:60px;margin-top:14px" preserveAspectRatio="none"><path d="M0 50 L34 47 L68 49 L102 38 L136 40 L170 29 L204 26 L240 14" fill="none" stroke="var(--c)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="240" cy="14" r="3.5" fill="var(--c)"/></svg>
-        <div class="tiny" style="display:flex;justify-content:space-between"><span>8주 전 31</span><span>이번 주 62</span></div>
+        <h4>이번 주 언급률</h4>
+        <div class="hm-score"><b>62<small style="font-size:.4em">%</small></b><span>지난주보다 8%p ↑</span></div>
+        <svg viewBox="0 0 240 60" style="width:100%;height:58px;margin-top:18px" preserveAspectRatio="none"><path d="M0 50 L34 47 L68 49 L102 38 L136 40 L170 29 L204 26 L240 14" fill="none" stroke="#191714" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="240" cy="14" r="4" fill="#c8432b"/></svg>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)"><span>8주 전 31%</span><span>이번 주 62%</span></div>
       </div>
       <div>
-        <h4>AI별 추천률</h4>
-        <div class="eb"><span><svg width="14" height="14"><use href="#i-gpt"/></svg>ChatGPT</span><div class="meter"><i style="width:78%"></i></div><em>78</em></div>
-        <div class="eb"><span><svg width="11" height="11"><use href="#i-naver"/></svg>네이버</span><div class="meter"><i style="width:71%"></i></div><em>71</em></div>
-        <div class="eb"><span><svg width="13" height="13"><use href="#i-ppx"/></svg>Perplexity</span><div class="meter"><i style="width:52%"></i></div><em>52</em></div>
-        <div class="eb"><span><svg width="13" height="13"><use href="#i-gem"/></svg>Gemini</span><div class="meter"><i style="width:46%"></i></div><em>46</em></div>
-      </div>
-      <div>
-        <h4>추천 점유율</h4>
-        <table class="share" style="width:100%;border-collapse:collapse">
-          <tr><td>A카페</td><td>34%</td></tr><tr class="me"><td>OO카페 (우리)</td><td>27%</td></tr><tr><td>B베이커리</td><td>18%</td></tr><tr><td>C커피</td><td>11%</td></tr>
-        </table>
-      </div>
-      <div class="full">
-        <h4>이번 주 할 일</h4>
-        <div class="todo">
-          <div>네이버 플레이스 소개글에 ‘아이 동반·유모차 가능’ 추가</div>
-          <div>‘키즈 메뉴’ 질문에서 A카페가 3주째 1위. 메뉴판 사진과 가격 공개</div>
-          <div>블로그에 자주 묻는 질문 5개를 질문-답 형식으로 정리</div>
+        <h4>AI별로 불린 비율</h4>
+        <div class="hm-mini">
+          <div><span style="display:flex;gap:7px;align-items:center"><svg width="14" height="14"><use href="#i-gpt"/></svg>ChatGPT</span><span class="b"><i style="width:78%"></i></span><em>78</em></div>
+          <div><span style="display:flex;gap:7px;align-items:center"><svg width="11" height="11"><use href="#i-naver"/></svg>네이버</span><span class="b"><i style="width:71%"></i></span><em>71</em></div>
+          <div><span style="display:flex;gap:7px;align-items:center"><svg width="13" height="13"><use href="#i-ppx"/></svg>Perplexity</span><span class="b"><i style="width:52%"></i></span><em>52</em></div>
+          <div><span style="display:flex;gap:7px;align-items:center"><svg width="13" height="13"><use href="#i-gem"/></svg>Gemini</span><span class="b"><i style="width:46%"></i></span><em>46</em></div>
         </div>
       </div>
+      <div>
+        <h4>함께 불린 가게</h4>
+        <table class="hm-share" style="width:100%;border-collapse:collapse">
+          <tr><td>A카페</td><td>34%</td></tr><tr class="me"><td>온기커피 (우리)</td><td>27%</td></tr><tr><td>B베이커리</td><td>18%</td></tr><tr><td>C커피</td><td>11%</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="hm-todo">
+      <div><span>1</span>플레이스 소개글에 ‘아이 동반 가능’, ‘유모차 진입’을 그대로 적기</div>
+      <div><span>2</span>‘키즈 메뉴’ 질문에서 A카페가 3주째 먼저 불림. 메뉴판 사진과 가격 올리기</div>
+      <div><span>3</span>자주 받는 질문 5개를 블로그에 질문과 답 형식으로 정리하기</div>
     </div>
   </div>
-  <p class="cap">예시 리포트 · 가게 이름과 수치는 가상이며 출시 버전과 다를 수 있습니다</p>
+  <div class="hm-replink"><span>예시 리포트입니다. 가게 이름과 수치는 가상입니다.</span><a href="sample/">실제 형식의 리포트 견본 보기 →</a></div>
 </div></section>
 
-<section class="sec paper"><div class="w">
-  <div class="head rv"><p class="kicker">하는 일</p><h2>측정에서 끝나지 않고,<br>무엇을 고칠지까지</h2></div>
-  <div class="flist rv">
-    <div><b>손님 질문 30개를 대신 만들어요</b><span>업종·동네·특징을 넣으면 “주차 되는 브런치”, “아이랑 가기 좋은 곳”처럼 실제 손님 말투로 만듭니다. 직접 고칠 수 있어요.</span></div>
-    <div><b>매주 같은 조건으로 자동 측정</b><span>정해진 요일에 AI 4곳에 반복해서 묻습니다. 사장님이 할 일은 없습니다.</span></div>
-    <div><b>틀린 정보 알림</b><span>AI가 영업시간이나 가격을 틀리게 말하고 있으면 알려드립니다.</span></div>
-    <div><b>대신 추천된 가게와 그 이유</b><span>우리 자리를 누가 가져가는지, AI가 어떤 문장으로 그 가게를 추천하는지 모아 보여드립니다.</span></div>
+<section class="hm-sec alt" id="pricing"><div class="w">
+  <p class="hm-label">요금</p>
+  <h2 class="hm-h2">커피 두 잔 값으로,<br>매주 확인하세요.</h2>
+  <div class="hm-plans">
+    <div class="hm-plan"><div class="nm">첫 리포트</div><div class="pr">0원</div><p>지금 신청하면 정식 출시 때 한 번 측정해 보내드립니다.</p>
+      <ul><li>질문 10개</li><li>AI 2곳</li><li>대신 불린 가게</li></ul><a class="hm-btn line" href="#start">무료로 확인하기</a></div>
+    <div class="hm-plan"><div class="nm">가게</div><div class="pr">9,900원<small>/월</small></div><p>가게 하나를 매주 지켜봅니다.</p>
+      <ul><li>질문 10개 · 매주</li><li>AI 3곳 · 5회 반복</li><li>이번 주 할 일</li></ul><a class="hm-btn line" href="#join">출시 알림 받기</a></div>
+    <div class="hm-plan main"><div class="nm">가게 프로</div><div class="pr">19,000원<small>/월</small></div><p>경쟁 가게와 나란히 봅니다.</p>
+      <ul><li>질문 30개 · 매주</li><li>AI 4곳 · 5회 반복</li><li>경쟁 가게 3곳 비교</li><li>8주 추이</li></ul><a class="hm-btn" href="#join">출시 알림 받기</a></div>
+    <div class="hm-plan"><div class="nm">대행사·여러 매장</div><div class="pr">99,000원<small>/월</small></div><p>고객사 매장을 한 번에 관리합니다.</p>
+      <ul><li>매장 10곳</li><li>nomen 로고 없는 리포트</li><li>고객사 공유 링크</li></ul><a class="hm-btn line" href="#join">출시 알림 받기</a></div>
+  </div>
+  <p class="hm-pnote">출시 예정 요금입니다. 지금은 결제가 없으며, 대기 신청하신 분께는 첫 달을 무료로 드립니다.</p>
+</div></section>
+
+<section class="hm-sec"><div class="w">
+  <p class="hm-label">nomen의 약속</p>
+  <h2 class="hm-h2">들은 그대로 전하고,<br>할 수 없는 일은 약속하지 않습니다.</h2>
+  <div class="hm-prom">
+    <div class="yes"><h3>하는 것</h3><ul><li>AI가 실제로 한 대답을 원문 그대로 보여드립니다.</li><li>어떤 질문을, 언제, 몇 번 물었는지 모두 공개합니다.</li><li>사장님이 직접 고칠 수 있는 일만 할 일로 드립니다.</li><li>언제든 한 번에 해지할 수 있습니다.</li></ul></div>
+    <div class="no"><h3>하지 않는 것</h3><ul><li>“AI 추천 1위 보장” 같은 약속은 하지 않습니다.</li><li>가짜 리뷰, 조작, 꼼수는 권하지도, 대신하지도 않습니다.</li><li>장기 약정이나 위약금이 없습니다.</li></ul></div>
   </div>
 </div></section>
 
-<section class="sec"><div class="w">
-  <div class="head rv"><p class="kicker">비교</p><h2>직접 물어보는 것과 무엇이 다른가요</h2></div>
-  <div class="tbl rv"><table>
-    <thead><tr><th></th><th>직접 AI에 물어보기</th><th>마케팅 대행 진단</th><th class="us">AI노출레이더</th></tr></thead>
-    <tbody>
-      <tr><td>측정 방식</td><td>한두 번, 그때그때</td><td>대개 1회성 보고서</td><td class="us">질문 30개 × AI 4곳 × 5회</td></tr>
-      <tr><td>추이 기록</td><td class="x">없음</td><td class="x">대개 없음</td><td class="us y">매주 자동</td></tr>
-      <tr><td>경쟁 가게 비교</td><td class="x">눈대중</td><td>업체마다 다름</td><td class="us y">점유율로 숫자화</td></tr>
-      <tr><td>드는 시간</td><td>매번 30분 이상</td><td>미팅·자료 준비</td><td class="us">처음 30초</td></tr>
-      <tr><td>비용</td><td>무료</td><td>업체마다 다름</td><td class="us">월 19,000원 (예정)</td></tr>
-    </tbody>
-  </table></div>
-  <p class="tiny" style="margin-top:10px">모바일에서는 표를 옆으로 밀어서 보세요.</p>
-</div></section>
-
-<section class="sec paper" id="pricing"><div class="w">
-  <div class="head rv"><p class="kicker">요금</p><h2>첫 리포트는 무료입니다</h2><p>자동 측정은 출시 준비 중입니다. 지금 신청하면 출시 때 우리 가게 첫 리포트를 무료로 보내드립니다.</p></div>
-  <div class="plans">
-    <div class="plan rv"><div class="nm">첫 리포트 <span class="tg" style="color:var(--ok)">대기자 무료</span></div><div class="pr">0원</div><p>이름·업종·지역만 넣으면 한 번 측정해 보내드립니다.</p>
-      <ul class="checks"><li>업종별 손님 질문 자동 생성</li><li>AI 4곳 반복 측정, AI 노출 점수</li><li>대신 추천된 가게</li><li>개선 체크리스트</li></ul><a class="btn line" href="#start">점수 보기 신청</a></div>
-    <div class="plan main rv"><div class="nm">프로 <span class="tg">출시 예정 · 첫 달 무료</span></div><div class="pr">19,000원 <small>/ 월</small></div><p>매주 자동으로 측정하고 리포트를 보내드립니다.</p>
-      <ul class="checks"><li>질문 30개 × AI 4곳 × 5회</li><li>주간 리포트와 8주 추이</li><li>경쟁 가게 점유율</li><li>틀린 정보 알림, 이번 주 할 일</li></ul><a class="btn" href="#join">대기 등록하기</a></div>
-    <div class="plan rv"><div class="nm">대행사·여러 매장</div><div class="pr">문의</div><p>여러 매장이나 고객사를 한 화면에서 봅니다.</p>
-      <ul class="checks"><li>매장별 리포트</li><li>고객사 공유용 링크</li><li>질문 수 확장</li></ul><a class="btn line" href="#join">대기 등록으로 문의</a></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="w narrow">
-  <div class="maker rv"><div class="me">J</div><div>
-    <p>안녕하세요, 혼자서 작은 서비스를 만들고 있는 메이커입니다. 가게를 하는 지인이 “요즘 손님들이 AI 보고 왔다던데 우리 가게도 나오나?” 하고 묻는데, 직접 몇 번 물어봐도 답이 매번 달라 대답을 못 했습니다.</p>
-    <p>그래서 같은 질문을 여러 번, 여러 AI에 묻고 기록하는 도구를 만들고 있습니다. 순위를 올려준다는 약속은 하지 않습니다. 지금 어떤 상태인지 정직하게 보여드리는 것부터 하겠습니다.</p>
-    <p class="sig">AI노출레이더 메이커</p>
+<section class="hm-sec alt"><div class="w narrow">
+  <p class="hm-label">만든 사람</p>
+  <div class="hm-maker"><div class="av">J</div><div>
+    <p>가게를 하는 지인이 물었습니다. “요즘 손님들이 AI 보고 왔다는데, 우리 가게도 나와?” 직접 몇 번 물어봤는데 답이 매번 달라서, 끝내 대답을 못 했습니다.</p>
+    <p>그래서 같은 질문을 여러 AI에, 여러 번 묻고 기록하는 일을 대신 해주는 도구를 혼자 만들고 있습니다. 이름은 nomen, 라틴어로 ‘이름’입니다. AI의 대답 속에서 우리 가게의 이름이 불리는 것, 그게 이 도구가 지키려는 단 하나입니다.</p>
+    <p class="sig">nomen을 만드는 J</p>
   </div></div>
 </div></section>
 
-<section class="sec paper" id="faq"><div class="w narrow">
-  <div class="head"><p class="kicker">자주 묻는 질문</p><h2>궁금한 점</h2></div>
-  <div class="faq">
-    <details><summary>AI 추천 순위를 올려주는 서비스인가요?</summary><p>아니요. 순위를 보장하거나 조작하지 않습니다. 현재 상태를 측정하고, 가게 정보 정리처럼 직접 할 수 있는 개선점을 알려드립니다.</p></details>
-    <details><summary>그냥 제가 ChatGPT에 물어보면 되지 않나요?</summary><p>한두 번은 가능하지만 답이 매번 달라 판단이 어렵습니다. 같은 질문을 AI별로 반복해 비율을 내고, 매주 같은 조건으로 기록해야 변화가 보입니다.</p></details>
-    <details><summary>네이버도 측정하나요?</summary><p>네. 국내 손님은 네이버 검색 결과의 AI 요약을 많이 보기 때문에 함께 봅니다.</p></details>
-    <details><summary>어떤 업종에 맞나요?</summary><p>손님이 “근처 추천해줘”라고 물을 만한 업종이면 모두 해당됩니다. 카페·식당, 병원·치과, 학원, 미용, 헬스·필라테스, 인테리어, 부동산, 온라인 브랜드 등입니다.</p></details>
-    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 출시 전이라 이메일만 남기시면 되고, 첫 리포트는 무료입니다. 결제는 출시 후 직접 선택하실 때만 이뤄집니다.</p></details>
+<section class="hm-sec" id="faq"><div class="w narrow">
+  <p class="hm-label">자주 묻는 질문</p>
+  <h2 class="hm-h2" style="margin-bottom:28px">궁금하신 점</h2>
+  <div class="hm-faq">
+    <details><summary>AI 추천 순위를 올려주는 서비스인가요?</summary><p>아니요. 순위를 보장하거나 조작하지 않습니다. 지금 어떤 상태인지 정확히 재고, 가게 정보 정리처럼 사장님이 직접 할 수 있는 개선점을 알려드립니다.</p></details>
+    <details><summary>그냥 제가 ChatGPT에 물어보면 되지 않나요?</summary><p>한두 번은 가능합니다. 하지만 AI의 대답은 매번 달라서 한 번의 결과로는 판단하기 어렵습니다. 같은 질문을 AI별로 여러 번 묻고, 매주 같은 조건으로 기록해야 변화가 보입니다.</p></details>
+    <details><summary>네이버도 확인하나요?</summary><p>네. 네이버 AI 답변은 자동 수집 대신 정해진 질문 몇 개를 직접 확인하는 표본 방식으로 함께 봅니다.</p></details>
+    <details><summary>어떤 업종에 맞나요?</summary><p>손님이 “근처 괜찮은 곳 추천해줘”라고 물을 만한 업종이면 모두 맞습니다. 카페·식당·술집, 미용, 병원·치과, 학원, 헬스·필라테스, 인테리어, 부동산 등입니다.</p></details>
+    <details><summary>지금 돈을 내야 하나요?</summary><p>아니요. 정식 출시 전이라 결제가 없습니다. 이메일만 남기시면 첫 리포트를 무료로 보내드립니다.</p></details>
   </div>
 </div></section>
 
 <script>
 (function(){
 var D=[
- {ic:'i-gpt',intro:'연남동에서 아이와 함께 가기 좋은 카페를 골라봤어요.',it:[['A카페','넓은 좌석, 키즈 메뉴'],['OO카페','유모차 진입 가능, 조용한 2층',1],['B베이커리','테라스, 아침 일찍 오픈']],rate:'80%'},
- {ic:'i-naver',intro:'AI 브리핑 · 아이 동반하기 좋은 연남동 카페',it:[['A카페','방문자 리뷰 “아이랑 가기 좋아요”'],['C커피','넓은 매장, 주차 가능'],['B베이커리','브런치 메뉴']],rate:'60%',miss:1},
- {ic:'i-ppx',intro:'출처 6곳을 참고한 답변입니다.',it:[['A카페','블로그 후기 다수'],['D카페','놀이 공간'],['C커피','넓은 매장']],rate:'20%',miss:1},
- {ic:'i-gem',intro:'아이와 가기 좋은 연남동 카페입니다.',it:[['B베이커리','오전 방문 추천'],['OO카페','2층 좌석이 넓어요',1],['A카페','키즈 메뉴']],rate:'40%'}
+ {ic:'i-gpt',intro:'연남동에서 아이와 함께 가기 좋은 카페를 골라봤어요.',it:[['A카페','넓은 좌석, 키즈 메뉴'],['온기커피','유모차 진입 가능, 조용한 2층',1],['B베이커리','테라스, 아침 일찍 오픈']],rate:'4번'},
+ {ic:'i-naver',intro:'AI 브리핑 · 아이 동반하기 좋은 연남동 카페',it:[['A카페','방문자 리뷰 “아이랑 가기 좋아요”'],['C커피','넓은 매장, 주차 가능'],['B베이커리','브런치 메뉴']],rate:'3번',miss:1},
+ {ic:'i-ppx',intro:'출처 6곳을 참고한 답변입니다.',it:[['A카페','블로그 후기 다수'],['D카페','작은 놀이 공간'],['C커피','넓은 매장']],rate:'1번',miss:1},
+ {ic:'i-gem',intro:'아이와 가기 좋은 연남동 카페입니다.',it:[['B베이커리','오전 방문 추천'],['온기커피','2층 좌석이 넓어요',1],['A카페','키즈 메뉴']],rate:'2번'}
 ];
-var tabs=[].slice.call(document.querySelectorAll('.tab')),cur=0,auto=true;
-function show(k){cur=k;tabs.forEach(function(t,i){t.classList.toggle('on',i===k)});var d=D[k];
- document.getElementById('aic').innerHTML='<svg width="15" height="15"><use href="#'+d.ic+'"/></svg>';
+var tabs=[].slice.call(document.querySelectorAll('.hm-tab')),cur=0,auto=true;
+function show(k){cur=k;tabs.forEach(function(t,i){t.classList.toggle('on',i===k);t.setAttribute('aria-selected',i===k)});var d=D[k];
+ document.getElementById('aic').innerHTML='<svg width="16" height="16"><use href="#'+d.ic+'"/></svg>';
  document.getElementById('intro').textContent=d.intro;document.getElementById('rate').textContent=d.rate;
- document.getElementById('res').innerHTML=d.it.map(function(x,i){return '<div class="pick'+(x[2]?' me':'')+'"><span class="n">'+(i+1)+'</span><div class="grow"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'+(x[2]?'<span class="st c">우리 가게</span>':'')+'</div>'}).join('');
+ document.getElementById('res').innerHTML=d.it.map(function(x,i){return '<div class="hm-pick'+(x[2]?' me':'')+'"><span class="n">'+(i+1)+'</span><div class="g"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'+(x[2]?'<span class="hm-stamp">우리 가게</span>':'')+'</div>'}).join('');
  document.getElementById('miss').hidden=!d.miss;}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){auto=false;show(i)})});
 show(0);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(auto)show((cur+1)%4)},5000);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(auto)show((cur+1)%4)},5200);
 })();
 </script>
 
 <section class="join" id="join"><div class="w"><div class="box">
-<h2>매주 자동 측정, 출시되면 먼저 알려드릴게요</h2><p class="mut" style="margin:0">대기자에게는 첫 리포트와 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
+<h2>정식 출시되면 가장 먼저 알려드릴게요</h2><p class="mut" style="margin:0">대기 신청하신 분께는 첫 리포트와 첫 달을 무료로 드립니다.</p><form class="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
 <input type="hidden" name="entry.315834477" value="ai-radar">
-<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">대기 등록</button></div>
+<div class="frow"><input type="email" name="entry.826318428" required placeholder="이메일 주소" aria-label="이메일 주소"><button class="btn">출시 알림 받기</button></div>
 <div class="cons"><label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 출시 알림을 위해 이메일을 수집하는 데 동의합니다. 안내 후 또는 미출시 결정 시 바로 파기합니다.</label>
 <label><input type="checkbox" name="entry.228410415" value="동의">(선택) 할인·이벤트 소식 받기</label></div>
 <p class="done">등록됐어요. 출시되면 가장 먼저 알려드릴게요.</p></form></div></div></section>
-<footer class="foot"><div class="w"><div>© 2026 AI노출레이더 · 1인 메이커 프로젝트<div>ChatGPT, Gemini, Perplexity, NAVER 등 서비스명과 로고는 각 회사의 상표이며, 이 서비스와 제휴 관계가 없습니다.</div></div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
-<div class="mbar"><span><b>우리 가게 AI 노출 점수</b>이름·업종·지역만 넣으면 끝</span><a class="btn sm" href="#start">점수 보기</a></div>
+<footer class="foot"><div class="w"><div>© 2026 nomen · 1인 메이커 프로젝트<div>ChatGPT, Gemini, Perplexity, NAVER 등 서비스명과 로고는 각 회사의 상표이며, nomen과 제휴 관계가 없습니다.</div></div><a href="../">다른 출시 예정 서비스 보기</a></div></footer>
+<div class="mbar"><span><b>우리 가게, AI가 부르고 있을까</b>이름·동네·업종이면 충분합니다</span><a class="btn sm" href="#start">무료로 확인</a></div>
 <iframe name="hidden_iframe" style="display:none" title="hidden"></iframe>
 <script src="../assets/lp.js"></script>
 </body></html>
