@@ -7,7 +7,7 @@
 <meta name="description" content="가게 정보를 넣으면 손님이 할 법한 질문을 만들어 Gemini에 바로 묻고, 우리 가게가 불리는지, 누가 대신 불리는지, 무엇을 고치면 되는지 보여드립니다.">
 <meta name="theme-color" content="#f7f6f2">
 <meta property="og:title" content="우리 가게, AI가 부르고 있을까 · nomen 무료 체크">
-<meta property="og:description" content="Gemini에 질문 5개를 바로 묻고 20초 만에 결과를 보여드립니다. 가입 없이 무료.">
+<meta property="og:description" content="Gemini에 질문 5개를 바로 묻고 30초 만에 결과를 보여드립니다. 가입 없이 무료.">
 <meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=5">
 <meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/check/">
 <link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/ai-radar/check/">
@@ -215,7 +215,7 @@ h1.t em{font-style:normal;color:var(--seal)}
         <label class="fl">대표 메뉴·서비스<span class="opt">선택</span><input id="in_menu" placeholder="예: 소금빵, 핸드드립 커피"></label>
         <label class="fl">네이버 플레이스·인스타 주소<span class="opt">선택</span><input id="in_link" inputmode="url" placeholder="https://"></label>
         <button class="btn2" id="go"><span class="tx"><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg>Gemini에게 지금 물어보기</span><span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-        <div class="below"><span>무료</span><span>가입 없음</span><span>약 20초</span></div>
+        <div class="below"><span>무료</span><span>가입 없음</span><span>약 30초</span></div>
       </form>
       <aside class="card side">
         <h3>이런 질문으로 물어봅니다</h3>
@@ -230,7 +230,7 @@ h1.t em{font-style:normal;color:var(--seal)}
   <section id="s2" class="hide">
     <div class="run">
       <h1 class="t" id="s2t">Gemini에게 묻는 중입니다</h1>
-      <p class="lead">창을 닫지 말고 잠시만 기다려 주세요. 보통 15~30초 걸립니다.</p>
+      <p class="lead">창을 닫지 말고 잠시만 기다려 주세요. 보통 30~40초 걸립니다.</p>
       <div class="card" style="margin-top:22px">
         <ol class="rs" id="rs">
           <li><span class="ic"></span><div>손님 질문 만들기<small>가게 정보를 보고 실제 말투로 질문을 만듭니다</small></div></li>
@@ -423,7 +423,7 @@ function fallback(kind){step(3);showOnly(['sx','su']);
 $('wl').addEventListener('submit',function(){var em=$('em').value;
  if(window.NOMEN_API){try{fetch(window.NOMEN_API,{method:'POST',body:JSON.stringify({action:'lead',email:em,consent:true,marketing:this.querySelector('[name="entry.228410415"]').checked,store:payload(),checkId:lastId})})}catch(e){}}
  setTimeout(function(){$('wl').style.display='none';$('done').style.display='block';$('donep').textContent=em+'로 48시간 안에 전체 리포트를 보내드릴게요.'},400)});
-$('share').onclick=function(){var u='https://jinyungstudio-source.github.io/launchpad/ai-radar/',t='우리 가게가 AI 답변에 나오는지 20초 만에 확인해 볼 수 있어요.';
+$('share').onclick=function(){var u='https://jinyungstudio-source.github.io/launchpad/ai-radar/',t='우리 가게가 AI 답변에 나오는지 30초 만에 확인해 볼 수 있어요.';
  if(navigator.share)navigator.share({title:'nomen',text:t,url:u}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+u);this.textContent='링크를 복사했어요'}};
 })();
 </script>
