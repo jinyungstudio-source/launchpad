@@ -153,7 +153,7 @@ var sel=$('bsel');Object.keys(BIZ).forEach(function(b){var o=document.createElem
 var q=new URLSearchParams(location.search),n=(q.get('n')||'').trim(),b=q.get('b')||'',a=(q.get('a')||'').trim();
 if(!n||!a||!BIZ[b]){$('ask').classList.remove('hide');return}
 $('plan').classList.remove('hide');
-document.title=n+' · AI 노출 점수 보기';
+document.title=n+' · nomen 무료 첫 리포트';
 $('sm').textContent=n.charAt(0);$('sn').textContent=n;$('sd').textContent=b+' · '+a;
 var esc=function(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var list=BIZ[b].map(function(t){return t.replace('{a}',a)});
