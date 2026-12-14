@@ -264,7 +264,7 @@ h1.t em{font-style:normal;color:var(--seal)}
     </div>
     <h2 class="t" style="font-size:24px;margin-top:36px">이번 주에 해볼 일</h2>
     <div class="acts" id="ra"></div>
-    <p class="limit">무료 체크는 Gemini 한 곳에 각 질문을 한 번씩 물은 결과입니다. AI의 대답은 물을 때마다 달라지므로, 정확한 판단은 여러 AI에 여러 번 물은 전체 리포트로 확인해 주세요.</p>
+    <p class="limit">무료 체크는 Gemini 한 곳에 각 질문을 한 번씩 물은 결과입니다. AI의 대답은 물을 때마다 달라지므로, 같은 질문을 몇 주 동안 반복해서 물어야 정말 불리는 가게인지 알 수 있습니다.</p>
   </section>
 
   <!-- fallback -->
@@ -277,9 +277,9 @@ h1.t em{font-style:normal;color:var(--seal)}
   <section id="su" class="hide">
     <div class="up">
       <div>
-        <h2 id="uph">한 번의 대답은 신호일 뿐입니다.<br><em>전체 리포트를 무료로</em> 받아 보세요.</h2>
-        <p>같은 질문을 여러 AI에 여러 번 물어야 정말 불리는지, 왜 빠지는지 보입니다. 출시 전에 신청하신 가게는 첫 전체 리포트를 무료로 보내드립니다.</p>
-        <table class="cmp"><tr><th></th><th>무료 체크</th><th>전체 리포트</th></tr><tr><td>AI</td><td>Gemini</td><td>ChatGPT·Gemini·Perplexity</td></tr><tr><td>질문 × 반복</td><td>5 × 1</td><td>10 × 3</td></tr><tr><td>분석</td><td>불림 여부</td><td>유형별 노출·점유율·정확도</td></tr></table>
+        <h2 id="uph">한 번의 대답은 신호일 뿐입니다.<br><em>4주 동안 매주</em> 다시 재 드릴게요.</h2>
+        <p>AI의 답은 물을 때마다 달라집니다. 오늘 질문 5개에 질문 5개를 더해 매주 월요일 다시 묻고, 몇 번 불렸는지와 달라진 점을 이메일로 보내드립니다. 출시 전이라 무료이고, 4주가 지나면 저절로 끝납니다.</p>
+        <table class="cmp"><tr><th></th><th>오늘 체크</th><th>4주 추적</th></tr><tr><td>측정</td><td>1번</td><td>매주 월요일, 4번</td></tr><tr><td>질문</td><td>5개</td><td>같은 5개 + 5개 더</td></tr><tr><td>받는 것</td><td>이 화면</td><td>주간 변화 메일 · 할 일</td></tr></table>
       </div>
       <div>
         <form id="wl" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSdh0TNuIAdMKWyoyGDDdwgUPfBhcRxPKmGYD09Y9YqPIBH6tw/formResponse" target="hidden_iframe">
@@ -290,13 +290,13 @@ h1.t em{font-style:normal;color:var(--seal)}
             <label><input type="checkbox" name="entry.1193874823" value="동의" required>(필수) 리포트 발송과 출시 안내를 위해 이메일과 가게 정보를 수집하는 데 동의합니다. 발송 후 또는 출시하지 않기로 하면 바로 파기합니다.</label>
             <label><input type="checkbox" name="entry.228410415" value="동의">(선택) 창립 회원가와 출시 소식 받기</label>
           </div>
-          <button class="btn2 seal"><span>무료 전체 리포트 신청</span><span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-          <p style="font-size:13px;color:#a39c90;margin:10px 0 0">48시간 안에 이메일로 보내드립니다. 결제 정보는 받지 않습니다.</p>
+          <button class="btn2 seal"><span>4주 무료 추적 신청</span><span class="ar"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+          <p style="font-size:13px;color:#a39c90;margin:10px 0 0">이메일 하나면 됩니다. 결제 정보는 받지 않고, 언제든 그만 받을 수 있습니다.</p>
         </form>
         <div class="done" id="done">
           <div class="ck"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
           <h3>신청이 완료되었습니다</h3>
-          <p id="donep" style="color:#cfc8bc">48시간 안에 전체 리포트를 보내드릴게요.</p>
+          <p id="donep" style="color:#cfc8bc">다음 월요일에 첫 결과를 보내드릴게요.</p>
           <button class="ghost" type="button" id="share">아는 사장님께 알려주기</button>
         </div>
       </div>
@@ -406,7 +406,7 @@ function result(r){step(3);showOnly(['s3','su']);lastId=r.id||'';
  $('rs2').innerHTML=(r.sources||[]).length?r.sources.map(function(s){return '<span>'+esc(s.domain)+'<b>'+s.count+'</b></span>'}).join(''):'<p class="box-s" style="margin:0">'+(r.grounded===false?'이번 체크는 검색 없이, Gemini가 이미 알고 있는 정보만으로 답했습니다. 그래서 출처가 없습니다. 전체 리포트는 검색이 켜진 상태로 측정합니다.':'이번 답변에는 출처 표시가 없었습니다.')+'</p>';
  var acts=(ins.actions&&ins.actions.length)?ins.actions:defaultActs(r,hit);
  $('ra').innerHTML=acts.slice(0,3).map(function(a,i){return '<div class="act"><span class="n">'+(i+1)+'</span><div><b>'+esc(a.title)+'</b>'+(a.why?'<p><i>근거</i>'+esc(a.why)+'</p>':'')+(a.how?'<p><i>방법</i>'+esc(a.how)+'</p>':'')+'</div></div>'}).join('');
- $('uph').innerHTML=hit?'Gemini 한 번으로는 <em>'+hit+'/'+ok+'</em>.<br>다른 AI에서는 어떨까요?':'Gemini에서는 0번.<br><em>원인부터 정확히</em> 찾아보세요.';
+ $('uph').innerHTML=hit?'오늘은 <em>'+hit+'/'+ok+'</em>.<br>다음 주에도 불릴까요?':'오늘은 0번.<br><em>4주 동안</em> 달라지는지 봐 드릴게요.';
  $('slug').value=slugVal('체크 '+hit+'/'+ok+' id '+r.id)}
 function defaultActs(r,hit){var top=(r.rivals||[])[0];return [
  {title:'구글 지도(비즈니스 프로필) 정보 채우기',why:'Gemini는 구글 검색·지도 정보를 바탕으로 가게를 추천합니다.',how:'영업시간, 주소, 대표 사진, 편의 정보(주차·단체석 등)를 빠짐없이 입력하세요.'},
@@ -422,8 +422,8 @@ function fallback(kind){step(3);showOnly(['sx','su']);
  $('uph').innerHTML='결과를 <em>이메일로</em><br>보내드릴게요.'}
 
 $('wl').addEventListener('submit',function(){var em=$('em').value;
- if(window.NOMEN_API){try{fetch(window.NOMEN_API,{method:'POST',body:JSON.stringify({action:'lead',email:em,consent:true,marketing:this.querySelector('[name="entry.228410415"]').checked,store:payload(),checkId:lastId})})}catch(e){}}
- setTimeout(function(){$('wl').style.display='none';$('done').style.display='block';$('donep').textContent=em+'로 48시간 안에 전체 리포트를 보내드릴게요.'},400)});
+ if(window.NOMEN_API){try{fetch(window.NOMEN_API,{method:'POST',body:JSON.stringify({action:'lead',email:em,consent:true,marketing:this.querySelector('[name="entry.228410415"]').checked,store:payload(),checkId:lastId,plan:'track4w'})})}catch(e){}}
+ setTimeout(function(){$('wl').style.display='none';$('done').style.display='block';$('donep').textContent=em+'로 다음 월요일부터 4주 동안 매주 결과를 보내드릴게요.'},400)});
 $('share').onclick=function(){var u='https://jinyungstudio-source.github.io/launchpad/ai-radar/',t='우리 가게가 AI 답변에 나오는지 30초 만에 확인해 볼 수 있어요.';
  if(navigator.share)navigator.share({title:'nomen',text:t,url:u}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+u);this.textContent='링크를 복사했어요'}};
 })();
