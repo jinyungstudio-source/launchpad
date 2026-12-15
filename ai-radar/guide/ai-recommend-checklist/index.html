@@ -74,7 +74,7 @@ section{margin-top:44px}
 .rel a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none}
 .rel a:hover{border-color:var(--ink)}.rel b{display:block;font-size:16px}.rel span{font-size:14px;color:var(--mut)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.steps>li{min-width:0;counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .steps h3{margin:0;font-size:18px;display:flex;gap:10px;align-items:baseline}
 .steps h3:before{content:counter(s);font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--seal)}
 .steps p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
@@ -134,7 +134,7 @@ section{margin-top:44px}
 addEventListener('scroll',function(){var r=o.getBoundingClientRect();b.classList.toggle('on',scrollY>500&&(r.top>innerHeight||r.bottom<0))},{passive:true});
 var g=document.getElementById('gen');if(!g)return;
 var A=g.querySelector('[name=ga]'),B=g.querySelector('[name=gb]'),L=document.getElementById('gq'),c=document.getElementById('gc');
-var T=['{a}에서 {b} 추천해 줘','{a}에 조용하고 분위기 좋은 {b} 어디야?','{a} {b} 중에 주차 편한 곳 알려 줘','{a}에서 데이트하기 좋은 {b} 추천','{a} 가성비 좋은 {b} 어디가 괜찮아?'];
+var T=['{a}에서 {b} 잘하는 곳 추천해 줘','{a} {b} 중에 후기 좋은 곳 어디야?','{a}에 주차 편한 {b} 알려 줘','{a}에서 가성비 좋은 {b} 추천해 줘','{a} 근처 {b} 처음 가 보려는데 어디가 괜찮아?'];
 function draw(){var a=A.value.trim()||'연남동',bb=B.value.trim()||'카페';L.innerHTML='';T.forEach(function(t){var li=document.createElement('li');li.textContent=t.replace('{a}',a).replace('{b}',bb);L.appendChild(li)})}
 A.oninput=B.oninput=draw;draw();
 c.onclick=function(){var t=[].map.call(L.children,function(x){return x.textContent}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){c.textContent='복사했어요'})};
