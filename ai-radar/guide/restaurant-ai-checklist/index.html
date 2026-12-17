@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>식당·맛집 사장님을 위한 AI 추천 체크리스트: 손님은 AI에게 이렇게 묻습니다</title>
+<meta name="description" content="동네 5곳의 식당·맛집 질문 24개를 Gemini에 직접 물어 본 결과. 손님이 자주 붙이는 말, 동네별로 가장 많이 나온 가게, 식당·맛집이 AI 답에 나오기 위해 채워야 할 정보 5가지. 우리 가게 무료 진단 포함.">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="식당·맛집 사장님을 위한 AI 추천 체크리스트: 손님은 AI에게 이렇게 묻습니다">
+<meta property="og:description" content="동네 5곳의 식당·맛집 질문 24개를 Gemini에 직접 물어 본 결과. 손님이 자주 붙이는 말, 동네별로 가장 많이 나온 가게, 식당·맛집이 AI 답에 나오기 위해 채워야 할 정보 5가지. 우리 가게 무료 진단 포함.">
+<meta property="og:image" content="https://jinyungstudio-source.github.io/launchpad/og/ai-radar.png?v=7">
+<meta property="og:url" content="https://jinyungstudio-source.github.io/launchpad/ai-radar/guide/restaurant-ai-checklist/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jinyungstudio-source.github.io/launchpad/ai-radar/guide/restaurant-ai-checklist/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23141414'/><path d='M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/><circle cx='23.6' cy='8.6' r='3.3' fill='%23e5492a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#141414;--ink2:#3a3936;--mut:#74726c;--line:#e6e3dc;--line2:#d4d0c6;--seal:#e5492a;--sealD:#c73a1e;--sealS:#fdeee9;--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f6f2;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.97);border-bottom:1px solid var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.045em;text-decoration:none}
+.tl{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:700;color:var(--sealD);text-decoration:none}
+.f{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
+.crumb{font-size:13.5px;color:var(--mut);margin:26px 0 14px}
+.crumb a{text-decoration:none;color:var(--mut)}.crumb a:hover{color:var(--ink)}
+h1{font-family:"Inter Tight","Pretendard Variable",sans-serif;font-weight:800;font-size:38px;line-height:1.28;letter-spacing:-.035em;margin:0}
+h1 em{font-style:normal;color:var(--seal)}
+h2{font-size:23px;letter-spacing:-.03em;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:14px;color:var(--mut)}
+.meta span{display:inline-flex;align-items:center;gap:6px}.meta span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--line2)}
+.meta span:first-child:before{background:var(--seal)}
+section{margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 1px 0 rgba(25,23,20,.03),0 20px 40px -34px rgba(25,23,20,.3)}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .6s var(--e) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.foot{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 110px;font-size:13px;color:var(--mut);line-height:1.7}
+.foot a{color:var(--mut)}
+</style>
+<style>
+.lead{font-size:18px;color:var(--ink2);margin:18px 0 0;line-height:1.75}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.facts div{padding:18px 20px;border-right:1px solid var(--line)}.facts div:last-child{border:0}
+.facts b{display:block;font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.facts b small{font-size:15px;color:var(--mut);margin-left:2px}.facts span{font-size:14px;color:var(--mut)}
+.facts div:nth-child(3) b{color:var(--seal)}
+.ck{list-style:none;margin:0;padding:0;counter-reset:c;border-top:1px solid var(--line)}
+.ck>li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ck>li:before{content:counter(c,decimal-leading-zero);font-family:"Inter Tight",sans-serif;font-weight:800;font-size:15px;color:var(--seal);padding-top:2px}
+.ck h3{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.45}
+.ck p{grid-column:2;margin:4px 0 0;font-size:15.5px;color:var(--ink2)}
+.ck .ev{grid-column:2;margin-top:10px;font-size:14px;color:var(--mut);padding-left:12px;border-left:2px solid var(--line2)}
+.grp{font-size:13.5px;font-weight:700;color:var(--mut);margin:28px 0 0}
+.dont{margin:0;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.dont li{margin:6px 0;color:var(--ink2)}.dont ul{margin:0;padding-left:20px}
+.cta{background:#191714;color:#f3eee5;border-radius:20px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.cta h2{color:#fff;font-size:25px}.cta h2 em{font-style:normal;color:#ff9d84}.cta p{color:#cfc8bc;margin:10px 0 0;font-size:15.5px}
+.cta form{display:grid;gap:10px}.cta label{font-size:13.5px;font-weight:700;color:#cfc8bc}
+.cta input{display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;min-height:52px;padding:0 15px;border:1px solid #4a443b;border-radius:12px;background:#24211d;color:#fff}
+.cta input::placeholder{color:#8f887c}.cta input:focus{outline:0;border-color:#ff9d84}
+.cta .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 10px 0 20px;border:0;border-radius:14px;background:var(--seal);color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn .ar{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(0,0,0,.18)}
+.fx{font-size:13.5px;color:#a39c90}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0;line-height:1.7}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none}
+.rel a:hover{border-color:var(--ink)}.rel b{display:block;font-size:16px}.rel span{font-size:14px;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps>li{min-width:0;counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.steps h3{margin:0;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.steps h3:before{content:counter(s);font-family:"Inter Tight",sans-serif;font-weight:800;color:var(--seal)}
+.steps p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.gen{margin-top:14px;padding:18px;border-radius:14px;background:#f4f2ec}
+.gen .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gen label{font-size:13.5px;font-weight:700;color:var(--mut)}
+.gen input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:11px;background:#fff}
+.gen input:focus{outline:0;border-color:var(--ink)}
+.gen ol{margin:14px 0 0;padding-left:22px;font-size:16px;font-weight:600}.gen ol li{margin:5px 0}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;margin-top:12px;border-radius:12px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.sheet{width:100%;border-collapse:collapse;font-size:15px;min-width:520px;background:#fff}
+.sheet th,.sheet td{border:1px solid var(--line);padding:10px;text-align:left}.sheet th{font-size:13px;color:var(--mut);font-weight:600;background:#faf9f6}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,246,242,.98);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--e);display:none}
+.bar.on{transform:none}
+.tbars{display:grid;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tb{display:grid;grid-template-columns:72px 1fr 32px;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.tb i{display:block;height:12px;border-radius:6px;background:var(--seal);min-width:6px}.tb b{text-align:right;color:var(--mut);font-size:14px}
+.nbt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:15.5px;min-width:440px}
+.nbt th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line)}
+.nbt td{padding:12px 14px;border-bottom:1px solid var(--line)}.nbt tr:last-child td{border-bottom:0}.nbt a{font-weight:700}
+.mut{color:var(--mut);font-size:13.5px}
+@media(max-width:720px){h1{font-size:29px}.facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding:14px 12px}.facts b{font-size:23px}.facts span{font-size:12.5px;display:block;line-height:1.4}
+.cta{grid-template-columns:1fr;padding:24px 20px}.rel{grid-template-columns:1fr}.gen .two,.cta .two{grid-template-columns:1fr}.lead{font-size:17px}.bar{display:block}
+.ck>li{grid-template-columns:34px 1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "식당·맛집 사장님을 위한 AI 추천 체크리스트: 손님은 AI에게 이렇게 묻습니다", "description": "동네 5곳의 식당·맛집 질문 24개를 Gemini에 직접 물어 본 결과. 손님이 자주 붙이는 말, 동네별로 가장 많이 나온 가게, 식당·맛집이 AI 답에 나오기 위해 채워야 할 정보 5가지. 우리 가게 무료 진단 포함.", "datePublished": "2026-12-15", "author": {"@type": "Organization", "name": "nomen"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="../../"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141414"/><path d="M10.2 23.5v-8.2a5.8 5.8 0 0 1 11.6 0v8.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.6" cy="8.6" r="3.3" fill="#e5492a"/></svg>nomen</a><a class="tl" href="#own">무료 진단</a></div></header>
+<main class="w">
+<p class="crumb"><a href="../../">nomen</a> › 사장님 가이드 › 식당·맛집</p>
+<h1 class="rise">식당·맛집 사장님께,<br><em>손님은 AI에게 이렇게 묻습니다</em></h1>
+<div class="meta rise d1"><span>2026-12-17 작성</span><span>동네 5곳 · 질문 24개</span><span>Gemini 조사</span></div>
+<p class="lead rise d2">"망원동에서 가볍게 혼밥하기 좋은 식당 어디 있을까?" 같은 질문을 손님 대신 Gemini에 물어 봤습니다. 동네 5곳에서 24번 묻는 동안 식당·맛집 97곳이 이름으로 나왔고, 두 번 이상 나온 곳은 10곳(10%)이었습니다. 어떤 말로 묻는지, 어디가 나왔는지, 무엇을 채우면 좋은지 정리했습니다.</p>
+<div class="facts rise d2">
+ <div><b class="f">24<small>개</small></b><span>물어본 손님 질문</span></div>
+ <div><b class="f">97<small>곳</small></b><span>AI가 꺼낸 식당·맛집</span></div>
+ <div><b class="f">10<small>%</small></b><span>두 번 이상 나온 비율</span></div>
+</div>
+<section><h2>손님은 이런 말을 붙여 묻습니다</h2><p class="sub">질문 24개에 들어간 말을 세었습니다.</p><div class="tbars"><div class="tb"><span>주차</span><i style="width:100%"></i><b class="f">5</b></div><div class="tb"><span>점심</span><i style="width:100%"></i><b class="f">5</b></div><div class="tb"><span>분위기</span><i style="width:100%"></i><b class="f">5</b></div><div class="tb"><span>깔끔</span><i style="width:80%"></i><b class="f">4</b></div><div class="tb"><span>혼밥</span><i style="width:60%"></i><b class="f">3</b></div><div class="tb"><span>모임</span><i style="width:60%"></i><b class="f">3</b></div></div>
+<p class="note">예: "망원동에서 가볍게 혼밥하기 좋은 식당 어디 있을까?" / "망원동에 주차 편한 식당 추천 좀 해줘" / "망원동에서 친구들이랑 모임 하기 좋은 분위기 좋은 곳 있어?"</p></section>
+<section><h2>동네별로 가장 많이 나온 곳</h2><p class="sub">동네 이름을 누르면 질문별 답을 볼 수 있습니다.</p>
+<div class="tw"><table class="nbt"><tr><th>동네</th><th>나온 가게</th><th>가장 많이 나온 곳</th></tr><tr><td><a href="../../local/mangwon-restaurant/">망원동</a></td><td class="f">19곳</td><td><b>망원우동</b> <span class="f mut">1/4</span></td></tr><tr><td><a href="../../local/seomyeon-restaurant/">부산 서면</a></td><td class="f">22곳</td><td><b>공감식당</b> <span class="f mut">2/5</span></td></tr><tr><td><a href="../../local/seochon-restaurant/">서촌</a></td><td class="f">18곳</td><td><b>서촌계단집</b> <span class="f mut">3/5</span></td></tr><tr><td><a href="../../local/yeouido-restaurant/">여의도</a></td><td class="f">19곳</td><td><b>세상의모든아침</b> <span class="f mut">2/5</span></td></tr><tr><td><a href="../../local/pangyo-restaurant/">판교</a></td><td class="f">19곳</td><td><b>사계진미</b> <span class="f mut">2/5</span></td></tr></table></div></section>
+<section><h2>식당·맛집이 채워 두면 좋은 정보 5가지</h2><p class="sub">위 질문들에 걸리도록, 지도·소개글에 적어 둘 것.</p><ol class="ck"><li><h3>혼밥 가능 여부와 좌석 구성을 적는다</h3><p>&#x27;1인석 6석&#x27;, &#x27;단체석 최대 12명&#x27;처럼 적으면 혼밥·모임 질문 양쪽에 걸립니다.</p></li><li><h3>대표 메뉴 3개와 가격을 적는다</h3><p>&#x27;가성비 맛집&#x27;을 묻는 질문이 많습니다. 메뉴판 사진만 올리지 말고 글자로도 적어 두세요.</p></li><li><h3>주차와 예약 방법을 적는다</h3><p>주차 여부, 예약 가능 여부(전화·네이버 예약)가 빠지면 그 질문에서는 거의 나오지 않습니다.</p></li><li><h3>점심·저녁 특징을 나눠 적는다</h3><p>&#x27;점심 정식 1만 원&#x27;, &#x27;저녁엔 코스&#x27;처럼 시간대별로 다르면 따로 적습니다.</p></li><li><h3>후기에 메뉴 이름이 들어가게 부탁한다</h3><p>&#x27;맛있어요&#x27;보다 &#x27;들기름 막국수가 고소했다&#x27;가 AI 답에 인용되기 쉽습니다.</p></li></ol></section>
+<section><div class="cta" id="own">
+ <div><h2>우리 식당·맛집은<br><em>몇 번 나올까요?</em></h2><p>가게 이름과 동네만 넣으면 같은 방식으로 식당·맛집 손님 질문 5개를 만들어 Gemini에 바로 묻습니다. 가입·결제 없이 약 30초.</p></div>
+ <form action="../../check/" method="get">
+  <label>가게 이름<input name="n" required maxlength="40" placeholder="예: 한끼식당" autocomplete="organization"></label>
+  <input type="hidden" name="b" value="식당·맛집"><label>동네<input name="a" required maxlength="20" placeholder="예: 연남동"></label>
+  <button class="btn" type="submit"><span>무료 진단 받기</span><span class="ar"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+  <span class="fx">가입·결제 없음. 약 30초 뒤 결과가 바로 나옵니다.</span>
+ </form>
+</div></section>
+<p class="note">검색을 붙이지 않은 Gemini(모델이 이미 아는 정보)로 조사했습니다. AI가 적은 이름을 그대로 옮겨서 실제 상호와 다를 수 있고, 같은 질문도 물을 때마다 답이 달라집니다. 광고·제휴로 정한 순서가 아닙니다.</p>
+
+<section><h2>같이 보면 좋은 글</h2><div class="rel"><a href="../ai-recommend-checklist/"><b>ChatGPT·Gemini에 우리 가게가 추천되게 하려면</b><span>사장님 가이드</span></a><a href="../check-ai-visibility/"><b>우리 가게가 AI 답변에 나오는지 직접 확인하는 법</b><span>사장님 가이드</span></a><a href="../cafe-ai-checklist/"><b>카페 사장님을 위한 AI 추천 체크리스트</b><span>사장님 가이드</span></a><a href="../../local/"><b>동네 AI 추천 조사</b><span>동네·업종별로 AI가 실제로 꼽은 가게</span></a></div></section>
+</main>
+<footer class="foot"><div class="w">© 2026 nomen<br>ChatGPT, Gemini, Perplexity, NAVER 등은 각 회사의 상표이며 nomen과 제휴 관계가 없습니다. 문의: <a href="mailto:jinyung.studio.official@gmail.com">jinyung.studio.official@gmail.com</a></div></footer>
+<div class="bar" id="bar"><a class="btn" href="#own"><span>우리 가게 AI 노출 무료 진단</span><span class="ar"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+<script>
+(function(){var b=document.getElementById('bar'),o=document.getElementById('own');
+addEventListener('scroll',function(){var r=o.getBoundingClientRect();b.classList.toggle('on',scrollY>500&&(r.top>innerHeight||r.bottom<0))},{passive:true});
+var g=document.getElementById('gen');if(!g)return;
+var A=g.querySelector('[name=ga]'),B=g.querySelector('[name=gb]'),L=document.getElementById('gq'),c=document.getElementById('gc');
+var T=['{a}에서 {b} 잘하는 곳 추천해 줘','{a} {b} 중에 후기 좋은 곳 어디야?','{a}에 주차 편한 {b} 알려 줘','{a}에서 가성비 좋은 {b} 추천해 줘','{a} 근처 {b} 처음 가 보려는데 어디가 괜찮아?'];
+function draw(){var a=A.value.trim()||'연남동',bb=B.value.trim()||'카페';L.innerHTML='';T.forEach(function(t){var li=document.createElement('li');li.textContent=t.replace('{a}',a).replace('{b}',bb);L.appendChild(li)})}
+A.oninput=B.oninput=draw;draw();
+c.onclick=function(){var t=[].map.call(L.children,function(x){return x.textContent}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){c.textContent='복사했어요'})};
+})();
+</script>
+</body>
+</html>

@@ -90,6 +90,13 @@ section{margin-top:44px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,246,242,.98);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--e);display:none}
 .bar.on{transform:none}
+.tbars{display:grid;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tb{display:grid;grid-template-columns:72px 1fr 32px;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.tb i{display:block;height:12px;border-radius:6px;background:var(--seal);min-width:6px}.tb b{text-align:right;color:var(--mut);font-size:14px}
+.nbt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:15.5px;min-width:440px}
+.nbt th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--line)}
+.nbt td{padding:12px 14px;border-bottom:1px solid var(--line)}.nbt tr:last-child td{border-bottom:0}.nbt a{font-weight:700}
+.mut{color:var(--mut);font-size:13.5px}
 @media(max-width:720px){h1{font-size:29px}.facts{grid-template-columns:1fr 1fr 1fr}.facts div{padding:14px 12px}.facts b{font-size:23px}.facts span{font-size:12.5px;display:block;line-height:1.4}
 .cta{grid-template-columns:1fr;padding:24px 20px}.rel{grid-template-columns:1fr}.gen .two,.cta .two{grid-template-columns:1fr}.lead{font-size:17px}.bar{display:block}
 .ck>li{grid-template-columns:34px 1fr}}
@@ -124,7 +131,7 @@ section{margin-top:44px}
 </div></section>
 <p class="note">nomen 무료 진단은 지금 검색을 붙이지 않은 Gemini로 측정합니다. 결과 화면에 그대로 표시합니다.</p>
 
-<section><h2>같이 보면 좋은 글</h2><div class="rel"><a href="../ai-recommend-checklist/"><b>ChatGPT·Gemini에 우리 가게가 추천되게 하려면</b><span>사장님 가이드</span></a><a href="../../local/"><b>동네 AI 추천 조사</b><span>동네·업종별로 AI가 실제로 꼽은 가게</span></a></div></section>
+<section><h2>같이 보면 좋은 글</h2><div class="rel"><a href="../ai-recommend-checklist/"><b>ChatGPT·Gemini에 우리 가게가 추천되게 하려면</b><span>사장님 가이드</span></a><a href="../cafe-ai-checklist/"><b>카페 사장님을 위한 AI 추천 체크리스트</b><span>사장님 가이드</span></a><a href="../restaurant-ai-checklist/"><b>식당·맛집 사장님을 위한 AI 추천 체크리스트</b><span>사장님 가이드</span></a><a href="../../local/"><b>동네 AI 추천 조사</b><span>동네·업종별로 AI가 실제로 꼽은 가게</span></a></div></section>
 </main>
 <footer class="foot"><div class="w">© 2026 nomen<br>ChatGPT, Gemini, Perplexity, NAVER 등은 각 회사의 상표이며 nomen과 제휴 관계가 없습니다. 문의: <a href="mailto:jinyung.studio.official@gmail.com">jinyung.studio.official@gmail.com</a></div></footer>
 <div class="bar" id="bar"><a class="btn" href="#own"><span>우리 가게 AI 노출 무료 진단</span><span class="ar"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
